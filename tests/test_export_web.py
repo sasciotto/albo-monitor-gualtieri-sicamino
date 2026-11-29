@@ -7,7 +7,8 @@ from pathlib import Path
 from albo_monitor.models import Act
 from export_web import (
     SOURCE, archive_for_site, category_for, export, load_history,
-    merge_history, records_for_site, safe_code, safe_link
+    merge_history, records_for_site, safe_code, safe_link,
+    parse_act_date, valid_issue_date
 )
 
 
@@ -65,6 +66,21 @@ class WebsiteTests(unittest.TestCase):
             result = json.loads((out/"site/data/albo.json").read_text(encoding="utf-8"))
             self.assertEqual(result["pubblicazioni"], [])
             self.assertEqual(len(result["archivio"]), 2)
+
+    def test_data_atto_distinta_dalla_pubblicazione(self):
+        html = '<html><body><dl><dt>Inizio pubblicazione:</dt><dd>27/11/2026</dd><dt>Data atto</dt><dd>25/11/2026</dd></dl></body></html>'
+        self.assertEqual(parse_act_date(html), "2026-11-25")
+        self.assertIsNone(parse_act_date("<html>Inizio pubblicazione: 27/11/2026</html>"))
+        self.assertIsNone(valid_issue_date("non una data", self.today))
+
+    def test_data_emissione_nello_storico(self):
+        date_by_key = {("123/2026", "2026-11-25"): "2026-11-24"}
+        current = records_for_site(self.acts, SOURCE, self.today, date_by_key)
+        self.assertEqual(current[0]["data_emissione"], "2026-11-24")
+        archive = merge_history([], self.acts, SOURCE, self.today, date_by_key)
+        self.assertEqual(next(x for x in archive if x["codice"] == "123/2026")["data_emissione"], "2026-11-24")
+        older = merge_history(archive, self.acts, SOURCE, self.today, {})
+        self.assertEqual(next(x for x in older if x["codice"] == "123/2026")["data_emissione"], "2026-11-24")
 
     def test_safe_source_and_code(self):
         self.assertEqual(safe_code("ABC-123"), "")

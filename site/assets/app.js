@@ -41,10 +41,21 @@ function entryCard(item, archived) {
     meta.appendChild(create("span", "state" + (item.stato === "corrente" ? "" : " done"), status));
   }
   body.appendChild(meta);
-  body.appendChild(create("h3", "", item.titolo || "Atto amministrativo"));
+  const titleRow = create("div", "title-row");
+  titleRow.appendChild(create("h3", "", item.titolo || "Atto amministrativo"));
+  const issue = create("div", "issued-date");
+  issue.appendChild(create("span", "issued-label", "Data emissione"));
+  if (typeof item.data_emissione === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.data_emissione)) {
+    const time = create("time", "", dateIT(item.data_emissione));
+    time.dateTime = item.data_emissione;
+    issue.appendChild(time);
+  } else {
+    issue.appendChild(create("span", "unknown-date", "Non disponibile"));
+  }
+  titleRow.appendChild(issue);
+  body.appendChild(titleRow);
   const dates = create("p", "dates");
-  addDate(dates, "Dal", item.inizio_pubblicazione);
-  addDate(dates, "Al", item.fine_pubblicazione);
+  addDate(dates, "Scadenza pubblicazione", item.fine_pubblicazione);
   body.appendChild(dates);
   article.appendChild(body);
   const a = create("a", "entry-link", "Approfondisci ↗");

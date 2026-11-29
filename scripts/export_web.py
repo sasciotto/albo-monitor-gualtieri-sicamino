@@ -8,18 +8,28 @@ import argparse
 import json
 import os
 import re
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
+import requests
+from bs4 import BeautifulSoup
+
 from albo_monitor.models import normalize_text
 from albo_monitor.report import is_sensitive
-from albo_monitor.scraper import ScraperError, scrape_pages
+from albo_monitor.scraper import ScraperError, parse_date, scrape_pages
 
 SOURCE = "https://comune.gualtieri.me.it/albo-pretorio"
 CODE = re.compile(r"^[0-9]{1,12}(?:[/._-][0-9]{2,6})?$", re.ASCII)
 MAX_ARCHIVE = 10000
+MAX_DETAIL_LOOKUPS = 90
+ACT_DATE = re.compile(
+    r"\\bdata\\s+(?:(?:dell['’]\\s*)?atto|di\\s+adozione|di\\s+emissione)\\s*[:\\-]?\\s*"
+    r"(\\d{2}[/.\\-]\\d{2}[/.\\-]\\d{4}|\\d{4}-\\d{2}-\\d{2})",
+    re.IGNORECASE,
+)
 
 TOPICS = (
     ("Viabilità e trasporti", ("strad", "viabil", "traffico", "trasport")),
@@ -72,7 +82,70 @@ def topic_for(value: str) -> str:
     return "Attività amministrativa"
 
 
-def eligible(acts, source: str, today: date):
+
+def parse_act_date(html: str) -> str | None:
+    """Legge 'Data atto' dalla pagina istituzionale; non usa la data di pubblicazione."""
+    text = BeautifulSoup(html, "html.parser").get_text(" ", strip=True)
+    match = ACT_DATE.search(text)
+    if not match:
+        return None
+    found = parse_date(match.group(1))
+    return found.isoformat() if found else None
+
+
+def valid_issue_date(value: object, today: date) -> str | None:
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        parsed = date.fromisoformat(value)
+    except ValueError:
+        return None
+    return value if parsed <= today else None
+
+
+def collect_issue_dates(acts, source: str, today: date, history: list[dict]) -> dict[tuple[str, str], str]:
+    """Consulta pagine di dettaglio non ancora note, con pochi accessi paralleli."""
+    saved = {}
+    for item in history:
+        if not isinstance(item, dict):
+            continue
+        code = safe_code(item.get("codice", ""))
+        start = item.get("inizio_pubblicazione", "")
+        issued = valid_issue_date(item.get("data_emissione"), today)
+        if code and isinstance(start, str) and issued:
+            saved[(code, start)] = issued
+
+    to_fetch = []
+    for row in eligible(acts, source, today):
+        key = (row["codice"], row["inizio_pubblicazione"])
+        url = row["link_istituzionale"]
+        if key not in saved and url != source and urlparse(url).path.startswith("/albo-pretorio/"):
+            to_fetch.append((key, url))
+    to_fetch = to_fetch[:MAX_DETAIL_LOOKUPS]
+
+    def fetch_one(item):
+        key, url = item
+        try:
+            r = requests.get(
+                url, timeout=12, allow_redirects=False,
+                headers={"User-Agent": "AlboMonitor/1.0 (+https://github.com/sasciotto/albo-monitor-gualtieri-sicamino)"},
+            )
+            if r.status_code != 200 or "html" not in r.headers.get("content-type", "").lower() or len(r.content) > 2_000_000:
+                return key, None
+            return key, valid_issue_date(parse_act_date(r.text), today)
+        except requests.RequestException:
+            return key, None
+
+    with ThreadPoolExecutor(max_workers=3) as executor:
+        for task in as_completed([executor.submit(fetch_one, item) for item in to_fetch]):
+            key, issued = task.result()
+            if issued:
+                saved[key] = issued
+    print(f"Date atto disponibili: {len(saved)}; pagine di dettaglio consultate: {len(to_fetch)}")
+    return saved
+
+
+def eligible(acts, source: str, today: date, issue_dates: dict | None = None):
     rows, seen = [], set()
     ordered = sorted(
         acts,
@@ -95,6 +168,7 @@ def eligible(acts, source: str, today: date):
         rows.append({
             "codice": code,
             "titolo": title,
+            "data_emissione": (issue_dates or {}).get(key),
             "categoria": category_for(act.typology),
             "argomento": topic_for(title),
             "inizio_pubblicazione": act.start_date.isoformat(),
@@ -104,12 +178,12 @@ def eligible(acts, source: str, today: date):
     return rows
 
 
-def records_for_site(acts, source: str, today: date | None = None):
+def records_for_site(acts, source: str, today: date | None = None, issue_dates: dict | None = None):
     """Solo pubblicazioni correnti con titolo originale filtrato."""
     today = today or datetime.now(ZoneInfo("Europe/Rome")).date()
     return [
         {k: v for k, v in row.items() if k not in {"categoria", "argomento"}}
-        for row in eligible(acts, source, today)
+        for row in eligible(acts, source, today, issue_dates)
         if row["fine_pubblicazione"] >= today.isoformat()
     ]
 
@@ -123,7 +197,7 @@ def load_history(path: Path) -> list[dict]:
     return data["items"]
 
 
-def merge_history(history: list[dict], acts, source: str, today: date) -> list[dict]:
+def merge_history(history: list[dict], acts, source: str, today: date, issue_dates: dict | None = None) -> list[dict]:
     """Conserva esclusivamente metadati a vocabolario controllato."""
     merged = {}
     for entry in history:
@@ -150,12 +224,19 @@ def merge_history(history: list[dict], acts, source: str, today: date) -> list[d
             "fine_pubblicazione": end,
             "link_istituzionale": safe_link(entry.get("link_istituzionale", ""), source),
         }
-    for row in eligible(acts, source, today):
+        issued = valid_issue_date(entry.get("data_emissione"), today)
+        if issued:
+            merged[key]["data_emissione"] = issued
+    for row in eligible(acts, source, today, issue_dates):
         key = (row["codice"], row["inizio_pubblicazione"])
+        previous_issued = merged.get(key, {}).get("data_emissione")
         merged[key] = {k: row[k] for k in (
             "codice", "categoria", "argomento", "inizio_pubblicazione",
             "fine_pubblicazione", "link_istituzionale"
         )}
+        issued = valid_issue_date(row.get("data_emissione"), today) or previous_issued
+        if issued:
+            merged[key]["data_emissione"] = issued
     return sorted(
         merged.values(),
         key=lambda item: (item["inizio_pubblicazione"], item["codice"]),
@@ -181,12 +262,13 @@ def archive_for_site(history: list[dict], current: list[dict], today: date):
 def export(
     output: Path, source: str, acts, state: str,
     history_path: Path | None = None, today: date | None = None,
+    issue_dates: dict | None = None,
 ) -> int:
     today = today or datetime.now(ZoneInfo("Europe/Rome")).date()
     history_path = history_path or Path("history/index.json")
     old_history = load_history(history_path)
-    current = records_for_site(acts, source, today) if state == "ok" else []
-    all_history = merge_history(old_history, acts if state == "ok" else [], source, today)
+    current = records_for_site(acts, source, today, issue_dates) if state == "ok" else []
+    all_history = merge_history(old_history, acts if state == "ok" else [], source, today, issue_dates)
     if all_history != old_history:
         history_path.parent.mkdir(parents=True, exist_ok=True)
         history_path.write_text(
@@ -230,7 +312,9 @@ def main() -> int:
     except ScraperError as exc:
         print(f"Acquisizione non disponibile: {type(exc).__name__}")
         acts, state = [], "non_disponibile"
-    count = export(args.output, args.base_url, acts, state, args.history)
+    today = datetime.now(ZoneInfo("Europe/Rome")).date()
+    issue_dates = collect_issue_dates(acts, args.base_url, today, load_history(args.history)) if state == "ok" else {}
+    count = export(args.output, args.base_url, acts, state, args.history, today, issue_dates)
     print(f"Stato: {state}; atti correnti: {count}")
     return 0
 

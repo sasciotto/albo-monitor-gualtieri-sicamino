@@ -7,16 +7,18 @@ https://sasciotto.github.io/albo-monitor-gualtieri-sicamino/
 
 Il repository pubblico acquisisce ogni giorno l'Albo tramite GitHub Actions. Il sito presenta due viste:
 
-- **Pubblicazioni correnti**: titolo originale, codice, date di inizio e fine, collegamento alla fonte ufficiale.
-- **Archivio storico**: indice progressivo di tutti i rilevamenti pubblicabili dal momento dell'attivazione, con codice, categoria, argomento controllato, date e collegamento ufficiale. Durante il periodo corrente può mostrare il titolo rilevato in quella esecuzione; una volta scaduto, mostra un'etichetta sintetica (non l'originale).
+- **Pubblicazioni correnti**: titolo originale, codice, **data emissione (Data atto)** quando disponibile, sola **scadenza della pubblicazione**, collegamento alla fonte ufficiale.
+- **Archivio storico**: indice progressivo di tutti i rilevamenti pubblicabili dal momento dell'attivazione, con codice, categoria, argomento controllato, data dell'atto quando disponibile, date di pubblicazione e collegamento ufficiale. Durante il periodo corrente può mostrare il titolo rilevato in quella esecuzione; una volta scaduto, mostra un'etichetta sintetica (non l'originale).
 
 Non è un archivio retroattivo di tutti gli atti degli anni precedenti: lo storico parte dalla prima esecuzione del nuovo workflow, salvo eventuali importazioni future verificate.
+
+La data di emissione deriva dalla voce **"Data atto"** delle pagine di dettaglio istituzionali; non viene confusa con l'inizio pubblicazione. L'estrazione consulta fino a 90 pagine di dettaglio per esecuzione (massimo 3 richieste parallele) e memorizza nel file storico soltanto la data verificata. Se non è presente o il sito non risponde, il portale visualizza **Non disponibile** e non inventa il valore. Le date già acquisite sono riutilizzate nei controlli successivi. Nelle schede web appare solo la **scadenza** della pubblicazione; l'inizio resta nei dati interni per distinguere le pubblicazioni correnti.
 
 L'archivio cumulativo è contenuto in `history/index.json` ed è aggiornato automaticamente dal workflow `.github/workflows/publish-pages.yml`. Il job richiede **contents: write** per aggiungere il commit quotidiano; non sono necessarie credenziali Telegram. La pagina è costruita da un artefatto statico `site/data/albo.json`, non salvato nel repository. Gli aggiornamenti sono impostati alle **05:17 UTC**, con eventuali ritardi da parte di GitHub.
 
 ## Sicurezza e protezione dati
 
-Lo storico in Git **non contiene titoli originali degli atti** o dati dei richiedenti. Registra esclusivamente un numero di repertorio nel formato ammesso, una categoria amministrativa ricavata da un vocabolario controllato, un argomento generale ricavato da parole chiave, date e un collegamento all'Albo istituzionale. Lo stesso filtro di sensibilità utilizzato da Telegram esclude le pubblicazioni segnalate. Non vengono pubblicati documenti PDF o allegati.
+Lo storico in Git **non contiene titoli originali degli atti** o dati dei richiedenti. Registra esclusivamente un numero di repertorio nel formato ammesso, una categoria amministrativa ricavata da un vocabolario controllato, un argomento generale ricavato da parole chiave, data dell'atto quando verificata, date di pubblicazione e un collegamento all'Albo istituzionale. Lo stesso filtro di sensibilità utilizzato da Telegram esclude le pubblicazioni segnalate. Non vengono pubblicati documenti PDF o allegati.
 
 Gli identificativi, i collegamenti e anche i titoli correnti possono comunque consentire di individuare persone: **questa misura non è una garanzia di conformità al GDPR**. Occorre una valutazione della base giuridica, della minimizzazione e dell'eventuale conservazione. Ricordare che il contenuto committato in Git può permanere nella cronologia anche dopo la cancellazione dal file corrente: evitare di caricare informazioni riservate o nominative nello storico.
 
