@@ -26,8 +26,8 @@ CODE = re.compile(r"^[0-9]{1,12}(?:[/._-][0-9]{2,6})?$", re.ASCII)
 MAX_ARCHIVE = 10000
 MAX_DETAIL_LOOKUPS = 90
 ACT_DATE = re.compile(
-    r"\\bdata\\s+(?:(?:dell['’]\\s*)?atto|di\\s+adozione|di\\s+emissione)\\s*[:\\-]?\\s*"
-    r"(\\d{2}[/.\\-]\\d{2}[/.\\-]\\d{4}|\\d{4}-\\d{2}-\\d{2})",
+    r"\bdata\s+(?:(?:dell['’]\s*)?atto|di\s+adozione|di\s+emissione)\s*[:\-]?\s*"
+    r"(\d{2}[/.\-]\d{2}[/.\-]\d{4}|\d{4}-\d{2}-\d{2})",
     re.IGNORECASE,
 )
 
