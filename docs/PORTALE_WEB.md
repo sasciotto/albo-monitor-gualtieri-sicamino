@@ -5,7 +5,7 @@ https://sasciotto.github.io/albo-monitor-gualtieri-sicamino/
 
 ## Architettura
 
-Il repository pubblico acquisisce ogni giorno l'Albo tramite GitHub Actions. Il sito presenta due viste:
+Il repository pubblico acquisisce tre volte al giorno l'Albo tramite GitHub Actions. Il sito presenta due viste:
 
 - **Pubblicazioni correnti**: titolo originale, codice, **data emissione (Data atto)** quando disponibile, sola **scadenza della pubblicazione**, collegamento alla fonte ufficiale.
 - **Archivio storico**: indice progressivo di tutti i rilevamenti pubblicabili dal momento dell'attivazione, con codice, categoria, argomento controllato, data dell'atto quando disponibile, date di pubblicazione e collegamento ufficiale. Durante il periodo corrente può mostrare il titolo rilevato in quella esecuzione; una volta scaduto, mostra un'etichetta sintetica (non l'originale).
@@ -14,7 +14,7 @@ Non è un archivio retroattivo di tutti gli atti degli anni precedenti: lo stori
 
 La data di emissione deriva dalla voce **"Data atto"** delle pagine di dettaglio istituzionali; non viene confusa con l'inizio pubblicazione. L'estrazione consulta fino a 90 pagine di dettaglio per esecuzione (massimo 3 richieste parallele) e memorizza nel file storico soltanto la data verificata. Se non è presente o il sito non risponde, il portale visualizza **Non disponibile** e non inventa il valore. Le date già acquisite sono riutilizzate nei controlli successivi. Nelle schede web appare solo la **scadenza** della pubblicazione; l'inizio resta nei dati interni per distinguere le pubblicazioni correnti.
 
-L'archivio cumulativo è contenuto in `history/index.json` ed è aggiornato automaticamente dal workflow `.github/workflows/publish-pages.yml`. Il job richiede **contents: write** per aggiungere il commit quotidiano; non sono necessarie credenziali Telegram. La pagina è costruita da un artefatto statico `site/data/albo.json`, non salvato nel repository. Gli aggiornamenti sono impostati alle **05:17 UTC**, con eventuali ritardi da parte di GitHub.
+L'archivio cumulativo è contenuto in `history/index.json` ed è aggiornato automaticamente dal workflow `.github/workflows/publish-pages.yml`. Il job richiede **contents: write** per registrare gli aggiornamenti dell'indice storico; non sono necessarie credenziali Telegram. La pagina è costruita da un artefatto statico `site/data/albo.json`, non salvato nel repository. Gli aggiornamenti sono programmati **tre volte al giorno, alle 05:17, 11:17 e 17:17 UTC**, corrispondenti alle **06:17, 12:17 e 18:17 italiane in inverno** e alle **07:17, 13:17 e 19:17 in estate**. GitHub può ritardare l'avvio o non garantire la puntualità assoluta. L'aggiornamento effettivo del sito avviene al termine di acquisizione e pubblicazione.
 
 ## Sicurezza e protezione dati
 
