@@ -8,7 +8,6 @@ on:
       - '.github/workflows/publish-pages.yml'
       - 'site/**'
       - 'scripts/export_web.py'
-      - 'scripts/titoli-approvati.json'
       - 'src/**'
       - 'requirements.txt'
   schedule:

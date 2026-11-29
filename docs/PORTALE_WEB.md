@@ -1,31 +1,33 @@
 # Portale web Albo Monitor
 
-Il portale viene generato da GitHub Actions usando **GitHub Pages**. Non richiede un server o un computer acceso. L'automazione Telegram del repository privato non viene modificata.
+Il portale viene generato da GitHub Actions e pubblicato su **GitHub Pages**. Non richiede server o computer acceso. Il repository operativo privato e l'automazione Telegram non vengono modificati.
 
-## Prima pubblicazione
-1. Aprire il repository pubblico: https://github.com/sasciotto/albo-monitor-gualtieri-sicamino
-2. In **Settings → Pages → Build and deployment → Source**, scegliere **GitHub Actions**.
-3. In **Actions** aprire **Portale Albo Monitor (GitHub Pages)** e selezionare **Run workflow**.
-4. Controllare i job **build** e **deploy**. L'indirizzo previsto è https://sasciotto.github.io/albo-monitor-gualtieri-sicamino/ .
+Indirizzo: https://sasciotto.github.io/albo-monitor-gualtieri-sicamino/
 
-Il workflow è attivato anche quando i file del portale cambiano e ogni giorno alle **05:17 UTC**. GitHub può ritardare una schedulazione. Se il controllo fallisce, il portale segnala dati non disponibili e non ripropone informazioni precedenti.
+## Pubblicazione giornaliera
 
-## Come approvare un titolo
-Per prudenza, il sito non espone automaticamente il titolo originale. Se un atto è stato valutato come idoneo, aprire `scripts/titoli-approvati.json` e aggiungere la coppia numero repertorio / titolo completo originale. L'approvazione vale **solo se il testo coincide esattamente**; in caso contrario compare "Pubblicazione amministrativa". Non approvare titoli contenenti dati personali o informazioni delicate.
+Ogni giorno alle **05:17 UTC** il workflow `.github/workflows/publish-pages.yml` visita l'Albo di Gualtieri Sicaminò, seleziona le pubblicazioni con inizio e fine compatibili con la data corrente e genera `site/data/albo.json` durante il build. Il file JSON è caricato come artifact di Pages: **non viene salvato nel repository**. GitHub può ritardare una schedulazione.
 
-Esempio fittizio da non lasciare nella configurazione reale:
-```json
-{"titoli_approvati":{"123/2026":"Manutenzione ordinaria delle strade comunali"}}
-```
+La pagina web mostra, nell'ordine:
+1. **Codice dell'atto** (repertorio di formato amministrativo ammesso).
+2. **Titolo** così come rilevato dallo scraper, dopo normalizzazione degli spazi.
+3. **Approfondimento**, un collegamento HTTPS verso la pagina del medesimo dominio istituzionale, oppure all'Albo generale se manca un collegamento di dettaglio.
 
-Sono esportati soltanto codici amministrativi con formato numerico, titoli verificati e collegamenti HTTPS allo stesso sito ufficiale. I dati sono selezionati solo durante il periodo di pubblicazione indicato dalla fonte. Atti segnalati dal filtro di sensibilità sono esclusi. **Non vengono pubblicati database SQLite, PDF, allegati, dati dei richiedenti, tipologie, CSV o storico**.
+La ricerca sul sito funziona per codice e titolo.
 
-Il filtro automatico e il controllo dei codici non garantiscono da soli la conformità legale. Anche un codice può consentire di identificare un interessato; prima della pubblicazione verificare la base giuridica e considerare la limitazione della diffusione.
+## Precauzioni di pubblicazione
 
-## Verifiche
-- Controllare che il sito riporti sempre la dicitura **non ufficiale**.
-- Verificare link alla fonte e assenza di informazioni personali nel JSON pubblico.
-- Verificare il risultato da cellulare.
-- Se serve un altro Comune, adattare il controllo host nel codice di esportazione e nel browser; non basta cambiare una variabile.
+Il portale utilizza **lo stesso filtro automatico di sensibilità del riepilogo Telegram** (`albo_monitor.report.is_sensitive`), escludendo gli atti segnalati. Scarta inoltre atti senza date di pubblicazione verificabili, scaduti o non ancora pubblicati, codici non numerici secondo la regola prevista e titoli vuoti. Non esporta database SQLite, documenti, allegati, nomi dei richiedenti o archivi storici.
 
-Per assistenza sulla pubblicazione: GitHub, Settings → Pages e la scheda Actions.
+**Il filtro per parole chiave non garantisce l'assenza di dati personali nei titoli.** L'esposizione dei titoli in un portale indipendente richiede una verifica della liceità del trattamento e della base giuridica. Per una messa in esercizio su larga scala è opportuno definire una revisione dei titoli o una politica redazionale più restrittiva. La pagina ha `noindex`, ma ciò non equivale a riservatezza.
+
+Il portale è **indipendente e non ufficiale**. Non conferisce effetti di pubblicità legale: la fonte autentica resta l'Albo Pretorio del Comune. Se l'acquisizione fallisce, viene pubblicato un indice vuoto con stato di indisponibilità, non una copia obsoleta.
+
+## Come verificare la pubblicazione
+
+1. Nel repository pubblico aprire **Actions → Portale Albo Monitor (GitHub Pages)**.
+2. Verificare che i job **build** e **deploy** siano verdi.
+3. Aprire https://sasciotto.github.io/albo-monitor-gualtieri-sicamino/ e controllare codice, titolo, link di approfondimento e ricerca.
+4. Verificare i dati e il comportamento anche da cellulare.
+
+Per adattare il sistema a un altro Comune occorre controllare la compatibilità dello scraper e adattare i controlli sul dominio ufficiale nello script Python e nel codice JavaScript.

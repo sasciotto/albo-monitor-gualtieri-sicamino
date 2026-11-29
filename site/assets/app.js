@@ -8,7 +8,7 @@ function render() {
   const body=$("rows"); body.replaceChildren();
   for(const act of items){
     const tr=document.createElement("tr");
-    for(const value of [act.titolo,act.codice]){
+    for(const value of [act.codice,act.titolo]){
       const td=document.createElement("td");td.textContent=value;tr.appendChild(td);
     }
     const td=document.createElement("td");
