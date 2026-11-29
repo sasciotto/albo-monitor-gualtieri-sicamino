@@ -23,8 +23,10 @@ class IndexTests(unittest.TestCase):
         ]
         result = records_for_site(acts, SOURCE, today)
         self.assertEqual(result, [{
-            "titolo": "Manutenzione delle strade",
             "codice": "123/2026",
+            "titolo": "Manutenzione delle strade",
+            "inizio_pubblicazione": "2026-11-25",
+            "fine_pubblicazione": "2026-12-05",
             "link_istituzionale": "https://comune.gualtieri.me.it/atto/123",
         }])
 
@@ -46,7 +48,9 @@ class IndexTests(unittest.TestCase):
             acts = [Act("451/2026", "Avviso lavori pubblici", "Avviso", "Non pubblicare richiedente", today, today, SOURCE)]
             self.assertEqual(export(out, SOURCE, acts, "ok"), 1)
             data = json.loads((out / "data/albo.json").read_text(encoding="utf-8"))
-            self.assertEqual(set(data["pubblicazioni"][0]), {"codice", "titolo", "link_istituzionale"})
+            self.assertEqual(set(data["pubblicazioni"][0]), {"codice", "titolo", "inizio_pubblicazione", "fine_pubblicazione", "link_istituzionale"})
+            self.assertEqual(data["pubblicazioni"][0]["inizio_pubblicazione"], today.isoformat())
+            self.assertEqual(data["pubblicazioni"][0]["fine_pubblicazione"], today.isoformat())
             self.assertNotIn("Non pubblicare richiedente", json.dumps(data))
             self.assertEqual(export(out, SOURCE, acts, "non_disponibile"), 0)
             missing = json.loads((out / "data/albo.json").read_text(encoding="utf-8"))

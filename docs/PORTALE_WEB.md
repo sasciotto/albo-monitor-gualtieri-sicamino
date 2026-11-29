@@ -11,7 +11,8 @@ Ogni giorno alle **05:17 UTC** il workflow `.github/workflows/publish-pages.yml`
 La pagina web mostra, nell'ordine:
 1. **Codice dell'atto** (repertorio di formato amministrativo ammesso).
 2. **Titolo** così come rilevato dallo scraper, dopo normalizzazione degli spazi.
-3. **Approfondimento**, un collegamento HTTPS verso la pagina del medesimo dominio istituzionale, oppure all'Albo generale se manca un collegamento di dettaglio.
+3. **Inizio pubblicazione** e **fine pubblicazione**, ricavate dall'Albo e visualizzate nel formato italiano GG/MM/AAAA (nel JSON in ISO YYYY-MM-DD).
+4. **Approfondimento**, un collegamento HTTPS verso la pagina del medesimo dominio istituzionale, oppure all'Albo generale se manca un collegamento di dettaglio.
 
 La ricerca sul sito funziona per codice e titolo.
 
@@ -27,7 +28,7 @@ Il portale è **indipendente e non ufficiale**. Non conferisce effetti di pubbli
 
 1. Nel repository pubblico aprire **Actions → Portale Albo Monitor (GitHub Pages)**.
 2. Verificare che i job **build** e **deploy** siano verdi.
-3. Aprire https://sasciotto.github.io/albo-monitor-gualtieri-sicamino/ e controllare codice, titolo, link di approfondimento e ricerca.
+3. Aprire https://sasciotto.github.io/albo-monitor-gualtieri-sicamino/ e controllare codice, titolo, date di inizio e fine pubblicazione, link di approfondimento e ricerca.
 4. Verificare i dati e il comportamento anche da cellulare.
 
 Per adattare il sistema a un altro Comune occorre controllare la compatibilità dello scraper e adattare i controlli sul dominio ufficiale nello script Python e nel codice JavaScript.

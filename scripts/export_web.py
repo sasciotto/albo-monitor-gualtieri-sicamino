@@ -31,7 +31,7 @@ def safe_link(url: str, source: str) -> str:
 
 
 def records_for_site(acts, source: str, today: date | None = None):
-    """Espone titoli e codici degli atti correnti, con lo stesso filtro di Telegram."""
+    """Espone codici, titoli e date di pubblicazione degli atti correnti."""
     today = today or date.today()
     rows, seen = [], set()
     ordered = sorted(acts, key=lambda act: (act.start_date or date.min, act.repertorio), reverse=True)
@@ -47,8 +47,13 @@ def records_for_site(acts, source: str, today: date | None = None):
         if not title:
             continue
         seen.add(code)
-        rows.append({"titolo": title, "codice": code,
-                     "link_istituzionale": safe_link(act.detail_url, source)})
+        rows.append({
+            "codice": code,
+            "titolo": title,
+            "inizio_pubblicazione": act.start_date.isoformat(),
+            "fine_pubblicazione": act.end_date.isoformat(),
+            "link_istituzionale": safe_link(act.detail_url, source),
+        })
     return rows
 
 
