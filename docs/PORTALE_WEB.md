@@ -1,34 +1,37 @@
-# Portale web Albo Monitor
+# Portale Albo Monitor – Pubblicazioni e archivio storico
 
-Il portale viene generato da GitHub Actions e pubblicato su **GitHub Pages**. Non richiede server o computer acceso. Il repository operativo privato e l'automazione Telegram non vengono modificati.
+Il sito è pubblicato su GitHub Pages all'indirizzo:
+https://sasciotto.github.io/albo-monitor-gualtieri-sicamino/
 
-Indirizzo: https://sasciotto.github.io/albo-monitor-gualtieri-sicamino/
+## Architettura
 
-## Pubblicazione giornaliera
+Il repository pubblico acquisisce ogni giorno l'Albo tramite GitHub Actions. Il sito presenta due viste:
 
-Ogni giorno alle **05:17 UTC** il workflow `.github/workflows/publish-pages.yml` visita l'Albo di Gualtieri Sicaminò, seleziona le pubblicazioni con inizio e fine compatibili con la data corrente e genera `site/data/albo.json` durante il build. Il file JSON è caricato come artifact di Pages: **non viene salvato nel repository**. GitHub può ritardare una schedulazione.
+- **Pubblicazioni correnti**: titolo originale, codice, date di inizio e fine, collegamento alla fonte ufficiale.
+- **Archivio storico**: indice progressivo di tutti i rilevamenti pubblicabili dal momento dell'attivazione, con codice, categoria, argomento controllato, date e collegamento ufficiale. Durante il periodo corrente può mostrare il titolo rilevato in quella esecuzione; una volta scaduto, mostra un'etichetta sintetica (non l'originale).
 
-La pagina web mostra, nell'ordine:
-1. **Codice dell'atto** (repertorio di formato amministrativo ammesso).
-2. **Titolo** così come rilevato dallo scraper, dopo normalizzazione degli spazi.
-3. **Inizio pubblicazione** e **fine pubblicazione**, ricavate dall'Albo e visualizzate nel formato italiano GG/MM/AAAA (nel JSON in ISO YYYY-MM-DD).
-4. **Approfondimento**, un collegamento HTTPS verso la pagina del medesimo dominio istituzionale, oppure all'Albo generale se manca un collegamento di dettaglio.
+Non è un archivio retroattivo di tutti gli atti degli anni precedenti: lo storico parte dalla prima esecuzione del nuovo workflow, salvo eventuali importazioni future verificate.
 
-La ricerca sul sito funziona per codice e titolo.
+L'archivio cumulativo è contenuto in `history/index.json` ed è aggiornato automaticamente dal workflow `.github/workflows/publish-pages.yml`. Il job richiede **contents: write** per aggiungere il commit quotidiano; non sono necessarie credenziali Telegram. La pagina è costruita da un artefatto statico `site/data/albo.json`, non salvato nel repository. Gli aggiornamenti sono impostati alle **05:17 UTC**, con eventuali ritardi da parte di GitHub.
 
-## Precauzioni di pubblicazione
+## Sicurezza e protezione dati
 
-Il portale utilizza **lo stesso filtro automatico di sensibilità del riepilogo Telegram** (`albo_monitor.report.is_sensitive`), escludendo gli atti segnalati. Scarta inoltre atti senza date di pubblicazione verificabili, scaduti o non ancora pubblicati, codici non numerici secondo la regola prevista e titoli vuoti. Non esporta database SQLite, documenti, allegati, nomi dei richiedenti o archivi storici.
+Lo storico in Git **non contiene titoli originali degli atti** o dati dei richiedenti. Registra esclusivamente un numero di repertorio nel formato ammesso, una categoria amministrativa ricavata da un vocabolario controllato, un argomento generale ricavato da parole chiave, date e un collegamento all'Albo istituzionale. Lo stesso filtro di sensibilità utilizzato da Telegram esclude le pubblicazioni segnalate. Non vengono pubblicati documenti PDF o allegati.
 
-**Il filtro per parole chiave non garantisce l'assenza di dati personali nei titoli.** L'esposizione dei titoli in un portale indipendente richiede una verifica della liceità del trattamento e della base giuridica. Per una messa in esercizio su larga scala è opportuno definire una revisione dei titoli o una politica redazionale più restrittiva. La pagina ha `noindex`, ma ciò non equivale a riservatezza.
+Gli identificativi, i collegamenti e anche i titoli correnti possono comunque consentire di individuare persone: **questa misura non è una garanzia di conformità al GDPR**. Occorre una valutazione della base giuridica, della minimizzazione e dell'eventuale conservazione. Ricordare che il contenuto committato in Git può permanere nella cronologia anche dopo la cancellazione dal file corrente: evitare di caricare informazioni riservate o nominative nello storico.
 
-Il portale è **indipendente e non ufficiale**. Non conferisce effetti di pubblicità legale: la fonte autentica resta l'Albo Pretorio del Comune. Se l'acquisizione fallisce, viene pubblicato un indice vuoto con stato di indisponibilità, non una copia obsoleta.
+Le date degli atti sono interpretate nella zona oraria **Europe/Rome**. Gli atti con data iniziale futura, senza date verificabili o segnalati dal filtro non sono pubblicati. Se lo scraping fallisce, il sito segnala il problema, mantiene il precedente indice storico e non mostra pubblicazioni correnti potenzialmente obsolete.
 
-## Come verificare la pubblicazione
+## Aspetto e accessibilità
+
+Il sito utilizza schede responsive al posto della vecchia tabella larga. Su smartphone le informazioni sono disposte verticalmente. Sono disponibili la ricerca per testo o codice, il filtro per anno e i pulsanti per passare fra le due viste. I contenuti dinamici sono inseriti come testo, non come HTML.
+
+## Verifica del funzionamento
 
 1. Nel repository pubblico aprire **Actions → Portale Albo Monitor (GitHub Pages)**.
-2. Verificare che i job **build** e **deploy** siano verdi.
-3. Aprire https://sasciotto.github.io/albo-monitor-gualtieri-sicamino/ e controllare codice, titolo, date di inizio e fine pubblicazione, link di approfondimento e ricerca.
-4. Verificare i dati e il comportamento anche da cellulare.
+2. Controllare che i job **build** e **deploy** siano verdi.
+3. Aprire il sito, verificare entrambe le viste, ricerca, date e collegamenti.
+4. Controllare `history/index.json`: deve contenere soltanto codici, categorie, argomenti, date e URL.
+5. Controllare il sito da uno smartphone.
 
-Per adattare il sistema a un altro Comune occorre controllare la compatibilità dello scraper e adattare i controlli sul dominio ufficiale nello script Python e nel codice JavaScript.
+Il repository privato usato per le notifiche Telegram non viene modificato.

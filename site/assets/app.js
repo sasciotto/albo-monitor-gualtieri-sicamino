@@ -1,51 +1,140 @@
 "use strict";
-const $ = (id) => document.getElementById(id);
-let records = [], loaded = false;
-function showNotice(message) { $("notice").textContent=message; $("notice").hidden=!message; }
-function displayDate(value) {
+const el = (id) => document.getElementById(id);
+const SOURCE = "https://comune.gualtieri.me.it/albo-pretorio";
+let view = "current";
+let current = [];
+let history = [];
+let available = false;
+
+function dateIT(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return "—";
-  const [year, month, day] = value.split("-");
-  return day + "/" + month + "/" + year;
+  return value.slice(8, 10) + "/" + value.slice(5, 7) + "/" + value.slice(0, 4);
 }
-function render() {
-  const q=$("search").value.trim().toLocaleLowerCase("it");
-  const items=records.filter(a => !q || (a.titolo+" "+a.codice).toLocaleLowerCase("it").includes(q));
-  const body=$("rows"); body.replaceChildren();
-  for(const act of items){
-    const tr=document.createElement("tr");
-    for(const value of [act.codice,act.titolo,displayDate(act.inizio_pubblicazione),displayDate(act.fine_pubblicazione)]){
-      const td=document.createElement("td");td.textContent=value;tr.appendChild(td);
+function officialLink(value) {
+  try {
+    const u = new URL(value);
+    if (u.protocol === "https:" && u.hostname === "comune.gualtieri.me.it" && !u.username && !u.password && (!u.port || u.port === "443")) return u.href;
+  } catch (_) {}
+  return SOURCE;
+}
+function create(tag, name, text) {
+  const node = document.createElement(tag);
+  if (name) node.className = name;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function addDate(parent, label, value) {
+  const span = create("span", "", label + ": ");
+  const time = create("time", "", dateIT(value));
+  time.dateTime = value;
+  span.appendChild(time);
+  parent.appendChild(span);
+}
+function entryCard(item, archived) {
+  const article = create("article", "entry");
+  const body = create("div", "entry-main");
+  const meta = create("div", "entry-top");
+  meta.appendChild(create("span", "code", item.codice));
+  if (archived) {
+    meta.appendChild(create("span", "category", item.categoria || "Attività amministrativa"));
+    const status = item.stato === "corrente" ? "In pubblicazione" : "Pubblicazione conclusa";
+    meta.appendChild(create("span", "state" + (item.stato === "corrente" ? "" : " done"), status));
+  }
+  body.appendChild(meta);
+  body.appendChild(create("h3", "", item.titolo || "Atto amministrativo"));
+  const dates = create("p", "dates");
+  addDate(dates, "Dal", item.inizio_pubblicazione);
+  addDate(dates, "Al", item.fine_pubblicazione);
+  body.appendChild(dates);
+  article.appendChild(body);
+  const a = create("a", "entry-link", "Approfondisci ↗");
+  a.href = officialLink(item.link_istituzionale);
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.setAttribute("aria-label", "Consulta la fonte ufficiale per l'atto " + item.codice);
+  article.appendChild(a);
+  return article;
+}
+function yearsFor(list) {
+  return [...new Set(list.map(x => (x.inizio_pubblicazione || "").slice(0, 4)).filter(x => /^\d{4}$/.test(x)))].sort().reverse();
+}
+function setYearOptions() {
+  const select = el("year");
+  select.replaceChildren(new Option("Tutti gli anni", "all"));
+  for (const year of yearsFor(view === "current" ? current : history)) select.add(new Option(year, year));
+}
+function draw() {
+  const q = el("search").value.trim().toLocaleLowerCase("it");
+  const year = el("year").value;
+  const list = view === "current" ? current : history;
+  const items = list.filter(x => {
+    const haystack = [x.codice, x.titolo, x.categoria, x.argomento].filter(Boolean).join(" ").toLocaleLowerCase("it");
+    return (!q || haystack.includes(q)) && (year === "all" || x.inizio_pubblicazione.startsWith(year));
+  });
+  const container = el("items");
+  container.replaceChildren();
+  const batch = document.createDocumentFragment();
+  for (const item of items) batch.appendChild(entryCard(item, view === "history"));
+  container.appendChild(batch);
+  el("result-count").textContent = items.length + (items.length === 1 ? " risultato" : " risultati");
+  el("empty").hidden = items.length !== 0;
+  if (items.length === 0) el("empty").textContent = view === "history" && history.length === 0
+    ? "L'archivio viene costruito progressivamente dai prossimi controlli giornalieri. Nessun atto ancora registrato."
+    : "Nessuna pubblicazione trovata. Prova a modificare i filtri.";
+}
+function switchTab(next) {
+  view = next;
+  for (const name of ["current", "history"]) {
+    const tab = el("tab-" + name);
+    const active = name === next;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+  }
+  el("list-panel").setAttribute("aria-labelledby", "tab-" + next);
+  el("section-description").textContent = next === "current"
+    ? "Atti individuati come attualmente pubblicati nell'Albo Pretorio ufficiale."
+    : "Indice dei rilevamenti giornalieri. Dopo la scadenza i titoli originali non vengono conservati automaticamente nell'archivio.";
+  el("search").value = "";
+  setYearOptions();
+  draw();
+}
+async function load() {
+  try {
+    const response = await fetch("./data/albo.json", {cache: "no-store"});
+    if (!response.ok) throw new Error("File dati non disponibile");
+    const data = await response.json();
+    const updated = new Date(data.aggiornato_utc);
+    if (!Number.isFinite(updated.getTime()) || updated.getTime() - Date.now() > 300000) throw new Error("Data aggiornamento non valida");
+    current = Array.isArray(data.pubblicazioni) ? data.pubblicazioni.filter(x => x && typeof x.codice === "string" && typeof x.titolo === "string" && typeof x.inizio_pubblicazione === "string" && typeof x.fine_pubblicazione === "string") : [];
+    history = Array.isArray(data.archivio) ? data.archivio.filter(x => x && typeof x.codice === "string" && typeof x.titolo === "string" && typeof x.inizio_pubblicazione === "string" && typeof x.fine_pubblicazione === "string") : [];
+    available = true;
+    el("current-total").textContent = current.length.toLocaleString("it-IT");
+    el("history-total").textContent = history.length.toLocaleString("it-IT");
+    el("last-update").textContent = updated.toLocaleString("it-IT", {dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Rome"});
+    const stale = Date.now() - updated.getTime() > 36 * 3600000;
+    if (data.stato !== "ok" || stale) {
+      const message = data.stato !== "ok"
+        ? "L'ultimo controllo dell'Albo non è riuscito. Le pubblicazioni correnti non sono disponibili; lo storico già registrato rimane consultabile."
+        : "I dati potrebbero non essere aggiornati. Verifica sempre la fonte comunale.";
+      el("alert").textContent = message;
+      el("alert").hidden = false;
     }
-    const td=document.createElement("td");
-    try {
-      const url=new URL(act.link_istituzionale);
-      if(url.protocol==="https:" && url.hostname==="comune.gualtieri.me.it" && !url.username && !url.password && (url.port===""||url.port==="443")){
-        const a=document.createElement("a");a.href=url.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Apri sull'Albo ↗";td.appendChild(a);
-      } else {td.textContent="Consulta l'Albo ufficiale";}
-    } catch {td.textContent="Consulta l'Albo ufficiale";}
-    tr.appendChild(td);body.appendChild(tr);
-  }
-  $("count").textContent=items.length+" risultati";
-  $("empty").hidden=items.length!==0;
-}
-async function load(){
-  try{
-    const response=await fetch("./data/albo.json",{cache:"no-store"});
-    if(!response.ok)throw new Error("Dati non disponibili");
-    const data=await response.json();
-    const updated=new Date(data.aggiornato_utc);
-    if(!Array.isArray(data.pubblicazioni)||!Number.isFinite(updated.getTime())||updated.getTime()>Date.now()+300000||Date.now()-updated.getTime()>36*3600000)throw new Error("Dati non aggiornati");
-    records=data.pubblicazioni.filter(a=>a && typeof a.titolo==="string" && typeof a.codice==="string" && typeof a.link_istituzionale==="string" && typeof a.inizio_pubblicazione==="string" && typeof a.fine_pubblicazione==="string");
-    loaded=true;
-    $("total").textContent=records.length.toLocaleString("it-IT");
-    $("updated").textContent=updated.toLocaleString("it-IT",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Rome"});
-    if(data.stato!=="ok")showNotice("L'acquisizione automatica non è riuscita. Riprova più tardi o consulta l'Albo ufficiale.");
-    render();
-  } catch(e) {
-    records=[];$("total").textContent="—";$("updated").textContent="Non disponibile";$("count").textContent="Dati non disponibili";$("rows").replaceChildren();$("empty").hidden=true;
-    showNotice("L'elenco non è al momento disponibile. Per consultare gli atti usa il collegamento all'Albo ufficiale.");
-    console.error("Impossibile caricare l'indice",e);
+    switchTab("current");
+  } catch (error) {
+    el("current-total").textContent = "—";
+    el("history-total").textContent = "—";
+    el("last-update").textContent = "Non disponibile";
+    el("result-count").textContent = "Dati non disponibili";
+    el("alert").textContent = "Il servizio non è al momento disponibile. Consulta l'Albo Pretorio ufficiale.";
+    el("alert").hidden = false;
+    el("items").replaceChildren();
+    el("empty").hidden = true;
+    console.error(error);
   }
 }
-$("search").addEventListener("input",()=>{if(loaded)render();});
+for (const name of ["current", "history"]) el("tab-" + name).addEventListener("click", () => {if (available) switchTab(name);});
+el("search").addEventListener("input", () => {if (available) draw();});
+el("year").addEventListener("change", () => {if (available) draw();});
+el("reset").addEventListener("click", () => {el("search").value=""; el("year").value="all"; if (available) draw();});
 load();

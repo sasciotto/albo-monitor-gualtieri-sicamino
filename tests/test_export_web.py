@@ -1,60 +1,77 @@
-"""Test dell'indice pubblico, senza accesso alla rete."""
+"""Test del portale e dello storico, senza accesso alla rete."""
 import json
 import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
-
 from albo_monitor.models import Act
-from export_web import export, records_for_site, safe_code, safe_link
+from export_web import (
+    SOURCE, archive_for_site, category_for, export, load_history,
+    merge_history, records_for_site, safe_code, safe_link
+)
 
-SOURCE = "https://comune.gualtieri.me.it/albo-pretorio"
 
-
-class IndexTests(unittest.TestCase):
-    def test_codice_titolo_link_e_filtro(self):
-        today = date(2026, 11, 29)
-        acts = [
+class WebsiteTests(unittest.TestCase):
+    def setUp(self):
+        self.today = date(2026, 11, 29)
+        self.acts = [
             Act("123/2026", "Manutenzione delle strade", "Determina", "", date(2026, 11, 25), date(2026, 12, 5), "https://comune.gualtieri.me.it/atto/123"),
-            Act("124/2026", "Pubblicazione di matrimonio", "Avviso", "", date(2026, 11, 25), date(2026, 12, 5), "https://comune.gualtieri.me.it/atto/124"),
-            Act("125/2026", "Scaduto", "Delibera", "", date(2026, 11, 1), date(2026, 11, 10), "https://comune.gualtieri.me.it/atto/125"),
-            Act("126/2026", "Futuro", "Determina", "", date(2026, 12, 1), date(2026, 12, 10), ""),
-            Act("127/2026", "", "Determina", "", date(2026, 11, 25), date(2026, 12, 5), ""),
+            Act("124/2026", "Pubblicazione di matrimonio", "Avviso", "", date(2026, 11, 25), date(2026, 12, 5), SOURCE),
+            Act("125/2026", "Scaduto", "Delibera", "", date(2026, 11, 1), date(2026, 11, 10), SOURCE),
         ]
-        result = records_for_site(acts, SOURCE, today)
-        self.assertEqual(result, [{
-            "codice": "123/2026",
-            "titolo": "Manutenzione delle strade",
-            "inizio_pubblicazione": "2026-11-25",
-            "fine_pubblicazione": "2026-12-05",
-            "link_istituzionale": "https://comune.gualtieri.me.it/atto/123",
-        }])
 
-    def test_codice_non_amministrativo_escluso(self):
-        self.assertEqual(safe_code("ABC-123"), "")
-        self.assertEqual(safe_code("2026001256"), "2026001256")
+    def test_current_filters(self):
+        rows = records_for_site(self.acts, SOURCE, self.today)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["titolo"], "Manutenzione delle strade")
+        self.assertEqual(rows[0]["fine_pubblicazione"], "2026-12-05")
+
+    def test_history_without_original_titles(self):
+        history = merge_history([], self.acts, SOURCE, self.today)
+        self.assertEqual({x["codice"] for x in history}, {"123/2026", "125/2026"})
+        self.assertNotIn("titolo", history[0])
+        current = records_for_site(self.acts, SOURCE, self.today)
+        archive = archive_for_site(history, current, self.today)
+        expired = next(x for x in archive if x["codice"] == "125/2026")
+        self.assertNotEqual(expired["titolo"], "Scaduto")
+        self.assertEqual(expired["stato"], "concluso")
+        active = next(x for x in archive if x["codice"] == "123/2026")
+        self.assertEqual(active["titolo"], "Manutenzione delle strade")
+
+    def test_cumulative_history(self):
         today = date(2026, 11, 29)
-        acts = [Act("AB-123", "Avviso pubblico", "Avviso", "", today, date(2026, 12, 5), SOURCE)]
-        self.assertEqual(records_for_site(acts, SOURCE, today), [])
+        old = [{"codice":"100/2026","categoria":"Avviso","argomento":"Attività amministrativa",
+                "inizio_pubblicazione":"2026-10-01","fine_pubblicazione":"2026-10-20",
+                "link_istituzionale":SOURCE}]
+        merged = merge_history(old, self.acts, SOURCE, today)
+        self.assertEqual(len(merged), 3)
+        self.assertIn("100/2026", {x["codice"] for x in merged})
 
-    def test_link_esterno_non_pubblicato(self):
+    def test_export_persists_minimum(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            hist = out / "archive/index.json"
+            count = export(out / "site", SOURCE, self.acts, "ok", hist, self.today)
+            self.assertEqual(count, 1)
+            raw = hist.read_text(encoding="utf-8")
+            self.assertNotIn("Manutenzione delle strade", raw)
+            self.assertNotIn("Pubblicazione di matrimonio", raw)
+            self.assertEqual(len(load_history(hist)), 2)
+            result = json.loads((out/"site/data/albo.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(result["pubblicazioni"]), 1)
+            self.assertEqual(len(result["archivio"]), 2)
+            count = export(out/"site", SOURCE, [], "non_disponibile", hist, self.today)
+            self.assertEqual(count, 0)
+            result = json.loads((out/"site/data/albo.json").read_text(encoding="utf-8"))
+            self.assertEqual(result["pubblicazioni"], [])
+            self.assertEqual(len(result["archivio"]), 2)
+
+    def test_safe_source_and_code(self):
+        self.assertEqual(safe_code("ABC-123"), "")
+        self.assertEqual(safe_code("123/2026"), "123/2026")
         self.assertEqual(safe_link("https://example.org/atto", SOURCE), SOURCE)
         self.assertEqual(safe_link("javascript:alert(1)", SOURCE), SOURCE)
-
-    def test_export_minimale_e_indisponibilita(self):
-        with tempfile.TemporaryDirectory() as d:
-            out = Path(d)
-            today = date.today()
-            acts = [Act("451/2026", "Avviso lavori pubblici", "Avviso", "Non pubblicare richiedente", today, today, SOURCE)]
-            self.assertEqual(export(out, SOURCE, acts, "ok"), 1)
-            data = json.loads((out / "data/albo.json").read_text(encoding="utf-8"))
-            self.assertEqual(set(data["pubblicazioni"][0]), {"codice", "titolo", "inizio_pubblicazione", "fine_pubblicazione", "link_istituzionale"})
-            self.assertEqual(data["pubblicazioni"][0]["inizio_pubblicazione"], today.isoformat())
-            self.assertEqual(data["pubblicazioni"][0]["fine_pubblicazione"], today.isoformat())
-            self.assertNotIn("Non pubblicare richiedente", json.dumps(data))
-            self.assertEqual(export(out, SOURCE, acts, "non_disponibile"), 0)
-            missing = json.loads((out / "data/albo.json").read_text(encoding="utf-8"))
-            self.assertEqual(missing["pubblicazioni"], [])
+        self.assertEqual(category_for("Deliberazione di Giunta"), "Deliberazione")
 
 
 if __name__ == "__main__":

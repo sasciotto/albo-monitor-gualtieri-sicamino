@@ -9,6 +9,7 @@ on:
       - 'site/**'
       - 'scripts/export_web.py'
       - 'src/**'
+      - 'tests/test_export_web.py'
       - 'requirements.txt'
   schedule:
     - cron: '17 5 * * *'
@@ -24,20 +25,33 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Installa dipendenze
         run: python -m pip install -r requirements.txt
-      - name: Test dell'esportazione
+      - name: Esegui i test
         run: PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_export_web.py'
-      - name: Acquisisci l'Albo e prepara l'indice
+      - name: Acquisisci i dati e aggiorna archivio
         env:
           ALBO_BASE_URL: ${{ vars.ALBO_BASE_URL }}
           ALBO_MAX_PAGES: ${{ vars.ALBO_MAX_PAGES || '5' }}
-        run: PYTHONPATH=src python scripts/export_web.py --output site
+        run: PYTHONPATH=src python scripts/export_web.py --output site --history history/index.json
+      - name: Salva indice storico pubblico minimizzato
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history/index.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Aggiorna indice storico Albo Monitor [skip ci]"
+            git push origin HEAD:main
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

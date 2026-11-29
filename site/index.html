@@ -2,48 +2,59 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Indice indipendente delle pubblicazioni dell'Albo Pretorio di Gualtieri Sicaminò.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Albo Monitor: pubblicazioni correnti e indice storico dell'attività amministrativa di Gualtieri Sicaminò.">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>Albo Monitor | Gualtieri Sicaminò</title>
-  <link rel="stylesheet" href="./assets/style.css">
-  <script src="./assets/app.js" defer></script>
+  <link rel="stylesheet" href="./assets/style.css?v=2">
+  <script src="./assets/app.js?v=2" defer></script>
 </head>
 <body>
-<header class="header">
-  <div class="container header-row">
-    <div class="logo" aria-hidden="true">AM</div>
-    <div class="brand"><strong>Albo Monitor</strong><span>Gualtieri Sicaminò</span></div>
-    <a class="header-link" href="https://comune.gualtieri.me.it/albo-pretorio" target="_blank" rel="noopener noreferrer">Albo ufficiale ↗</a>
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="identity"><div class="brand-mark" aria-hidden="true">AM</div><div><strong>Albo Monitor</strong><span>Gualtieri Sicaminò</span></div></div>
+    <a class="topbar-link" href="https://comune.gualtieri.me.it/albo-pretorio" target="_blank" rel="noopener noreferrer">Albo ufficiale <span aria-hidden="true">↗</span></a>
   </div>
 </header>
-<main class="container">
-  <section class="hero">
-    <p class="eyebrow">PORTALE INFORMATIVO INDIPENDENTE</p>
-    <h1>Le pubblicazioni comunali, più accessibili.</h1>
-    <p>Consulta un indice essenziale degli atti presenti nell'Albo Pretorio: codice, titolo, date di inizio e fine pubblicazione e collegamento alla fonte istituzionale.</p>
-    <a class="cta" href="https://comune.gualtieri.me.it/albo-pretorio" target="_blank" rel="noopener noreferrer">Visita l'Albo Pretorio ufficiale ↗</a>
+<main class="shell" id="contenuto">
+  <section class="intro" aria-labelledby="titolo-pagina">
+    <div class="eyebrow">PROGETTO CIVICO INDIPENDENTE</div>
+    <h1 id="titolo-pagina">Le attività amministrative, in modo più chiaro.</h1>
+    <p>Consulta le pubblicazioni correnti e un indice storico dei rilevamenti. Ogni riferimento rimanda alla fonte ufficiale del Comune.</p>
   </section>
-  <section class="stats" aria-label="Stato del monitoraggio">
-    <div class="stat"><span>Pubblicazioni nell'indice</span><strong id="total">—</strong></div>
-    <div class="stat"><span>Ultimo controllo</span><strong id="updated" class="date">—</strong></div>
+  <section class="overview" aria-label="Riepilogo monitoraggio">
+    <div class="metric"><span>Atti correnti</span><strong id="current-total">—</strong></div>
+    <div class="metric"><span>Voci nell'archivio</span><strong id="history-total">—</strong></div>
+    <div class="metric metric-update"><span>Ultimo aggiornamento</span><strong id="last-update">—</strong></div>
   </section>
-  <section class="panel" aria-labelledby="heading-list">
-    <div class="panel-head">
-      <div><p class="eyebrow">CONSULTAZIONE</p><h2 id="heading-list">Elenco delle pubblicazioni</h2></div>
-      <span id="count" class="muted" aria-live="polite">Caricamento…</span>
+  <section class="workspace" aria-labelledby="section-heading">
+    <div class="workspace-head">
+      <div><p class="eyebrow">CONSULTAZIONE PUBBLICA</p><h2 id="section-heading">Esplora le pubblicazioni</h2></div>
+      <span class="source-pill">Fonte: Albo Pretorio comunale</span>
     </div>
-    <div class="search-row"><label for="search">Cerca per titolo o codice</label><input type="search" id="search" placeholder="Inserisci una parola o un numero di repertorio" autocomplete="off"></div>
-    <p id="notice" class="notice" role="status" hidden></p>
-    <div class="table-scroll"><table><thead><tr><th scope="col">Codice atto</th><th scope="col">Titolo</th><th scope="col">Inizio pubblicazione</th><th scope="col">Fine pubblicazione</th><th scope="col">Approfondimento</th></tr></thead><tbody id="rows"></tbody></table></div>
-    <p id="empty" class="empty" hidden>Nessun atto corrisponde ai criteri di ricerca.</p>
+    <div class="tabs" role="tablist" aria-label="Tipo di consultazione">
+      <button id="tab-current" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="list-panel" data-tab="current">Pubblicazioni correnti</button>
+      <button id="tab-history" class="tab" type="button" role="tab" aria-selected="false" aria-controls="list-panel" data-tab="history">Archivio storico</button>
+    </div>
+    <div id="list-panel" role="tabpanel" aria-labelledby="tab-current">
+      <p class="section-help" id="section-description">Atti rilevati durante il periodo di pubblicazione indicato dall'Albo ufficiale.</p>
+      <div class="filters">
+        <div class="filter-search"><label for="search">Cerca per titolo, codice o argomento</label><input id="search" type="search" placeholder="Cerca un atto…" autocomplete="off"></div>
+        <div class="filter-year"><label for="year">Anno di pubblicazione</label><select id="year"><option value="all">Tutti gli anni</option></select></div>
+      </div>
+      <div class="result-bar"><strong id="result-count" aria-live="polite">Caricamento…</strong><button type="button" class="reset" id="reset">Cancella filtri</button></div>
+      <p id="alert" class="alert" role="status" hidden></p>
+      <div id="items" class="entries" aria-live="polite"></div>
+      <p id="empty" class="empty" hidden>Nessun risultato. Prova a modificare i filtri.</p>
+    </div>
   </section>
-  <section class="disclaimer" aria-labelledby="heading-info">
-    <h2 id="heading-info">Informazioni sul servizio</h2>
-    <p>Albo Monitor è un progetto indipendente, non ufficiale e non affiliato al Comune. Questo indice è parziale e non produce effetti di pubblicità legale. Per i contenuti autentici, la durata e gli effetti della pubblicazione fa fede soltanto l'Albo Pretorio istituzionale.</p>
-    <p>Sono mostrati soltanto gli atti individuati come correntemente pubblicati e non segnalati dal filtro automatico di sensibilità, con codice, titolo e date di pubblicazione rilevati dalla fonte. Non vengono ripubblicati PDF, allegati o dati dei richiedenti. Il filtro non garantisce, da solo, l'assenza di dati personali né sostituisce una valutazione sulla liceità della diffusione.</p>
+  <section class="details">
+    <div><h2>Un indice, non un secondo Albo Pretorio</h2><p>Albo Monitor è indipendente, non ufficiale e non affiliato al Comune. Non sostituisce la pubblicità legale: per verificare testi, scadenze e validità degli atti consulta sempre la fonte istituzionale.</p></div>
+    <div><h2>Come funziona l'archivio</h2><p>Lo storico viene costruito progressivamente dai controlli giornalieri. Dopo la scadenza il sistema mantiene un riferimento sintetico (codice, categoria, argomento e date), non il titolo originale in forma permanente. I collegamenti agli atti scaduti potrebbero non essere più disponibili sul sito comunale.</p></div>
   </section>
+  <p class="privacy-note">Il portale non pubblica PDF, allegati o dati dei richiedenti. Il filtro automatico dei titoli correnti non garantisce l'assenza di dati personali; prima di una diffusione più ampia è necessaria una valutazione della base giuridica.</p>
 </main>
-<footer><div class="container">Albo Monitor · Portale informativo indipendente · <a href="https://github.com/sasciotto/albo-monitor-gualtieri-sicamino">Codice sorgente</a></div></footer>
+<footer><div class="shell footer-inner"><span>© Albo Monitor · Progetto indipendente</span><a href="https://github.com/sasciotto/albo-monitor-gualtieri-sicamino">Codice sorgente e documentazione</a></div></footer>
 </body>
 </html>
