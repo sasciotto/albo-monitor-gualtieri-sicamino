@@ -1,4 +1,413 @@
 {
   "schema": 1,
-  "items": []
+  "items": [
+    {
+      "codice": "2026001256",
+      "categoria": "Deliberazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-27",
+      "fine_pubblicazione": "2026-12-12",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3689890-manifestazione-presepe-vivente-gualtieri-sicamino"
+    },
+    {
+      "codice": "2026001255",
+      "categoria": "Deliberazione",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-11-27",
+      "fine_pubblicazione": "2026-12-12",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3689858-assegnazione-somme-affidamento-servizio"
+    },
+    {
+      "codice": "2026001254",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-11-27",
+      "fine_pubblicazione": "2026-12-12",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3689776-liquidazione-ed-emissione-mandato-pagamento"
+    },
+    {
+      "codice": "2026001253",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-26",
+      "fine_pubblicazione": "2026-12-11",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3689293-autorizzazione-stallo-sosta-personalizzato-via"
+    },
+    {
+      "codice": "2026001252",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-26",
+      "fine_pubblicazione": "2026-12-11",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3689288-fornitura-risorsa-umana-n-2-educatrici-1-cuoca"
+    },
+    {
+      "codice": "2026001251",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-26",
+      "fine_pubblicazione": "2026-12-11",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3689283-fornitura-piantumazione-piante-previa-messa"
+    },
+    {
+      "codice": "2026001250",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-26",
+      "fine_pubblicazione": "2026-12-11",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3689280-fornitura-piantumazione-piante-previa-messa"
+    },
+    {
+      "codice": "2026001249",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-26",
+      "fine_pubblicazione": "2026-12-11",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/62761/pubblicazioni/3689193-autorizzazione-accensione-sparo-fuochi-d"
+    },
+    {
+      "codice": "2026001248",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-26",
+      "fine_pubblicazione": "2026-12-11",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3689085-liquidazione-titolo-saldo-spettanze-grungo"
+    },
+    {
+      "codice": "2026001247",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-26",
+      "fine_pubblicazione": "2026-12-11",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3689082-liquidazione-titolo-saldo-spettanze-soc-grafiche"
+    },
+    {
+      "codice": "2026001246",
+      "categoria": "Avviso",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-26",
+      "fine_pubblicazione": "2026-12-11",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/196565/pubblicazioni/3689018-convocazione-consiglio-comunale-seduta"
+    },
+    {
+      "codice": "2026001245",
+      "categoria": "Atto amministrativo",
+      "argomento": "Viabilità e trasporti",
+      "inizio_pubblicazione": "2026-11-25",
+      "fine_pubblicazione": "2026-12-10",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3688746-affidamento-lavori-ripristino-viabilita"
+    },
+    {
+      "codice": "2026001244",
+      "categoria": "Deliberazione",
+      "argomento": "Lavori pubblici",
+      "inizio_pubblicazione": "2026-11-25",
+      "fine_pubblicazione": "2026-12-10",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3688580-assegnazione-risorse-finanziarie-responsabile"
+    },
+    {
+      "codice": "2026001243",
+      "categoria": "Deliberazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-25",
+      "fine_pubblicazione": "2026-12-10",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3688577-fornitura-piantumazione-piante-previa-messa"
+    },
+    {
+      "codice": "2026001242",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-11-25",
+      "fine_pubblicazione": "2026-12-10",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3688558-fornitura-sacchi-raccolta-rifiuti-solidi-urbani"
+    },
+    {
+      "codice": "2026001241",
+      "categoria": "Atto amministrativo",
+      "argomento": "Lavori pubblici",
+      "inizio_pubblicazione": "2026-11-25",
+      "fine_pubblicazione": "2026-12-10",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3688522-lavori-rigenerazione-urbana-manutenzione"
+    },
+    {
+      "codice": "2026001240",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-11-24",
+      "fine_pubblicazione": "2026-12-09",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3688330-liquidazione-fattura-n-fpa-9-26-23-11-2026"
+    },
+    {
+      "codice": "2026001239",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-11-24",
+      "fine_pubblicazione": "2026-12-09",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3688317-adempimenti-sensi-art-1-legge-28-maggio-1981-n"
+    },
+    {
+      "codice": "2026001238",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-11-24",
+      "fine_pubblicazione": "2026-12-09",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3688311-intervento-urgente-deblattizzazione-territorio"
+    },
+    {
+      "codice": "2026001237",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-11-24",
+      "fine_pubblicazione": "2026-12-09",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3688305-acquisto-materiale-consumo-dotare-personale"
+    },
+    {
+      "codice": "2026001236",
+      "categoria": "Atto amministrativo",
+      "argomento": "Lavori pubblici",
+      "inizio_pubblicazione": "2026-11-24",
+      "fine_pubblicazione": "2026-12-09",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3688298-interventi-manutenzione-ordinaria-ripristino"
+    },
+    {
+      "codice": "2026001235",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-11-24",
+      "fine_pubblicazione": "2026-12-09",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3688292-fornitura-posa-opera-n-2-climatizzatori"
+    },
+    {
+      "codice": "2026001234",
+      "categoria": "Atto amministrativo",
+      "argomento": "Viabilità e trasporti",
+      "inizio_pubblicazione": "2026-11-23",
+      "fine_pubblicazione": "2026-12-08",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3686342-affidamento-coop-soc-servizi-s-filippo-r"
+    },
+    {
+      "codice": "2026001233",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-23",
+      "fine_pubblicazione": "2026-12-08",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3686308-fornitura-carne-servizio-mensa-scolastica-scuola"
+    },
+    {
+      "codice": "2026001232",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-11-23",
+      "fine_pubblicazione": "2026-12-08",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3686298-affidamento-lavori-realizzazione-sistema"
+    },
+    {
+      "codice": "2026001231",
+      "categoria": "Atto amministrativo",
+      "argomento": "Lavori pubblici",
+      "inizio_pubblicazione": "2026-11-23",
+      "fine_pubblicazione": "2026-12-08",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3686297-legge-regionale-30-gennaio-2025-n-3-art-1-lavori"
+    },
+    {
+      "codice": "2026001230",
+      "categoria": "Atto amministrativo",
+      "argomento": "Lavori pubblici",
+      "inizio_pubblicazione": "2026-11-23",
+      "fine_pubblicazione": "2026-12-08",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3686228-legge-regionale-30-gennaio-2025-n-3-art-1-lavori"
+    },
+    {
+      "codice": "2026001229",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-11-19",
+      "fine_pubblicazione": "2026-12-04",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3685244-avviso-pubblico-mim-n-18807-31-ottobre-2025"
+    },
+    {
+      "codice": "2026001228",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-11-19",
+      "fine_pubblicazione": "2026-12-04",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3685241-lavori-impermeabilizzazione-manto-copertura"
+    },
+    {
+      "codice": "2026001227",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-11-19",
+      "fine_pubblicazione": "2026-12-04",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3685238-lavori-impermeabilizzazione-manto-copertura"
+    },
+    {
+      "codice": "2026001226",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-11-19",
+      "fine_pubblicazione": "2026-12-04",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3685230-intervento-pulizia-ed-estirpazione-vegetazione"
+    },
+    {
+      "codice": "2026001225",
+      "categoria": "Atto amministrativo",
+      "argomento": "Viabilità e trasporti",
+      "inizio_pubblicazione": "2026-11-19",
+      "fine_pubblicazione": "2026-12-04",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3685007-interventi-messa-sicurezza-tratti-stradali"
+    },
+    {
+      "codice": "2026001224",
+      "categoria": "Deliberazione",
+      "argomento": "Viabilità e trasporti",
+      "inizio_pubblicazione": "2026-11-19",
+      "fine_pubblicazione": "2026-12-04",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3684907-approvazione-linea-amministrativa-progetto"
+    },
+    {
+      "codice": "2026001223",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-17",
+      "fine_pubblicazione": "2026-12-02",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3683741-risarcimento-danni-conseguenti-crollo-porzione"
+    },
+    {
+      "codice": "2026001222",
+      "categoria": "Deliberazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-17",
+      "fine_pubblicazione": "2026-12-02",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/62758/pubblicazioni/3683731-approvazione-statuto-schema-convenzione"
+    },
+    {
+      "codice": "2026001221",
+      "categoria": "Deliberazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-17",
+      "fine_pubblicazione": "2026-12-02",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/62758/pubblicazioni/3683730-lettura-ed-approvazione-verbali-seduta-precedente"
+    },
+    {
+      "codice": "2026001220",
+      "categoria": "Deliberazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-17",
+      "fine_pubblicazione": "2026-12-02",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3683339-presa-d-atto-deliberazione-n-5-11-2026-comitato"
+    },
+    {
+      "codice": "2026001219",
+      "categoria": "Deliberazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-17",
+      "fine_pubblicazione": "2026-12-02",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3683335-approvazione-progetto-denominato-gualtieri"
+    },
+    {
+      "codice": "2026001218",
+      "categoria": "Atto amministrativo",
+      "argomento": "Bilancio e tributi",
+      "inizio_pubblicazione": "2026-11-17",
+      "fine_pubblicazione": "2026-12-02",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3683286-liquidazione-ditta-immedia-s-p-servizio"
+    },
+    {
+      "codice": "2026001217",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-16",
+      "fine_pubblicazione": "2026-12-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3682485-carta-d-identita-elettronica-c-riversamento"
+    },
+    {
+      "codice": "2026001216",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-16",
+      "fine_pubblicazione": "2026-12-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3682483-liquidazione-comunita-alloggio-veronica-briguglio"
+    },
+    {
+      "codice": "2026001215",
+      "categoria": "Atto amministrativo",
+      "argomento": "Lavori pubblici",
+      "inizio_pubblicazione": "2026-11-16",
+      "fine_pubblicazione": "2026-12-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3682479-cantiere-lavoro-disoccupati-n-244-me-cup"
+    },
+    {
+      "codice": "2026001213",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-16",
+      "fine_pubblicazione": "2026-12-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3682435-impegno-liquidazione-somme-spesa-funzionamento"
+    },
+    {
+      "codice": "2026001212",
+      "categoria": "Atto amministrativo",
+      "argomento": "Bilancio e tributi",
+      "inizio_pubblicazione": "2026-11-16",
+      "fine_pubblicazione": "2026-12-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3682431-circolare-n-4-2026-interventi-climatizzazione"
+    },
+    {
+      "codice": "2026001211",
+      "categoria": "Atto amministrativo",
+      "argomento": "Lavori pubblici",
+      "inizio_pubblicazione": "2026-11-16",
+      "fine_pubblicazione": "2026-12-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3682424-cantiere-lavoro-disoccupati-n-244-me-cup"
+    },
+    {
+      "codice": "2026001210",
+      "categoria": "Deliberazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-16",
+      "fine_pubblicazione": "2026-12-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3682415-programma-nazionale-pn-scuola-competenze-2021"
+    },
+    {
+      "codice": "2026001209",
+      "categoria": "Deliberazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-16",
+      "fine_pubblicazione": "2026-12-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3682413-risarcimento-danni-conseguenti-crollo-cornicione"
+    },
+    {
+      "codice": "2026001208",
+      "categoria": "Deliberazione",
+      "argomento": "Ambiente",
+      "inizio_pubblicazione": "2026-11-16",
+      "fine_pubblicazione": "2026-12-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3682410-fornitura-sacchi-raccolta-rifiuti-solidi-urbani"
+    },
+    {
+      "codice": "2026001207",
+      "categoria": "Deliberazione",
+      "argomento": "Ambiente",
+      "inizio_pubblicazione": "2026-11-16",
+      "fine_pubblicazione": "2026-12-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3682409-intervento-riqualificazione-urbana-ambientale"
+    },
+    {
+      "codice": "2026001206",
+      "categoria": "Avviso",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-16",
+      "fine_pubblicazione": "2026-12-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/196565/pubblicazioni/3682389-elenco-rapporti-riguardanti-opere-lottizzazioni"
+    },
+    {
+      "codice": "2026001181",
+      "categoria": "Avviso",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-06",
+      "fine_pubblicazione": "2026-11-30",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/196565/pubblicazioni/3677903-albo-persone-idonee-ufficio-scrutatore-seggio"
+    }
+  ]
 }
