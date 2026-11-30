@@ -14,7 +14,7 @@ Non è un archivio retroattivo di tutti gli atti degli anni precedenti: lo stori
 
 La data di emissione deriva dalla voce **"Data atto"** delle pagine di dettaglio istituzionali; non viene confusa con l'inizio pubblicazione. L'estrazione consulta fino a 90 pagine di dettaglio per esecuzione (massimo 3 richieste parallele) e memorizza nel file storico soltanto la data verificata. Se non è presente o il sito non risponde, il portale visualizza **Non disponibile** e non inventa il valore. Le date già acquisite sono riutilizzate nei controlli successivi. Nelle schede web appare solo la **scadenza** della pubblicazione; l'inizio resta nei dati interni per distinguere le pubblicazioni correnti.
 
-L'archivio cumulativo è contenuto in `history/index.json` ed è aggiornato automaticamente dal workflow `.github/workflows/publish-pages.yml`. Il job richiede **contents: write** per registrare gli aggiornamenti dell'indice storico; non sono necessarie credenziali Telegram. La pagina è costruita da un artefatto statico `site/data/albo.json`, non salvato nel repository. Gli aggiornamenti sono programmati **tre volte al giorno, alle 05:17, 11:17 e 17:17 UTC**, corrispondenti alle **06:17, 12:17 e 18:17 italiane in inverno** e alle **07:17, 13:17 e 19:17 in estate**. GitHub può ritardare l'avvio o non garantire la puntualità assoluta. L'aggiornamento effettivo del sito avviene al termine di acquisizione e pubblicazione.
+L'archivio cumulativo è contenuto in `history/index.json` ed è aggiornato automaticamente dal workflow `.github/workflows/publish-pages.yml`. Il job richiede **contents: write** per registrare gli aggiornamenti dell'indice storico; non sono necessarie credenziali Telegram. La pagina è costruita da un artefatto statico `site/data/albo.json`, non salvato nel repository. Gli aggiornamenti sono programmati **tre volte al giorno, alle 05:17, 11:17 e 17:17 UTC**, corrispondenti alle **06:17, 12:17 e 18:17 italiane in inverno** e alle **07:17, 13:17 e 19:17 in estate**. GitHub può ritardare l'avvio o omettere completamente alcune esecuzioni programmate, anche se il cron è corretto. Le tre fasce sono configurate come eventi separati con fuso orario UTC esplicito, senza cambiare gli orari. L'aggiornamento effettivo del sito avviene al termine di acquisizione e pubblicazione.
 
 ## Sicurezza e protezione dati
 
@@ -37,3 +37,13 @@ Il sito utilizza schede responsive al posto della vecchia tabella larga. Su smar
 5. Controllare il sito da uno smartphone.
 
 Il repository privato usato per le notifiche Telegram non viene modificato.
+
+## Diagnostica degli aggiornamenti mancati
+
+La data **Ultimo controllo effettuato** indica l'ultima acquisizione riuscita o tentata e **non** implica che il Comune abbia pubblicato nuovi atti. Trascorse oltre **14 ore** dall'ultimo controllo, il sito evidenzia un avviso di ritardo: il massimo intervallo programmato è 12 ore, più una tolleranza di due ore.
+
+Verifica nel repository **Actions → Portale Albo Monitor (GitHub Pages)** che esistano esecuzioni con evento **schedule** alle tre fasce giornaliere. In assenza di tali esecuzioni il codice di scraping non è partito: è un problema di attivazione/schedulazione GitHub, non una conferma che non esistano nuove pubblicazioni. Aprire il workflow e premere **Run workflow** per forzare un controllo; controllare i job verdi **build** e **deploy**.
+
+Nel log di **Acquisisci i dati e aggiorna archivio** il riepilogo indica quanti atti correnti sono stati selezionati, quante voci compongono l'archivio e quanti codici sono comparsi per la prima volta nello storico. La verifica automatica aggiunge anche il controllo di sintassi JavaScript.
+
+Se per più fasce consecutive il workflow non viene avviato, consultare la documentazione GitHub sul comportamento non garantito degli eventi `schedule` e valutare un servizio esterno di schedulazione per generare chiamate autenticare a `workflow_dispatch` (richiede configurazione e token dedicato).

@@ -123,13 +123,16 @@ async function load() {
     el("current-total").textContent = current.length.toLocaleString("it-IT");
     el("history-total").textContent = history.length.toLocaleString("it-IT");
     el("last-update").textContent = updated.toLocaleString("it-IT", {dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Rome"});
-    const stale = Date.now() - updated.getTime() > 36 * 3600000;
+    // Il massimo intervallo programmato fra due controlli è 12 ore.
+    // Una tolleranza di 2 ore evita falsi allarmi durante la notte.
+    const stale = Date.now() - updated.getTime() > 14 * 3600000;
     if (data.stato !== "ok" || stale) {
       const message = data.stato !== "ok"
-        ? "L'ultimo controllo dell'Albo non è riuscito. Le pubblicazioni correnti non sono disponibili; lo storico già registrato rimane consultabile."
-        : "I dati potrebbero non essere aggiornati. Verifica sempre la fonte comunale.";
+        ? "L'ultima acquisizione automatica non è riuscita: le pubblicazioni correnti potrebbero essere incomplete. Consulta l'Albo ufficiale. L'archivio registrato resta consultabile."
+        : "Aggiornamento automatico in ritardo: l'ultimo controllo risale a oltre 14 ore fa. I dati mostrati potrebbero non riflettere le ultime pubblicazioni. Verifica l'Albo ufficiale.";
       el("alert").textContent = message;
       el("alert").hidden = false;
+      el("last-update").closest(".metric").classList.add("metric-late");
     }
     switchTab("current");
   } catch (error) {

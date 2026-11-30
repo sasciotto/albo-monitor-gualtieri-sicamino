@@ -63,3 +63,6 @@ footer{border-top:1px solid var(--line);background:#fff;font-size:13px;color:var
 @media(max-width:560px){.shell{width:min(100% - 28px,1110px)}.topbar-link{font-size:12px}.identity strong{font-size:16px}.identity span{font-size:11px}.brand-mark{width:42px;height:42px}.intro{padding:31px 0 22px}.intro p{font-size:14px}.metric{padding:14px 16px}.metric strong{font-size:25px}.metric-update strong{font-size:15px}.workspace-head{padding:20px 17px 10px}.workspace-head h2{font-size:20px}.tabs{padding:0 10px}.tab{flex:1;font-size:13px;padding:12px 6px}.section-help{padding:15px 17px 0}.filters{padding:16px 17px;gap:13px}.result-bar{padding:12px 17px}.entries{padding:0 12px 17px}.entry{padding:14px;grid-template-columns:1fr}.entry-link{justify-self:start}.empty,.alert{margin:0 12px 16px}.details>div{padding:18px}}
 
 @media(max-width:560px){.title-row{grid-template-columns:1fr;gap:9px}.issued-date{border-left:0;padding-left:0;flex-direction:row;align-items:baseline;gap:9px}}
+
+.metric-late{border-color:#d29b4a;background:#fff9ee}
+.metric-late strong{color:#7d4d13}

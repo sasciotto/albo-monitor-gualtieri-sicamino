@@ -276,6 +276,9 @@ def export(
             encoding="utf-8",
         )
     archive = archive_for_site(all_history, current, today)
+    old_keys = {(x.get("codice"), x.get("inizio_pubblicazione")) for x in old_history if isinstance(x, dict)}
+    new_entries = sum((x["codice"], x["inizio_pubblicazione"]) not in old_keys for x in all_history)
+    print(f"Riepilogo acquisizione: correnti={len(current)}, archivio={len(all_history)}, nuovi_rilevamenti={new_entries}")
     payload = {
         "progetto": "Albo Monitor",
         "stato": state,
