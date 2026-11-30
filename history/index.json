@@ -2,6 +2,95 @@
   "schema": 1,
   "items": [
     {
+      "codice": "2026001266",
+      "categoria": "Atto amministrativo",
+      "argomento": "Bilancio e tributi",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3690606-progetto-consulta-giovanile-giovani-protagonisti",
+      "data_emissione": "2026-11-30"
+    },
+    {
+      "codice": "2026001265",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3690600-liquidazione-fatture-fornitura-energia-elettrica",
+      "data_emissione": "2026-11-30"
+    },
+    {
+      "codice": "2026001264",
+      "categoria": "Avviso",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-08",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/118667/pubblicazioni/3690392-avviso-deposito-atti-casa-comune"
+    },
+    {
+      "codice": "2026001263",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3690385-estate-gualtierese-2026-liquidazione-fattura",
+      "data_emissione": "2026-11-27"
+    },
+    {
+      "codice": "2026001262",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3690373-lavori-rigenerazione-verde-deimpermeabilizzazione",
+      "data_emissione": "2026-11-27"
+    },
+    {
+      "codice": "2026001261",
+      "categoria": "Atto amministrativo",
+      "argomento": "Viabilità e trasporti",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3690357-servizio-spazzamento-raccolta-trasporto",
+      "data_emissione": "2026-11-27"
+    },
+    {
+      "codice": "2026001260",
+      "categoria": "Atto amministrativo",
+      "argomento": "Viabilità e trasporti",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3690337-determina-impegno-somme-servizio-spazzamento",
+      "data_emissione": "2026-11-27"
+    },
+    {
+      "codice": "2026001259",
+      "categoria": "Atto amministrativo",
+      "argomento": "Ambiente",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3690330-servizio-recupero-smaltimento-rifiuti-provenienti",
+      "data_emissione": "2026-11-27"
+    },
+    {
+      "codice": "2026001258",
+      "categoria": "Atto amministrativo",
+      "argomento": "Viabilità e trasporti",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3690318-servizio-trattamento-smaltimento-rifiuti-non",
+      "data_emissione": "2026-11-27"
+    },
+    {
+      "codice": "2026001257",
+      "categoria": "Atto amministrativo",
+      "argomento": "Ambiente",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3690312-servizio-conferimento-rifiuti-imballaggi-carta",
+      "data_emissione": "2026-11-27"
+    },
+    {
       "codice": "2026001256",
       "categoria": "Deliberazione",
       "argomento": "Attività amministrativa",
