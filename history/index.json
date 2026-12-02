@@ -2,6 +2,86 @@
   "schema": 1,
   "items": [
     {
+      "codice": "2026001276",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3692662-lavori-riqualificazione-adeguamento-impianto",
+      "data_emissione": "2026-12-01"
+    },
+    {
+      "codice": "2026001275",
+      "categoria": "Atto amministrativo",
+      "argomento": "Lavori pubblici",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3692660-intervento-manutenzione-ordinaria-impianto",
+      "data_emissione": "2026-12-01"
+    },
+    {
+      "codice": "2026001274",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3692654-lavori-messa-sicurezza-mediante-realizzazione",
+      "data_emissione": "2026-12-01"
+    },
+    {
+      "codice": "2026001273",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3692648-determinazione-liquidazione-ditta-eredi-sciotto",
+      "data_emissione": "2026-12-01"
+    },
+    {
+      "codice": "2026001272",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3692643-determinazione-liquidazione-fornitura-toner",
+      "data_emissione": "2026-12-01"
+    },
+    {
+      "codice": "2026001271",
+      "categoria": "Atto amministrativo",
+      "argomento": "Viabilità e trasporti",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/65037/pubblicazioni/3692615-tradizionale-lancio-nocciole-limitazione-traffico",
+      "data_emissione": "2026-12-02"
+    },
+    {
+      "codice": "2026001270",
+      "categoria": "Atto amministrativo",
+      "argomento": "Viabilità e trasporti",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/65037/pubblicazioni/3692562-divieto-temporaneo-transito-sosta-traffico",
+      "data_emissione": "2026-12-02"
+    },
+    {
+      "codice": "2026001269",
+      "categoria": "Avviso",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/196565/pubblicazioni/3692516-elenco-rapporti-riguardanti-opere-lottizzazioni"
+    },
+    {
+      "codice": "2026001268",
+      "categoria": "Deliberazione",
+      "argomento": "Ambiente",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3692508-d-319-gab-05-11-2026-assessorato-regionale",
+      "data_emissione": "2026-11-30"
+    },
+    {
       "codice": "2026001267",
       "categoria": "Avviso",
       "argomento": "Attività amministrativa",
