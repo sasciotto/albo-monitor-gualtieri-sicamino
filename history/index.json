@@ -2,6 +2,14 @@
   "schema": 1,
   "items": [
     {
+      "codice": "2026001267",
+      "categoria": "Avviso",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/196565/pubblicazioni/3692380-turni-pronta-reperibilita-mese-dicembre-2026"
+    },
+    {
       "codice": "2026001266",
       "categoria": "Atto amministrativo",
       "argomento": "Bilancio e tributi",
