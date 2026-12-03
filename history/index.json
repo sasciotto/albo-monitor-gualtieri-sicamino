@@ -2,6 +2,131 @@
   "schema": 1,
   "items": [
     {
+      "codice": "2026001290",
+      "categoria": "Avviso",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2027-02-09",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/196565/pubblicazioni/3694032-pubblicizzazione-nuovi-dati-censuari-particelle"
+    },
+    {
+      "codice": "2026001289",
+      "categoria": "Deliberazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/62758/pubblicazioni/3693994-lettura-ed-approvazione-verbali-seduta-precedente",
+      "data_emissione": "2026-11-30"
+    },
+    {
+      "codice": "2026001288",
+      "categoria": "Atto amministrativo",
+      "argomento": "Lavori pubblici",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3693984-fondo-progettazione-favore-comuni-d-g-n-366-21-03",
+      "data_emissione": "2026-12-03"
+    },
+    {
+      "codice": "2026001287",
+      "categoria": "Deliberazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3693974-quantificazione-somme-non-soggette-ad-esecuzione",
+      "data_emissione": "2026-12-03"
+    },
+    {
+      "codice": "2026001286",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3693959-determina-liquidazione-ditta-nasta-c-s-p",
+      "data_emissione": "2026-12-03"
+    },
+    {
+      "codice": "2026001285",
+      "categoria": "Deliberazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3693945-assegnazione-risorse-finanziarie-responsabile",
+      "data_emissione": "2026-12-03"
+    },
+    {
+      "codice": "2026001284",
+      "categoria": "Atto amministrativo",
+      "argomento": "Bilancio e tributi",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3693931-progetto-consulta-giovanile-giovani-protagonisti",
+      "data_emissione": "2026-12-03"
+    },
+    {
+      "codice": "2026001283",
+      "categoria": "Deliberazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3693550-rinnovo-proroga-servizio-tesoreria-comunale-30-09",
+      "data_emissione": "2026-12-03"
+    },
+    {
+      "codice": "2026001282",
+      "categoria": "Deliberazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3693545-richiesta-anticipazione-tesoreria-art-222-d-lgs-n",
+      "data_emissione": "2026-12-03"
+    },
+    {
+      "codice": "2026001281",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3693525-carta-d-identita-elettronica-c-riversamento",
+      "data_emissione": "2026-12-01"
+    },
+    {
+      "codice": "2026001280",
+      "categoria": "Atto amministrativo",
+      "argomento": "Lavori pubblici",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3693513-acquisto-materiale-edile-manutenzione-ordinaria",
+      "data_emissione": "2026-12-02"
+    },
+    {
+      "codice": "2026001279",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3693504-servizio-campionamento-analisi-chimico-fisiche",
+      "data_emissione": "2026-12-01"
+    },
+    {
+      "codice": "2026001278",
+      "categoria": "Deliberazione",
+      "argomento": "Bilancio e tributi",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/62758/pubblicazioni/3693407-variazione-assestamento-generale-bilancio",
+      "data_emissione": "2026-11-30"
+    },
+    {
+      "codice": "2026001277",
+      "categoria": "Deliberazione",
+      "argomento": "Bilancio e tributi",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/62758/pubblicazioni/3693402-ratifica-deliberazione-giunta-comunale-n-161-12",
+      "data_emissione": "2026-11-30"
+    },
+    {
       "codice": "2026001276",
       "categoria": "Atto amministrativo",
       "argomento": "Attività amministrativa",
