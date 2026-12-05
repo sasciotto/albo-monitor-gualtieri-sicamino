@@ -47,3 +47,9 @@ Verifica nel repository **Actions → Portale Albo Monitor (GitHub Pages)** che 
 Nel log di **Acquisisci i dati e aggiorna archivio** il riepilogo indica quanti atti correnti sono stati selezionati, quante voci compongono l'archivio e quanti codici sono comparsi per la prima volta nello storico. La verifica automatica aggiunge anche il controllo di sintassi JavaScript.
 
 Se per più fasce consecutive il workflow non viene avviato, consultare la documentazione GitHub sul comportamento non garantito degli eventi `schedule` e valutare un servizio esterno di schedulazione per generare chiamate autenticare a `workflow_dispatch` (richiede configurazione e token dedicato).
+
+## Gestione dei controlli in ritardo
+
+Se il cron GitHub non parte e il sito mostra l'avviso di ritardo, il proprietario può aprire [Portale Albo Monitor (GitHub Pages)](https://github.com/sasciotto/albo-monitor-gualtieri-sicamino/actions/workflows/publish-pages.yml) e scegliere **Run workflow**. È una misura manuale di ripristino, non un'automazione alternativa.
+
+La pagina esclude dai **correnti** gli atti scaduti in base alla data odierna del fuso `Europe/Rome`, anche se il file JSON risale a un controllo precedente. Non elimina retroattivamente atti dallo storico. Il messaggio di ritardo rimane visibile oltre 14 ore dall'ultima acquisizione perché il portale non può garantire aggiornamenti in assenza di nuove esecuzioni GitHub.

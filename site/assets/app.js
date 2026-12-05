@@ -10,6 +10,23 @@ function dateIT(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return "—";
   return value.slice(8, 10) + "/" + value.slice(5, 7) + "/" + value.slice(0, 4);
 }
+function todayRomeISO() {
+  const values = {};
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  for (const part of parts) values[part.type] = part.value;
+  return values.year + "-" + values.month + "-" + values.day;
+}
+function appendManualRefreshLink() {
+  const notice = el("alert");
+  notice.appendChild(document.createTextNode(" "));
+  const link = create("a", "", "Avvia un controllo manuale su GitHub");
+  link.href = "https://github.com/sasciotto/albo-monitor-gualtieri-sicamino/actions/workflows/publish-pages.yml";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  notice.appendChild(link);
+}
 function officialLink(value) {
   try {
     const u = new URL(value);
@@ -117,7 +134,9 @@ async function load() {
     const data = await response.json();
     const updated = new Date(data.aggiornato_utc);
     if (!Number.isFinite(updated.getTime()) || updated.getTime() - Date.now() > 300000) throw new Error("Data aggiornamento non valida");
-    current = Array.isArray(data.pubblicazioni) ? data.pubblicazioni.filter(x => x && typeof x.codice === "string" && typeof x.titolo === "string" && typeof x.inizio_pubblicazione === "string" && typeof x.fine_pubblicazione === "string") : [];
+    // In caso di ritardi, non presentare come correnti gli atti gia' scaduti.
+    const today = todayRomeISO();
+    current = Array.isArray(data.pubblicazioni) ? data.pubblicazioni.filter(x => x && typeof x.codice === "string" && typeof x.titolo === "string" && typeof x.inizio_pubblicazione === "string" && typeof x.fine_pubblicazione === "string" && x.inizio_pubblicazione <= today && x.fine_pubblicazione >= today) : [];
     history = Array.isArray(data.archivio) ? data.archivio.filter(x => x && typeof x.codice === "string" && typeof x.titolo === "string" && typeof x.inizio_pubblicazione === "string" && typeof x.fine_pubblicazione === "string") : [];
     available = true;
     el("current-total").textContent = current.length.toLocaleString("it-IT");
@@ -131,6 +150,7 @@ async function load() {
         ? "L'ultima acquisizione automatica non è riuscita: le pubblicazioni correnti potrebbero essere incomplete. Consulta l'Albo ufficiale. L'archivio registrato resta consultabile."
         : "Aggiornamento automatico in ritardo: l'ultimo controllo risale a oltre 14 ore fa. I dati mostrati potrebbero non riflettere le ultime pubblicazioni. Verifica l'Albo ufficiale.";
       el("alert").textContent = message;
+      appendManualRefreshLink();
       el("alert").hidden = false;
       el("last-update").closest(".metric").classList.add("metric-late");
     }
@@ -141,6 +161,7 @@ async function load() {
     el("last-update").textContent = "Non disponibile";
     el("result-count").textContent = "Dati non disponibili";
     el("alert").textContent = "Il servizio non è al momento disponibile. Consulta l'Albo Pretorio ufficiale.";
+    appendManualRefreshLink();
     el("alert").hidden = false;
     el("items").replaceChildren();
     el("empty").hidden = true;
