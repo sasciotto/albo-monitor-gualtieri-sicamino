@@ -2,6 +2,50 @@
   "schema": 1,
   "items": [
     {
+      "codice": "2026001295",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-09",
+      "fine_pubblicazione": "2026-12-24",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3695978-liquidazione-comunita-alloggio-veronica-briguglio",
+      "data_emissione": "2026-12-09"
+    },
+    {
+      "codice": "2026001294",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-09",
+      "fine_pubblicazione": "2026-12-24",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3695972-fornitura-risorse-umane-n-2-educatrici-1-cuoca",
+      "data_emissione": "2026-12-09"
+    },
+    {
+      "codice": "2026001293",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-09",
+      "fine_pubblicazione": "2026-12-24",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3695864-fornitura-carne-mensa-micro-nido-comunale",
+      "data_emissione": "2026-12-09"
+    },
+    {
+      "codice": "2026001292",
+      "categoria": "Avviso",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-09",
+      "fine_pubblicazione": "2026-12-17",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/118667/pubblicazioni/3695731-avviso-deposito-atti-casa-comune"
+    },
+    {
+      "codice": "2026001291",
+      "categoria": "Deliberazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-09",
+      "fine_pubblicazione": "2026-12-24",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/1528313/pubblicazioni/3695725-dissesto-finanziario-d-p-r-24-08-1993-n-378-art-4",
+      "data_emissione": "2026-12-09"
+    },
+    {
       "codice": "2026001290",
       "categoria": "Avviso",
       "argomento": "Attività amministrativa",
