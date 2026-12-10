@@ -57,3 +57,85 @@ La pagina esclude dai **correnti** gli atti scaduti in base alla data odierna de
 ## Ricarica dati e aggiornamento del browser
 
 Il pulsante **Ricarica dati** legge nuovamente il file JSON già pubblicato su Pages, aggiungendo un parametro univoco a ogni richiesta per evitare copie memorizzate nel browser e nella cache. **Non avvia una nuova acquisizione dal Comune:** se l'ultimo workflow è vecchio, bisogna avviare un nuovo `Run workflow` su GitHub. All'apertura della pagina il file viene letto senza riutilizzare una copia locale. Se dopo una pubblicazione GitHub riuscita si visualizza ancora la versione precedente del sito, ricaricare la scheda del browser o aprirla in navigazione privata.
+
+
+## Centro di monitoraggio
+
+Il pannello **Centro di monitoraggio** mostra l'ultima acquisizione riuscita, la
+prossima fascia programmata e quanti nuovi riferimenti sono stati identificati
+nell'ultimo controllo. Espandendo la cronologia si visualizzano gli esiti e i
+conteggi di dieci controlli. Il registro cumulativo si trova in
+`history/monitor.json` e conserva solamente orari, esiti e contatori,
+senza titoli, allegati o informazioni sui richiedenti.
+
+Il controllo di riserva, definito in
+`.github/workflows/watchdog-pages.yml`, viene programmato ogni quattro ore.
+Interroga le ultime esecuzioni GitHub e, se da oltre 14 ore manca un controllo
+riuscito e non ci sono tentativi recenti, invia una richiesta autorizzata per
+eseguire il workflow principale. Usa il token temporaneo `GITHUB_TOKEN` del
+repository, senza segreti esterni. **Anche questo controllo dipende dalla
+schedulazione di GitHub Actions e non garantisce puntualità assoluta.**
+
+## Ricerca avanzata e archivio storico
+
+Le schede **Pubblicazioni correnti** e **Archivio storico** mantengono codice,
+data di emissione quando presente, scadenza e collegamento al sito ufficiale.
+La sezione espandibile **Ricerca avanzata e filtri** permette di combinare
+parole chiave, anno, mese, categoria, argomento, intervallo di date di
+pubblicazione, stato degli atti per l'archivio e ordinamento.
+I risultati vengono mostrati in gruppi di 25, con pulsante
+**Mostra altri risultati**. Tutti i filtri funzionano nel browser:
+non è richiesta alcuna registrazione e nessuna query viene inviata
+a un servizio terzo.
+
+## Novità, RSS e avvisi
+
+La sezione **Novità** include solo pubblicazioni ancora correnti che
+sono state identificate per la prima volta negli ultimi sette giorni.
+Il campo `rilevato_il` è memorizzato soltanto per gli atti nuovi
+dopo l'introduzione della funzione: le vecchie registrazioni non sono
+etichettate retroattivamente come nuove.
+
+Il file `site/feed.xml` viene generato dopo ogni acquisizione riuscita.
+È un feed **RSS 2.0** che pubblica soltanto codice, categoria,
+argomento generale e collegamento istituzionale; non distribuisce i
+titoli originali. Il feed non è un archivio permanente di titoli:
+gli atti scaduti vengono esclusi alla successiva generazione.
+I lettori RSS esterni possono trattenere copie del contenuto
+già scaricato: il portale non può controllarne la conservazione.
+
+Il pulsante **Attiva avvisi nella scheda** chiede il consenso
+del browser, se disponibile. Le notifiche aggregate indicano
+esclusivamente il numero di nuovi atti e funzionano solo
+quando il sito rimane aperto. La preferenza e i codici già visti
+sono conservati esclusivamente nella memoria locale del browser;
+non vengono raccolti email, numeri telefonici o informazioni sugli
+utenti. Non si tratta di notifiche push a sito chiuso.
+
+## Test e controlli di sicurezza
+
+Prima del deploy il workflow verifica:
+- test Python della generazione del sito, migrazione dello storico e rilevamento dei nuovi atti;
+- test del watchdog senza accessi alla rete;
+- coerenza fra identificativi HTML e script JavaScript;
+- sintassi JavaScript con Node.js;
+- struttura JSON del portale, corrispondenza con lo storico e validità XML del feed RSS.
+
+Se l'acquisizione fallisce, l'esecuzione principale risulta non riuscita
+e la versione precedente del sito resta disponibile, con segnalazione
+di ritardo dopo 14 ore dall'ultima acquisizione.
+I nuovi dati storici permanenti non includono titoli originali.
+Il filtro automatico non elimina ogni possibile rischio privacy:
+occorre mantenere una valutazione editoriale e giuridica continua.
+
+## Utilizzo essenziale
+
+Aprire il sito e verificare lo stato nel pannello iniziale.
+Scegliere **Pubblicazioni correnti**, **Archivio storico** o **Novità**;
+usare la ricerca rapida o espandere i filtri.
+Per seguire gli atti utilizzare il **feed RSS** oppure,
+quando supportato, attivare gli avvisi nella scheda.
+Il pulsante **Ricarica dati** legge la versione già presente su
+GitHub Pages e non effettua una nuova acquisizione dal Comune.
+Se il centro di monitoraggio segnala un ritardo, aprire
+GitHub Actions e utilizzare **Run workflow**.
