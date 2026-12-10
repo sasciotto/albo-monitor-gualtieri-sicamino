@@ -2,6 +2,87 @@
   "schema": 1,
   "items": [
     {
+      "codice": "2026001304",
+      "categoria": "Atto amministrativo",
+      "argomento": "Bilancio e tributi",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3696849-contributo-regionale-conservazione-beni-librari",
+      "data_emissione": "2026-12-10"
+    },
+    {
+      "codice": "2026001303",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3696813-acquisto-scala-alluminio-piattaforma-mobile",
+      "data_emissione": "2026-12-04"
+    },
+    {
+      "codice": "2026001302",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3696804-determina-contrarre-semplificata-affidamento",
+      "data_emissione": "2026-12-10"
+    },
+    {
+      "codice": "2026001301",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3696801-intervento-riparazione-quadro-elettrico-sito",
+      "data_emissione": "2026-12-04"
+    },
+    {
+      "codice": "2026001300",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3696799-intervento-sostituzione-motore-sommerso-mod",
+      "data_emissione": "2026-12-04"
+    },
+    {
+      "codice": "2026001299",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3696788-fornitura-carburante-automezzi-comunali-determina",
+      "data_emissione": "2026-12-04"
+    },
+    {
+      "codice": "2026001298",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3696615-approvazione-piano-attuazione-locale-pal",
+      "data_emissione": "2026-12-07"
+    },
+    {
+      "codice": "2026001297",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3696612-approvazione-piano-attuazione-locale-pal",
+      "data_emissione": "2026-12-07"
+    },
+    {
+      "codice": "2026001296",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3696589-approvazione-piano-attuazione-locale-pal",
+      "data_emissione": "2026-12-04"
+    },
+    {
       "codice": "2026001295",
       "categoria": "Atto amministrativo",
       "argomento": "Attività amministrativa",
