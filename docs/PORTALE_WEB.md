@@ -53,3 +53,7 @@ Se per più fasce consecutive il workflow non viene avviato, consultare la docum
 Se il cron GitHub non parte e il sito mostra l'avviso di ritardo, il proprietario può aprire [Portale Albo Monitor (GitHub Pages)](https://github.com/sasciotto/albo-monitor-gualtieri-sicamino/actions/workflows/publish-pages.yml) e scegliere **Run workflow**. È una misura manuale di ripristino, non un'automazione alternativa.
 
 La pagina esclude dai **correnti** gli atti scaduti in base alla data odierna del fuso `Europe/Rome`, anche se il file JSON risale a un controllo precedente. Non elimina retroattivamente atti dallo storico. Il messaggio di ritardo rimane visibile oltre 14 ore dall'ultima acquisizione perché il portale non può garantire aggiornamenti in assenza di nuove esecuzioni GitHub.
+
+## Ricarica dati e aggiornamento del browser
+
+Il pulsante **Ricarica dati** legge nuovamente il file JSON già pubblicato su Pages, aggiungendo un parametro univoco a ogni richiesta per evitare copie memorizzate nel browser e nella cache. **Non avvia una nuova acquisizione dal Comune:** se l'ultimo workflow è vecchio, bisogna avviare un nuovo `Run workflow` su GitHub. All'apertura della pagina il file viene letto senza riutilizzare una copia locale. Se dopo una pubblicazione GitHub riuscita si visualizza ancora la versione precedente del sito, ricaricare la scheda del browser o aprirla in navigazione privata.

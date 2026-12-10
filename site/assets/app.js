@@ -128,8 +128,16 @@ function switchTab(next) {
   draw();
 }
 async function load() {
+  const refresh = el("refresh-data");
+  if (refresh) {
+    refresh.disabled = true;
+    refresh.textContent = "Caricamento…";
+  }
+  el("alert").hidden = true;
+  el("last-update").closest(".metric").classList.remove("metric-late");
   try {
-    const response = await fetch("./data/albo.json", {cache: "no-store"});
+    // Versione unica per ogni richiesta: evita dati JSON riutilizzati dalla cache.
+    const response = await fetch("./data/albo.json?refresh=" + Date.now(), {cache: "no-store"});
     if (!response.ok) throw new Error("File dati non disponibile");
     const data = await response.json();
     const updated = new Date(data.aggiornato_utc);
@@ -166,10 +174,16 @@ async function load() {
     el("items").replaceChildren();
     el("empty").hidden = true;
     console.error(error);
+  } finally {
+    if (refresh) {
+      refresh.disabled = false;
+      refresh.textContent = "Ricarica dati";
+    }
   }
 }
 for (const name of ["current", "history"]) el("tab-" + name).addEventListener("click", () => {if (available) switchTab(name);});
 el("search").addEventListener("input", () => {if (available) draw();});
 el("year").addEventListener("change", () => {if (available) draw();});
 el("reset").addEventListener("click", () => {el("search").value=""; el("year").value="all"; if (available) draw();});
+el("refresh-data").addEventListener("click", () => load());
 load();

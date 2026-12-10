@@ -66,3 +66,7 @@ footer{border-top:1px solid var(--line);background:#fff;font-size:13px;color:var
 
 .metric-late{border-color:#d29b4a;background:#fff9ee}
 .metric-late strong{color:#7d4d13}
+
+.result-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 18px}
+.result-actions button:disabled{opacity:.55;cursor:progress}
+@media(max-width:560px){.result-bar{align-items:flex-start;flex-direction:column}.result-actions{justify-content:flex-start}}

@@ -6,8 +6,8 @@
   <meta name="description" content="Albo Monitor: pubblicazioni correnti e indice storico dell'attività amministrativa di Gualtieri Sicaminò.">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>Albo Monitor | Gualtieri Sicaminò</title>
-  <link rel="stylesheet" href="./assets/style.css?v=4">
-  <script src="./assets/app.js?v=5" defer></script>
+  <link rel="stylesheet" href="./assets/style.css?v=6">
+  <script src="./assets/app.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -43,7 +43,7 @@
         <div class="filter-search"><label for="search">Cerca per titolo, codice o argomento</label><input id="search" type="search" placeholder="Cerca un atto…" autocomplete="off"></div>
         <div class="filter-year"><label for="year">Anno di pubblicazione</label><select id="year"><option value="all">Tutti gli anni</option></select></div>
       </div>
-      <div class="result-bar"><strong id="result-count" aria-live="polite">Caricamento…</strong><button type="button" class="reset" id="reset">Cancella filtri</button></div>
+      <div class="result-bar"><strong id="result-count" aria-live="polite">Caricamento…</strong><div class="result-actions"><button type="button" class="reset" id="refresh-data">Ricarica dati</button><button type="button" class="reset" id="reset">Cancella filtri</button></div></div>
       <p id="alert" class="alert" role="status" hidden></p>
       <div id="items" class="entries" aria-live="polite"></div>
       <p id="empty" class="empty" hidden>Nessun risultato. Prova a modificare i filtri.</p>
