@@ -1,189 +1,252 @@
 "use strict";
 const el = (id) => document.getElementById(id);
 const SOURCE = "https://comune.gualtieri.me.it/albo-pretorio";
-let view = "current";
-let current = [];
-let history = [];
-let available = false;
+const PAGE_LIMIT = 25;
+const FRESH_HOURS = 14;
+const NOTICE_SETTING = "albo-monitor-notify-v1";
+const SEEN_SETTING = "albo-monitor-seen-v1";
+const MONTH_NAMES = ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
+let view = "current", current = [], archive = [], news = [], monitor = {};
+let dataState = "non_disponibile", lastUpdate = null, available = false;
+let shown = PAGE_LIMIT, loading = false, lastLoadAt = 0;
 
-function dateIT(value) {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return "—";
-  return value.slice(8, 10) + "/" + value.slice(5, 7) + "/" + value.slice(0, 4);
+function dateIT(v) {
+  return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)
+    ? v.slice(8,10) + "/" + v.slice(5,7) + "/" + v.slice(0,4) : "—";
+}
+function formatTime(v) {
+  const d = new Date(v);
+  return Number.isFinite(d.getTime())
+    ? d.toLocaleString("it-IT", {dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Rome"}) : "—";
 }
 function todayRomeISO() {
   const values = {};
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit"
-  }).formatToParts(new Date());
-  for (const part of parts) values[part.type] = part.value;
+  for (const p of new Intl.DateTimeFormat("en-US", {timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date())) values[p.type] = p.value;
   return values.year + "-" + values.month + "-" + values.day;
 }
-function appendManualRefreshLink() {
-  const notice = el("alert");
-  notice.appendChild(document.createTextNode(" "));
-  const link = create("a", "", "Avvia un controllo manuale su GitHub");
-  link.href = "https://github.com/sasciotto/albo-monitor-gualtieri-sicamino/actions/workflows/publish-pages.yml";
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  notice.appendChild(link);
+function upcomingWindow() {
+  const now = new Date();
+  for (let d=0; d<3; d++) for (const hour of [5,11,17]) {
+    const t = new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+d,hour,17));
+    if (t.getTime()>Date.now()) return formatTime(t.toISOString());
+  }
+  return "—";
 }
-function officialLink(value) {
+function officialLink(v) {
   try {
-    const u = new URL(value);
-    if (u.protocol === "https:" && u.hostname === "comune.gualtieri.me.it" && !u.username && !u.password && (!u.port || u.port === "443")) return u.href;
-  } catch (_) {}
+    const u = new URL(v);
+    if(u.protocol==="https:" && u.hostname==="comune.gualtieri.me.it" && !u.username && !u.password && (!u.port || u.port==="443")) return u.href;
+  } catch(_) {}
   return SOURCE;
 }
-function create(tag, name, text) {
-  const node = document.createElement(tag);
-  if (name) node.className = name;
-  if (text !== undefined) node.textContent = text;
-  return node;
+function create(tag, cls, value) {
+  const n=document.createElement(tag); if(cls)n.className=cls;
+  if(value!==undefined)n.textContent=value; return n;
 }
-function addDate(parent, label, value) {
-  const span = create("span", "", label + ": ");
-  const time = create("time", "", dateIT(value));
-  time.dateTime = value;
-  span.appendChild(time);
-  parent.appendChild(span);
+function addDate(parent,label,value) {
+  const p=create("span","",label+": "), t=create("time","",dateIT(value));
+  if(dateIT(value)!=="—")t.dateTime=value; p.appendChild(t);parent.appendChild(p);
 }
-function entryCard(item, archived) {
-  const article = create("article", "entry");
-  const body = create("div", "entry-main");
-  const meta = create("div", "entry-top");
-  meta.appendChild(create("span", "code", item.codice));
-  if (archived) {
-    meta.appendChild(create("span", "category", item.categoria || "Attività amministrativa"));
-    const status = item.stato === "corrente" ? "In pubblicazione" : "Pubblicazione conclusa";
-    meta.appendChild(create("span", "state" + (item.stato === "corrente" ? "" : " done"), status));
+function showNotice(message, link) {
+  const node=el("alert");node.textContent=message;
+  if(link) {node.appendChild(document.createTextNode(" "));const a=create("a","","Verifica su GitHub");
+    a.href="https://github.com/sasciotto/albo-monitor-gualtieri-sicamino/actions/workflows/publish-pages.yml";
+    a.target="_blank";a.rel="noopener noreferrer";node.appendChild(a);}
+  node.hidden=!message;
+}
+function asRecord(x) {
+  return x && typeof x==="object" && ["codice","titolo","inizio_pubblicazione","fine_pubblicazione"].every(k=>typeof x[k]==="string");
+}
+function rowStatus(x) {
+  const today=todayRomeISO();
+  return x.inizio_pubblicazione>today?"futuro":x.fine_pubblicazione<today?"concluso":"corrente";
+}
+function tabData() {
+  if(view==="history")return archive;
+  const list=view==="news"?news:current;
+  return list.filter(x=>rowStatus(x)==="corrente");
+}
+function entryCard(x) {
+  const card=create("article","entry"), body=create("div","entry-main"), meta=create("div","entry-top");
+  meta.appendChild(create("span","code",x.codice));
+  if(view==="history"){
+    meta.appendChild(create("span","category",x.categoria||"Atto amministrativo"));
+    meta.appendChild(create("span","state"+(rowStatus(x)==="corrente"?"":" done"),rowStatus(x)==="corrente"?"In pubblicazione":"Pubblicazione conclusa"));
   }
   body.appendChild(meta);
-  const titleRow = create("div", "title-row");
-  titleRow.appendChild(create("h3", "", item.titolo || "Atto amministrativo"));
-  const issue = create("div", "issued-date");
-  issue.appendChild(create("span", "issued-label", "Data emissione"));
-  if (typeof item.data_emissione === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.data_emissione)) {
-    const time = create("time", "", dateIT(item.data_emissione));
-    time.dateTime = item.data_emissione;
-    issue.appendChild(time);
-  } else {
-    issue.appendChild(create("span", "unknown-date", "Non disponibile"));
-  }
-  titleRow.appendChild(issue);
-  body.appendChild(titleRow);
-  const dates = create("p", "dates");
-  addDate(dates, "Scadenza pubblicazione", item.fine_pubblicazione);
-  body.appendChild(dates);
-  article.appendChild(body);
-  const a = create("a", "entry-link", "Approfondisci ↗");
-  a.href = officialLink(item.link_istituzionale);
-  a.target = "_blank";
-  a.rel = "noopener noreferrer";
-  a.setAttribute("aria-label", "Consulta la fonte ufficiale per l'atto " + item.codice);
-  article.appendChild(a);
-  return article;
+  const title=create("div","title-row");
+  const expired=view==="history"&&rowStatus(x)!=="corrente";
+  title.appendChild(create("h3","",expired?(x.categoria||"Atto amministrativo")+" · "+(x.argomento||"Attività amministrativa"):x.titolo));
+  const issue=create("div","issued-date");
+  issue.appendChild(create("span","issued-label","Data emissione"));
+  if(dateIT(x.data_emissione)!=="—"){const t=create("time","",dateIT(x.data_emissione));t.dateTime=x.data_emissione;issue.appendChild(t);}
+  else issue.appendChild(create("span","unknown-date","Non disponibile"));
+  title.appendChild(issue);body.appendChild(title);
+  const dates=create("p","dates");addDate(dates,"Scadenza pubblicazione",x.fine_pubblicazione);body.appendChild(dates);
+  if(view==="news"&&x.rilevato_il)body.appendChild(create("p","news-seen","Prima rilevazione: "+formatTime(x.rilevato_il)));
+  card.appendChild(body);
+  const a=create("a","entry-link","Approfondisci ↗");a.href=officialLink(x.link_istituzionale);
+  a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","Consulta la fonte ufficiale per l'atto "+x.codice);
+  card.appendChild(a);return card;
 }
-function yearsFor(list) {
-  return [...new Set(list.map(x => (x.inizio_pubblicazione || "").slice(0, 4)).filter(x => /^\d{4}$/.test(x)))].sort().reverse();
-}
-function setYearOptions() {
-  const select = el("year");
-  select.replaceChildren(new Option("Tutti gli anni", "all"));
-  for (const year of yearsFor(view === "current" ? current : history)) select.add(new Option(year, year));
-}
-function draw() {
-  const q = el("search").value.trim().toLocaleLowerCase("it");
-  const year = el("year").value;
-  const list = view === "current" ? current : history;
-  const items = list.filter(x => {
-    const haystack = [x.codice, x.titolo, x.categoria, x.argomento].filter(Boolean).join(" ").toLocaleLowerCase("it");
-    return (!q || haystack.includes(q)) && (year === "all" || x.inizio_pubblicazione.startsWith(year));
+function norm(s) {return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("it");}
+function filtered() {
+  const q=norm(el("search").value.trim()), year=el("year").value,month=el("month").value;
+  const category=el("category").value,topic=el("topic").value,state=el("state-filter").value;
+  const from=el("date-from").value,to=el("date-to").value;
+  const list=tabData().filter(x=>{
+    const d=x.inizio_pubblicazione, text=norm([x.codice,x.titolo,x.categoria,x.argomento].join(" "));
+    return (!q||text.includes(q)) && (year==="all"||d.slice(0,4)===year) &&
+      (month==="all"||d.slice(5,7)===month) && (category==="all"||x.categoria===category) &&
+      (topic==="all"||x.argomento===topic) && (view!=="history"||state==="all"||rowStatus(x)===state) &&
+      (!from||d>=from)&&(!to||d<=to);
   });
-  const container = el("items");
-  container.replaceChildren();
-  const batch = document.createDocumentFragment();
-  for (const item of items) batch.appendChild(entryCard(item, view === "history"));
-  container.appendChild(batch);
-  el("result-count").textContent = items.length + (items.length === 1 ? " risultato" : " risultati");
-  el("empty").hidden = items.length !== 0;
-  if (items.length === 0) el("empty").textContent = view === "history" && history.length === 0
-    ? "L'archivio viene costruito progressivamente dai prossimi controlli giornalieri. Nessun atto ancora registrato."
-    : "Nessuna pubblicazione trovata. Prova a modificare i filtri.";
+  const sort=el("sort").value;
+  list.sort((a,b)=>sort==="oldest"?a.inizio_pubblicazione.localeCompare(b.inizio_pubblicazione)||a.codice.localeCompare(b.codice)
+    :sort==="code"?a.codice.localeCompare(b.codice,"it",{numeric:true})
+    :b.inizio_pubblicazione.localeCompare(a.inizio_pubblicazione)||b.codice.localeCompare(a.codice));
+  return list;
 }
-function switchTab(next) {
-  view = next;
-  for (const name of ["current", "history"]) {
-    const tab = el("tab-" + name);
-    const active = name === next;
-    tab.classList.toggle("active", active);
-    tab.setAttribute("aria-selected", String(active));
-    tab.tabIndex = active ? 0 : -1;
-  }
-  el("list-panel").setAttribute("aria-labelledby", "tab-" + next);
-  el("section-description").textContent = next === "current"
-    ? "Atti individuati come attualmente pubblicati nell'Albo Pretorio ufficiale."
-    : "Indice dei rilevamenti giornalieri. Dopo la scadenza i titoli originali non vengono conservati automaticamente nell'archivio.";
-  el("search").value = "";
-  setYearOptions();
-  draw();
+function fillSelect(id,options,label){
+  const node=el(id),old=node.value;node.replaceChildren(new Option(label,"all"));
+  for(const [v,t] of options)node.add(new Option(t,v));
+  if([...node.options].some(x=>x.value===old))node.value=old;
 }
-async function load() {
-  const refresh = el("refresh-data");
-  if (refresh) {
-    refresh.disabled = true;
-    refresh.textContent = "Caricamento…";
+function updateOptions(){
+  const data=tabData(),uniq=k=>[...new Set(data.map(x=>x[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"it"));
+  const years=[...new Set(data.map(x=>x.inizio_pubblicazione.slice(0,4)))].sort().reverse();
+  const months=[...new Set(data.map(x=>x.inizio_pubblicazione.slice(5,7)))].sort();
+  fillSelect("year",years.map(x=>[x,x]),"Tutti gli anni");
+  fillSelect("month",months.map(x=>[x,MONTH_NAMES[Number(x)-1]||x]),"Tutti i mesi");
+  fillSelect("category",uniq("categoria").map(x=>[x,x]),"Tutte le tipologie");
+  fillSelect("topic",uniq("argomento").map(x=>[x,x]),"Tutti gli argomenti");
+  el("state-field").hidden=view!=="history";
+}
+function draw(){
+  if(!available)return;
+  const all=filtered(),part=all.slice(0,shown),frag=document.createDocumentFragment();
+  for(const x of part)frag.appendChild(entryCard(x));
+  el("items").replaceChildren(frag);
+  el("result-count").textContent=all.length+(all.length===1?" risultato":" risultati")+(all.length>shown?" · visualizzati "+part.length:"");
+  el("empty").hidden=all.length!==0;
+  if(!all.length)el("empty").textContent=view==="news"?"Nessuna nuova pubblicazione negli ultimi sette giorni.":"Nessun risultato. Modifica i filtri.";
+  el("show-more").hidden=all.length<=shown;
+}
+function resetFilters(){
+  for(const id of ["search","date-from","date-to"])el(id).value="";
+  for(const id of ["year","month","category","topic","state-filter"])el(id).value="all";
+  el("sort").value="newest";shown=PAGE_LIMIT;
+}
+function switchTab(name){
+  view=name;
+  for(const t of ["current","history","news"]){const tab=el("tab-"+t),active=t===name;
+    tab.classList.toggle("active",active);tab.setAttribute("aria-selected",String(active));tab.tabIndex=active?0:-1;}
+  el("list-panel").setAttribute("aria-labelledby","tab-"+name);
+  el("section-description").textContent=name==="current"?"Atti attualmente presenti nell'Albo Pretorio ufficiale."
+    :name==="history"?"Indice cumulativo ricercabile per anno, periodo, tipologia e argomento."
+    :"Pubblicazioni correnti rilevate per la prima volta negli ultimi sette giorni.";
+  resetFilters();updateOptions();draw();
+}
+function renderStatus(){
+  el("last-success").textContent=formatTime(monitor.ultimo_successo_utc);
+  el("next-window").textContent=upcomingWindow();
+  el("last-added").textContent=Number.isInteger(monitor.nuovi_ultimo_controllo)?String(monitor.nuovi_ultimo_controllo):"—";
+  const list=el("check-items"),frag=document.createDocumentFragment();
+  for(const x of (Array.isArray(monitor.controlli)?monitor.controlli:[]).slice(0,10)){
+    const row=create("div","check-entry");
+    row.appendChild(create("span","",formatTime(x.timestamp_utc)));
+    row.appendChild(create("b",x.esito==="ok"?"":"check-bad",x.esito==="ok"?"Riuscito":"Non riuscito"));
+    row.appendChild(create("span","","Correnti: "+Number(x.pubblicazioni_correnti||0)+" · Nuovi: "+Number(x.nuovi_rilevamenti||0)));
+    frag.appendChild(row);
   }
-  el("alert").hidden = true;
-  el("last-update").closest(".metric").classList.remove("metric-late");
-  try {
-    // Versione unica per ogni richiesta: evita dati JSON riutilizzati dalla cache.
-    const response = await fetch("./data/albo.json?refresh=" + Date.now(), {cache: "no-store"});
-    if (!response.ok) throw new Error("File dati non disponibile");
-    const data = await response.json();
-    const updated = new Date(data.aggiornato_utc);
-    if (!Number.isFinite(updated.getTime()) || updated.getTime() - Date.now() > 300000) throw new Error("Data aggiornamento non valida");
-    // In caso di ritardi, non presentare come correnti gli atti gia' scaduti.
-    const today = todayRomeISO();
-    current = Array.isArray(data.pubblicazioni) ? data.pubblicazioni.filter(x => x && typeof x.codice === "string" && typeof x.titolo === "string" && typeof x.inizio_pubblicazione === "string" && typeof x.fine_pubblicazione === "string" && x.inizio_pubblicazione <= today && x.fine_pubblicazione >= today) : [];
-    history = Array.isArray(data.archivio) ? data.archivio.filter(x => x && typeof x.codice === "string" && typeof x.titolo === "string" && typeof x.inizio_pubblicazione === "string" && typeof x.fine_pubblicazione === "string") : [];
-    available = true;
-    el("current-total").textContent = current.length.toLocaleString("it-IT");
-    el("history-total").textContent = history.length.toLocaleString("it-IT");
-    el("last-update").textContent = updated.toLocaleString("it-IT", {dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Rome"});
-    // Il massimo intervallo programmato fra due controlli è 12 ore.
-    // Una tolleranza di 2 ore evita falsi allarmi durante la notte.
-    const stale = Date.now() - updated.getTime() > 14 * 3600000;
-    if (data.stato !== "ok" || stale) {
-      const message = data.stato !== "ok"
-        ? "L'ultima acquisizione automatica non è riuscita: le pubblicazioni correnti potrebbero essere incomplete. Consulta l'Albo ufficiale. L'archivio registrato resta consultabile."
-        : "Aggiornamento automatico in ritardo: l'ultimo controllo risale a oltre 14 ore fa. I dati mostrati potrebbero non riflettere le ultime pubblicazioni. Verifica l'Albo ufficiale.";
-      el("alert").textContent = message;
-      appendManualRefreshLink();
-      el("alert").hidden = false;
-      el("last-update").closest(".metric").classList.add("metric-late");
-    }
-    switchTab("current");
-  } catch (error) {
-    el("current-total").textContent = "—";
-    el("history-total").textContent = "—";
-    el("last-update").textContent = "Non disponibile";
-    el("result-count").textContent = "Dati non disponibili";
-    el("alert").textContent = "Il servizio non è al momento disponibile. Consulta l'Albo Pretorio ufficiale.";
-    appendManualRefreshLink();
-    el("alert").hidden = false;
-    el("items").replaceChildren();
-    el("empty").hidden = true;
-    console.error(error);
-  } finally {
-    if (refresh) {
-      refresh.disabled = false;
-      refresh.textContent = "Ricarica dati";
-    }
+  list.replaceChildren(frag);
+  if(!list.childNodes.length)list.appendChild(create("p","","Nessuna verifica registrata."));
+  refreshStatus();
+}
+function refreshStatus(){
+  if(!available)return;
+  const stale=Date.now()-lastUpdate.getTime()>FRESH_HOURS*3600000, failed=dataState!=="ok", badge=el("monitor-status");
+  badge.className="monitor-badge"+(failed?" is-error":stale?" is-late":"");
+  badge.textContent=failed?"Acquisizione non riuscita":stale?"Controllo in ritardo":"Acquisizione recente";
+  el("last-update").closest(".metric").classList.toggle("metric-late",stale||failed);
+  showNotice(failed?"L'ultimo controllo non è riuscito: verifica i dati presso l'Albo istituzionale."
+    :stale?"Ultimo controllo risalente a oltre 14 ore fa. Potrebbero mancare pubblicazioni recenti.":"",failed||stale);
+}
+function saveLocal(key,value){try{localStorage.setItem(key,value);return true;}catch(_){return false;}}
+function readLocal(key){try{return localStorage.getItem(key);}catch(_){return null;}}
+function newsKeys(){return news.map(x=>x.codice+"|"+x.inizio_pubblicazione);}
+function notifyIfNeeded(){
+  if(readLocal(NOTICE_SETTING)!=="on"||!("Notification" in window)||Notification.permission!=="granted")return;
+  const prev=readLocal(SEEN_SETTING), codes=newsKeys();
+  if(prev!==null){
+    let old=[];try{old=JSON.parse(prev);}catch(_){}
+    if(!Array.isArray(old))old=[];
+    const unseen=codes.filter(x=>!old.includes(x));
+    if(unseen.length){try{new Notification("Albo Monitor: nuove pubblicazioni",
+      {body:unseen.length+(unseen.length===1?" nuovo atto rilevato.":" nuovi atti rilevati."),tag:"albo-monitor-novita"});}catch(_){}}
+  }
+  saveLocal(SEEN_SETTING,JSON.stringify(codes));
+}
+function updateNotificationButton(){
+  const button=el("enable-notify"),info=el("notification-help");
+  if(!("Notification" in window)||!window.isSecureContext){
+    button.disabled=true;button.textContent="Avvisi browser non disponibili";
+    info.textContent="Il browser non supporta questa funzione. Puoi utilizzare il feed RSS.";
+  }else if(readLocal(NOTICE_SETTING)==="on"&&Notification.permission==="granted"){
+    button.disabled=false;button.textContent="Disattiva avvisi";
+    info.textContent="Avvisi attivi soltanto mentre il portale è aperto, senza invio di dati a servizi esterni.";
+  }else{
+    button.disabled=false;button.textContent="Attiva avvisi nella scheda";
+    info.textContent="Autorizzazione facoltativa: avvisi aggregati mentre il sito è aperto. Nessun recapito richiesto.";
   }
 }
-for (const name of ["current", "history"]) el("tab-" + name).addEventListener("click", () => {if (available) switchTab(name);});
-el("search").addEventListener("input", () => {if (available) draw();});
-el("year").addEventListener("change", () => {if (available) draw();});
-el("reset").addEventListener("click", () => {el("search").value=""; el("year").value="all"; if (available) draw();});
-el("refresh-data").addEventListener("click", () => load());
-load();
+async function toggleNotifications(){
+  if(!("Notification" in window))return;
+  if(readLocal(NOTICE_SETTING)==="on")saveLocal(NOTICE_SETTING,"off");
+  else{
+    let permission=Notification.permission;
+    if(permission==="default")permission=await Notification.requestPermission();
+    if(permission!=="granted"){el("notification-help").textContent="Autorizzazione non concessa. Usa il feed RSS.";return;}
+    saveLocal(NOTICE_SETTING,"on");saveLocal(SEEN_SETTING,JSON.stringify(newsKeys()));
+  }
+  updateNotificationButton();
+}
+async function load(quiet){
+  if(loading)return;loading=true;
+  const refresh=el("refresh-data");
+  if(!quiet){refresh.disabled=true;refresh.textContent="Caricamento…";}
+  try{
+    const response=await fetch("./data/albo.json?refresh="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw new Error("Dati non disponibili");
+    const data=await response.json(), updated=new Date(data.aggiornato_utc);
+    if(!Number.isFinite(updated.getTime())||updated.getTime()>Date.now()+300000||!Array.isArray(data.pubblicazioni)||!Array.isArray(data.archivio))throw new Error("Schema dati non valido");
+    current=data.pubblicazioni.filter(asRecord);archive=data.archivio.filter(asRecord);
+    news=Array.isArray(data.novita)?data.novita.filter(asRecord):[];
+    monitor=data.monitoraggio&&typeof data.monitoraggio==="object"?data.monitoraggio:{};
+    dataState=data.stato;lastUpdate=updated;lastLoadAt=Date.now();
+    const loaded=available;available=true;
+    el("current-total").textContent=tabDataCurrentCount().toLocaleString("it-IT");
+    el("history-total").textContent=archive.length.toLocaleString("it-IT");
+    el("last-update").textContent=formatTime(data.aggiornato_utc);
+    el("news-badge").textContent=String(news.length);el("news-badge").hidden=!news.length;
+    renderStatus();notifyIfNeeded();
+    if(loaded){updateOptions();draw();}else switchTab("current");
+  }catch(error){
+    if(!available){el("current-total").textContent="—";el("history-total").textContent="—";
+      el("last-update").textContent="Non disponibile";el("result-count").textContent="Dati non disponibili";el("items").replaceChildren();}
+    showNotice("Impossibile leggere l'indice aggiornato. Controlla l'Albo ufficiale e GitHub Actions.",true);
+    el("monitor-status").textContent="Servizio non disponibile";el("monitor-status").className="monitor-badge is-error";
+    console.error("Errore lettura Albo Monitor:",error);
+  }finally{loading=false;refresh.disabled=false;refresh.textContent="Ricarica dati";}
+}
+function tabDataCurrentCount(){return current.filter(x=>rowStatus(x)==="corrente").length;}
+for(const name of ["current","history","news"])el("tab-"+name).addEventListener("click",()=>{if(available)switchTab(name);});
+for(const id of ["search","year","month","category","topic","state-filter","date-from","date-to","sort"])
+  el(id).addEventListener(id==="search"?"input":"change",()=>{shown=PAGE_LIMIT;draw();});
+el("reset").addEventListener("click",()=>{resetFilters();draw();});
+el("refresh-data").addEventListener("click",()=>load(false));
+el("show-more").addEventListener("click",()=>{shown+=PAGE_LIMIT;draw();});
+el("enable-notify").addEventListener("click",toggleNotifications);
+updateNotificationButton();load(false);
+setInterval(()=>{if(document.visibilityState==="visible"){load(true);refreshStatus();}},15*60*1000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-lastLoadAt>15*60*1000)load(true);});

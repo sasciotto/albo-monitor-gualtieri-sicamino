@@ -187,8 +187,7 @@ def records_for_site(acts, source: str, today: date | None = None, issue_dates: 
     """Solo pubblicazioni correnti con titolo originale filtrato."""
     today = today or datetime.now(ZoneInfo("Europe/Rome")).date()
     return [
-        {k: v for k, v in row.items() if k not in {"categoria", "argomento"}}
-        for row in eligible(acts, source, today, issue_dates)
+        row for row in eligible(acts, source, today, issue_dates)
         if row["fine_pubblicazione"] >= today.isoformat()
     ]
 

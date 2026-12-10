@@ -6,8 +6,9 @@
   <meta name="description" content="Albo Monitor: pubblicazioni correnti e indice storico dell'attività amministrativa di Gualtieri Sicaminò.">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>Albo Monitor | Gualtieri Sicaminò</title>
-  <link rel="stylesheet" href="./assets/style.css?v=6">
-  <script src="./assets/app.js?v=6" defer></script>
+  <link rel="stylesheet" href="./assets/style.css?v=7">
+  <link rel="alternate" type="application/rss+xml" title="Albo Monitor · Nuove pubblicazioni" href="./feed.xml">
+  <script src="./assets/app.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -28,26 +29,59 @@
     <div class="metric"><span>Voci nell'archivio</span><strong id="history-total">—</strong></div>
     <div class="metric metric-update"><span>Ultimo controllo effettuato</span><strong id="last-update">—</strong></div>
   </section>
+  <section class="monitor-panel" aria-labelledby="monitor-heading">
+    <div class="monitor-heading"><div><p class="eyebrow">AFFIDABILITÀ DEL SERVIZIO</p><h2 id="monitor-heading">Centro di monitoraggio</h2></div>
+      <span class="monitor-badge" id="monitor-status" role="status">Verifica in corso</span></div>
+    <div class="monitor-metrics">
+      <div><span>Ultimo controllo riuscito</span><strong id="last-success">—</strong></div>
+      <div><span>Prossima fascia programmata</span><strong id="next-window">—</strong></div>
+      <div><span>Nuovi atti nell'ultimo controllo</span><strong id="last-added">—</strong></div>
+    </div>
+    <details class="monitor-history"><summary>Consulta la cronologia degli ultimi controlli</summary><div class="check-items" id="check-items"></div></details>
+    <p class="monitor-footnote">Gli orari sono indicativi: GitHub Actions può ritardare o saltare un'esecuzione. Il controllo di riserva tenta un recupero quando necessario.</p>
+    <a class="small-link" href="https://github.com/sasciotto/albo-monitor-gualtieri-sicamino/actions/workflows/publish-pages.yml" target="_blank" rel="noopener noreferrer">Verifica le esecuzioni su GitHub ↗</a>
+  </section>
   <section class="workspace" aria-labelledby="section-heading">
     <div class="workspace-head">
       <div><p class="eyebrow">CONSULTAZIONE PUBBLICA</p><h2 id="section-heading">Esplora le pubblicazioni</h2></div>
       <span class="source-pill">Fonte: Albo Pretorio comunale</span>
     </div>
     <div class="tabs" role="tablist" aria-label="Tipo di consultazione">
-      <button id="tab-current" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="list-panel" data-tab="current">Pubblicazioni correnti</button>
-      <button id="tab-history" class="tab" type="button" role="tab" aria-selected="false" aria-controls="list-panel" data-tab="history">Archivio storico</button>
+      <button id="tab-current" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="list-panel">Pubblicazioni correnti</button>
+      <button id="tab-history" class="tab" type="button" role="tab" aria-selected="false" aria-controls="list-panel">Archivio storico</button>
+      <button id="tab-news" class="tab" type="button" role="tab" aria-selected="false" aria-controls="list-panel">Novità <span id="news-badge" class="tab-count" hidden>0</span></button>
     </div>
     <div id="list-panel" role="tabpanel" aria-labelledby="tab-current">
       <p class="section-help" id="section-description">Atti rilevati durante il periodo di pubblicazione indicato dall'Albo ufficiale.</p>
       <div class="filters">
-        <div class="filter-search"><label for="search">Cerca per titolo, codice o argomento</label><input id="search" type="search" placeholder="Cerca un atto…" autocomplete="off"></div>
-        <div class="filter-year"><label for="year">Anno di pubblicazione</label><select id="year"><option value="all">Tutti gli anni</option></select></div>
+        <div class="filter-search"><label for="search">Cerca per codice, titolo o argomento</label><input id="search" type="search" placeholder="Cerca un atto…" autocomplete="off"></div>
+        <div class="filter-year"><label for="year">Anno</label><select id="year"><option value="all">Tutti gli anni</option></select></div>
       </div>
+      <details class="advanced-filters">
+        <summary>Ricerca avanzata e filtri</summary>
+        <div class="advanced-grid">
+          <div><label for="month">Mese di pubblicazione</label><select id="month"><option value="all">Tutti i mesi</option></select></div>
+          <div><label for="category">Tipologia</label><select id="category"><option value="all">Tutte le tipologie</option></select></div>
+          <div><label for="topic">Argomento</label><select id="topic"><option value="all">Tutti gli argomenti</option></select></div>
+          <div id="state-field"><label for="state-filter">Stato pubblicazione</label><select id="state-filter"><option value="all">Tutti</option><option value="corrente">In corso</option><option value="concluso">Conclusa</option></select></div>
+          <div><label for="date-from">Pubblicati dal</label><input type="date" id="date-from"></div>
+          <div><label for="date-to">Pubblicati al</label><input type="date" id="date-to"></div>
+          <div><label for="sort">Ordinamento</label><select id="sort"><option value="newest">Più recenti</option><option value="oldest">Meno recenti</option><option value="code">Codice crescente</option></select></div>
+        </div>
+      </details>
       <div class="result-bar"><strong id="result-count" aria-live="polite">Caricamento…</strong><div class="result-actions"><button type="button" class="reset" id="refresh-data">Ricarica dati</button><button type="button" class="reset" id="reset">Cancella filtri</button></div></div>
       <p id="alert" class="alert" role="status" hidden></p>
       <div id="items" class="entries" aria-live="polite"></div>
       <p id="empty" class="empty" hidden>Nessun risultato. Prova a modificare i filtri.</p>
+      <div class="more-row"><button type="button" id="show-more" class="more-button" hidden>Mostra altri risultati</button></div>
     </div>
+  </section>
+  <section class="updates-panel" aria-labelledby="updates-title">
+    <div><p class="eyebrow">AGGIORNAMENTI E NOTIFICHE</p><h2 id="updates-title">Segui le nuove pubblicazioni</h2>
+      <p>La sezione <strong>Novità</strong> evidenzia gli atti correnti rilevati negli ultimi sette giorni. Il feed RSS riporta solo codici, categorie e argomenti generali, senza i titoli integrali.</p></div>
+    <div class="updates-actions"><a class="feed-link" href="./feed.xml" target="_blank" rel="noopener noreferrer">Segui il feed RSS ↗</a>
+      <button class="notify-button" id="enable-notify" type="button">Attiva avvisi nella scheda</button></div>
+    <p class="notification-help" id="notification-help">Gli avvisi del browser sono facoltativi e funzionano solo quando il portale è aperto; non vengono raccolti indirizzi o dati di contatto.</p>
   </section>
   <section class="details">
     <div><h2>Un indice, non un secondo Albo Pretorio</h2><p>Albo Monitor è indipendente, non ufficiale e non affiliato al Comune. Non sostituisce la pubblicità legale: per verificare testi, scadenze e validità degli atti consulta sempre la fonte istituzionale.</p></div>
