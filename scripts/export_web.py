@@ -9,10 +9,12 @@ import json
 import os
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+from email.utils import format_datetime
 from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
+from xml.etree import ElementTree as ET
 
 import requests
 from bs4 import BeautifulSoup
@@ -25,6 +27,9 @@ SOURCE = "https://comune.gualtieri.me.it/albo-pretorio"
 CODE = re.compile(r"^[0-9]{1,12}(?:[/._-][0-9]{2,6})?$", re.ASCII)
 MAX_ARCHIVE = 10000
 MAX_DETAIL_LOOKUPS = 90
+CHECK_HISTORY_LIMIT = 90
+RECENT_DAYS = 7
+SITE_URL = "https://sasciotto.github.io/albo-monitor-gualtieri-sicamino/"
 ACT_DATE = re.compile(
     r"\bdata\s+(?:(?:dell['’]\s*)?atto|di\s+adozione|di\s+emissione)\s*[:\-]?\s*"
     r"(\d{2}[/.\-]\d{2}[/.\-]\d{4}|\d{4}-\d{2}-\d{2})",
@@ -200,6 +205,7 @@ def load_history(path: Path) -> list[dict]:
 def merge_history(history: list[dict], acts, source: str, today: date, issue_dates: dict | None = None) -> list[dict]:
     """Conserva esclusivamente metadati a vocabolario controllato."""
     merged = {}
+    first_seen_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for entry in history:
         if not isinstance(entry, dict):
             continue
@@ -227,9 +233,13 @@ def merge_history(history: list[dict], acts, source: str, today: date, issue_dat
         issued = valid_issue_date(entry.get("data_emissione"), today)
         if issued:
             merged[key]["data_emissione"] = issued
+        seen_at = parse_seen_at(entry.get("rilevato_il"))
+        if seen_at:
+            merged[key]["rilevato_il"] = seen_at.isoformat(timespec="seconds")
     for row in eligible(acts, source, today, issue_dates):
         key = (row["codice"], row["inizio_pubblicazione"])
         previous_issued = merged.get(key, {}).get("data_emissione")
+        first_seen = merged.get(key, {}).get("rilevato_il")
         merged[key] = {k: row[k] for k in (
             "codice", "categoria", "argomento", "inizio_pubblicazione",
             "fine_pubblicazione", "link_istituzionale"
@@ -237,11 +247,96 @@ def merge_history(history: list[dict], acts, source: str, today: date, issue_dat
         issued = valid_issue_date(row.get("data_emissione"), today) or previous_issued
         if issued:
             merged[key]["data_emissione"] = issued
+        merged[key]["rilevato_il"] = first_seen or first_seen_at
     return sorted(
         merged.values(),
         key=lambda item: (item["inizio_pubblicazione"], item["codice"]),
         reverse=True,
     )[:MAX_ARCHIVE]
+
+
+
+
+def parse_seen_at(value: object) -> datetime | None:
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        result = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    return result.astimezone(timezone.utc) if result.tzinfo else None
+
+
+def load_checks(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if payload.get("schema") != 1 or not isinstance(payload.get("controlli"), list):
+        raise ValueError("Formato cronologia controlli non valido")
+    return payload["controlli"][:CHECK_HISTORY_LIMIT]
+
+
+def recent_publications(current: list[dict], history: list[dict], now: datetime) -> list[dict]:
+    cutoff = now - timedelta(days=RECENT_DAYS)
+    metadata = {
+        (item["codice"], item["inizio_pubblicazione"]): item
+        for item in history
+    }
+    selected = []
+    for act in current:
+        record = metadata.get((act["codice"], act["inizio_pubblicazione"]), {})
+        first_seen = parse_seen_at(record.get("rilevato_il"))
+        if first_seen is None or not cutoff <= first_seen <= now:
+            continue
+        selected.append({**act, "rilevato_il": first_seen.isoformat(timespec="seconds"),
+                         "categoria": record.get("categoria", "Atto amministrativo"),
+                         "argomento": record.get("argomento", "Attività amministrativa")})
+    return sorted(selected, key=lambda x: x["rilevato_il"], reverse=True)
+
+
+def write_feed(path: Path, recent: list[dict], source: str, now: datetime) -> None:
+    """RSS solo per atti correnti: senza titoli originali o nominativi."""
+    rss = ET.Element("rss", {"version": "2.0"})
+    channel = ET.SubElement(rss, "channel")
+    for tag, value in (
+        ("title", "Albo Monitor · Nuove pubblicazioni"),
+        ("link", SITE_URL),
+        ("description", "Nuove pubblicazioni amministrative · indice informativo indipendente"),
+        ("language", "it-IT"),
+        ("lastBuildDate", format_datetime(now)),
+    ):
+        ET.SubElement(channel, tag).text = value
+    for item in recent[:50]:
+        entry = ET.SubElement(channel, "item")
+        ET.SubElement(entry, "title").text = f"{item['codice']} · {item['categoria']}"
+        ET.SubElement(entry, "link").text = safe_link(item["link_istituzionale"], source)
+        ET.SubElement(entry, "description").text = f"{item['categoria']} · {item['argomento']}"
+        ET.SubElement(entry, "guid", {"isPermaLink": "false"}).text = (
+            f"albo-monitor:{item['codice']}:{item['inizio_pubblicazione']}"
+        )
+        seen_at = parse_seen_at(item["rilevato_il"])
+        if seen_at:
+            ET.SubElement(entry, "pubDate").text = format_datetime(seen_at)
+    ET.ElementTree(rss).write(path, encoding="utf-8", xml_declaration=True)
+
+
+def build_checks(
+    previous: list[dict], *, now: datetime, state: str,
+    current_count: int, archive_count: int, new_count: int,
+) -> list[dict]:
+    item = {
+        "timestamp_utc": now.isoformat(timespec="seconds"),
+        "esito": state,
+        "pubblicazioni_correnti": current_count,
+        "voci_archivio": archive_count,
+        "nuovi_rilevamenti": new_count if state == "ok" else 0,
+    }
+    valid_previous = [
+        p for p in previous
+        if isinstance(p, dict) and parse_seen_at(p.get("timestamp_utc")) is not None
+        and p.get("esito") in ("ok", "non_disponibile")
+    ]
+    return ([item] + valid_previous)[:CHECK_HISTORY_LIMIT]
 
 
 def archive_for_site(history: list[dict], current: list[dict], today: date):
@@ -263,9 +358,12 @@ def export(
     output: Path, source: str, acts, state: str,
     history_path: Path | None = None, today: date | None = None,
     issue_dates: dict | None = None,
+    checks_path: Path | None = None,
 ) -> int:
     today = today or datetime.now(ZoneInfo("Europe/Rome")).date()
     history_path = history_path or Path("history/index.json")
+    checks_path = checks_path or history_path.with_name("monitor.json")
+    now = datetime.now(timezone.utc)
     old_history = load_history(history_path)
     current = records_for_site(acts, source, today, issue_dates) if state == "ok" else []
     all_history = merge_history(old_history, acts if state == "ok" else [], source, today, issue_dates)
@@ -278,13 +376,28 @@ def export(
     archive = archive_for_site(all_history, current, today)
     old_keys = {(x.get("codice"), x.get("inizio_pubblicazione")) for x in old_history if isinstance(x, dict)}
     new_entries = sum((x["codice"], x["inizio_pubblicazione"]) not in old_keys for x in all_history)
-    print(f"Riepilogo acquisizione: correnti={len(current)}, archivio={len(all_history)}, nuovi_rilevamenti={new_entries}")
+    recent = recent_publications(current, all_history, now)
+    checks = build_checks(
+        load_checks(checks_path), now=now, state=state,
+        current_count=len(current), archive_count=len(all_history), new_count=new_entries,
+    )
+    checks_path.parent.mkdir(parents=True, exist_ok=True)
+    checks_path.write_text(json.dumps({"schema": 1, "controlli": checks}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    latest_success = next((x["timestamp_utc"] for x in checks if x["esito"] == "ok"), None)
+    print(f"Riepilogo acquisizione: correnti={len(current)}, archivio={len(all_history)}, nuovi_rilevamenti={new_entries}, recenti={len(recent)}")
     payload = {
         "progetto": "Albo Monitor",
         "stato": state,
-        "aggiornato_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "aggiornato_utc": now.isoformat(timespec="seconds"),
         "pubblicazioni": current,
         "archivio": archive,
+        "novita": recent,
+        "monitoraggio": {
+            "ultimo_controllo_utc": now.isoformat(timespec="seconds"),
+            "ultimo_successo_utc": latest_success,
+            "nuovi_ultimo_controllo": new_entries,
+            "controlli": checks[:20],
+        },
     }
     destination = output / "data"
     destination.mkdir(parents=True, exist_ok=True)
@@ -292,6 +405,7 @@ def export(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    write_feed(output / "feed.xml", recent, source, now)
     return len(current)
 
 
@@ -301,6 +415,7 @@ def main() -> int:
     parser.add_argument("--max-pages", type=int, default=int(os.getenv("ALBO_MAX_PAGES") or "5"))
     parser.add_argument("--output", type=Path, default=Path("site"))
     parser.add_argument("--history", type=Path, default=Path("history/index.json"))
+    parser.add_argument("--checks", type=Path, default=Path("history/monitor.json"))
     args = parser.parse_args()
     if not 1 <= args.max_pages <= 30:
         parser.error("--max-pages deve essere compreso fra 1 e 30")
@@ -317,9 +432,10 @@ def main() -> int:
         acts, state = [], "non_disponibile"
     today = datetime.now(ZoneInfo("Europe/Rome")).date()
     issue_dates = collect_issue_dates(acts, args.base_url, today, load_history(args.history)) if state == "ok" else {}
-    count = export(args.output, args.base_url, acts, state, args.history, today, issue_dates)
+    count = export(args.output, args.base_url, acts, state, args.history, today, issue_dates, args.checks)
     print(f"Stato: {state}; atti correnti: {count}")
-    return 0
+    # Non far apparire "verde" un workflow che non ha acquisito l'Albo.
+    return 0 if state == "ok" else 1
 
 
 if __name__ == "__main__":

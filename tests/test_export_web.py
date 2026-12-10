@@ -90,5 +90,57 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(category_for("Deliberazione di Giunta"), "Deliberazione")
 
 
+
+
+class NewFeaturesTests(unittest.TestCase):
+    def setUp(self):
+        self.today = date(2026, 12, 10)
+        self.source = SOURCE
+        self.act = Act("999/2026", "Manutenzione impianti pubblici", "Determina", "",
+                       date(2026, 12, 10), date(2026, 12, 25), SOURCE)
+
+    def test_first_seen_is_stable_and_does_not_store_titles(self):
+        from export_web import merge_history
+        first = merge_history([], [self.act], SOURCE, self.today)
+        self.assertIn("rilevato_il", first[0])
+        self.assertNotIn("titolo", first[0])
+        repeat = merge_history(first, [self.act], SOURCE, self.today)
+        self.assertEqual(first[0]["rilevato_il"], repeat[0]["rilevato_il"])
+
+    def test_monitoring_recent_feed_and_schema(self):
+        from export_web import build_checks, recent_publications, parse_seen_at, load_checks
+        from datetime import datetime, timezone, timedelta
+        from xml.etree import ElementTree as ET
+        import os
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            hist = base / "history/index.json"
+            checks = base / "history/monitor.json"
+            export(base / "site", SOURCE, [self.act], "ok", hist, self.today,
+                   checks_path=checks)
+            archive = load_history(hist)
+            site_data = json.loads((base / "site/data/albo.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(site_data["novita"]), 1)
+            self.assertEqual(site_data["monitoraggio"]["nuovi_ultimo_controllo"], 1)
+            self.assertEqual(len(load_checks(checks)), 1)
+            self.assertEqual(len(ET.parse(base / "site/feed.xml").getroot().findall("./channel/item")), 1)
+            self.assertNotIn("Manutenzione impianti pubblici", (base / "site/feed.xml").read_text(encoding="utf-8"))
+            export(base / "site", SOURCE, [self.act], "ok", hist, self.today,
+                   checks_path=checks)
+            twice = json.loads((base / "site/data/albo.json").read_text(encoding="utf-8"))
+            self.assertEqual(twice["monitoraggio"]["nuovi_ultimo_controllo"], 0)
+            self.assertEqual(len(twice["monitoraggio"]["controlli"]), 2)
+            self.assertEqual(len(twice["novita"]), 1)
+
+    def test_old_archive_has_no_fake_first_seen(self):
+        from export_web import merge_history
+        old = [{
+            "codice": "100/2026", "categoria": "Deliberazione", "argomento": "Attività amministrativa",
+            "inizio_pubblicazione": "2026-11-01", "fine_pubblicazione": "2026-11-15",
+            "link_istituzionale": SOURCE,
+        }]
+        merged = merge_history(old, [], SOURCE, self.today)
+        self.assertNotIn("rilevato_il", merged[0])
+
 if __name__ == "__main__":
     unittest.main()
