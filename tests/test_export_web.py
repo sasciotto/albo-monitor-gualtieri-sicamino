@@ -132,6 +132,16 @@ class NewFeaturesTests(unittest.TestCase):
             self.assertEqual(len(twice["monitoraggio"]["controlli"]), 2)
             self.assertEqual(len(twice["novita"]), 1)
 
+    def test_known_current_has_no_fake_first_seen(self):
+        old = [{
+            "codice": "999/2026", "categoria": "Determinazione", "argomento": "Attività amministrativa",
+            "inizio_pubblicazione": "2026-12-10", "fine_pubblicazione": "2026-12-25",
+            "link_istituzionale": SOURCE,
+        }]
+        from export_web import merge_history
+        updated = merge_history(old, [self.act], SOURCE, self.today)
+        self.assertNotIn("rilevato_il", updated[0])
+
     def test_old_archive_has_no_fake_first_seen(self):
         from export_web import merge_history
         old = [{

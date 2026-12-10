@@ -1,0 +1,33 @@
+"""Verifica contratti essenziali di HTML/JavaScript e accessibilità."""
+import re
+import unittest
+from pathlib import Path
+
+SITE = Path("site")
+
+
+class SiteContractTests(unittest.TestCase):
+    def test_dom_ids_and_dynamic_selectors(self):
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        js = (SITE / "assets/app.js").read_text(encoding="utf-8")
+        ids = re.findall(r'\bid="([^"]+)"', html)
+        self.assertEqual(len(ids), len(set(ids)), "ID duplicati nella pagina")
+        used_ids = set(re.findall(r'el\("([^"]+)"\)', js))
+        self.assertFalse(used_ids - set(ids), "Controllo JavaScript senza elemento HTML: " + repr(used_ids - set(ids)))
+        for key in ["tab-current", "tab-history", "tab-news", "monitor-status",
+                    "check-items", "year", "month", "category", "topic", "sort",
+                    "enable-notify", "show-more"]:
+            self.assertIn(key, ids)
+
+    def test_privacy_and_rss_navigation(self):
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        js = (SITE / "assets/app.js").read_text(encoding="utf-8")
+        self.assertIn('rel="alternate" type="application/rss+xml"', html)
+        self.assertIn("feed.xml", html)
+        self.assertIn("textContent", js)
+        self.assertNotIn("innerHTML", js)
+        self.assertIn("dateIT", js)
+
+
+if __name__ == "__main__":
+    unittest.main()

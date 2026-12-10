@@ -48,6 +48,7 @@ jobs:
         run: |
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_export_web.py'
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_watchdog_pages.py'
+          PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_site_contract.py'
       - name: Verifica il codice dell'interfaccia
         run: node --check site/assets/app.js
       - name: Acquisisci i dati e aggiorna archivio

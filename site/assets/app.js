@@ -15,6 +15,7 @@ function dateIT(v) {
     ? v.slice(8,10) + "/" + v.slice(5,7) + "/" + v.slice(0,4) : "—";
 }
 function formatTime(v) {
+  if (!v) return "—";
   const d = new Date(v);
   return Number.isFinite(d.getTime())
     ? d.toLocaleString("it-IT", {dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Rome"}) : "—";

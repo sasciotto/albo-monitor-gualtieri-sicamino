@@ -237,6 +237,7 @@ def merge_history(history: list[dict], acts, source: str, today: date, issue_dat
             merged[key]["rilevato_il"] = seen_at.isoformat(timespec="seconds")
     for row in eligible(acts, source, today, issue_dates):
         key = (row["codice"], row["inizio_pubblicazione"])
+        was_known = key in merged
         previous_issued = merged.get(key, {}).get("data_emissione")
         first_seen = merged.get(key, {}).get("rilevato_il")
         merged[key] = {k: row[k] for k in (
@@ -246,7 +247,9 @@ def merge_history(history: list[dict], acts, source: str, today: date, issue_dat
         issued = valid_issue_date(row.get("data_emissione"), today) or previous_issued
         if issued:
             merged[key]["data_emissione"] = issued
-        merged[key]["rilevato_il"] = first_seen or first_seen_at
+        # Non etichettare come "nuovi" gli atti gia' presenti nello storico.
+        if first_seen or not was_known:
+            merged[key]["rilevato_il"] = first_seen or first_seen_at
     return sorted(
         merged.values(),
         key=lambda item: (item["inizio_pubblicazione"], item["codice"]),
