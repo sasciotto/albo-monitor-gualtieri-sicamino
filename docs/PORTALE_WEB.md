@@ -525,3 +525,43 @@ delle risorse; non disabilitare automaticamente il controllo dimensionale.
 La verifica e' stata eseguita in memoria e ha prodotto nei log solo
 statistiche aggregate. Non sono stati pubblicati o archiviati i PDF
 o il loro testo e non e' stato avviato alcun servizio AI esterno.
+
+
+## Pilota OCR controllato (dicembre 2026)
+
+Il modulo scripts/ocr_pilota.py estende il precedente pilota di
+accessibilita' PDF senza attivare letture automatiche nel sito.
+Il campione e' ristretto alle due pagine di atti amministrativi gia'
+preselezionate nel modulo verifica_pdf.py (lavori pubblici e bilancio).
+La selezione per argomento e titolo non equivale a revisione completa
+di assenza di dati personali: e' richiesta un'ulteriore verifica prima
+di ampliare il campione.
+
+La prova legge al massimo un PDF entro 8 MB e esegue OCR sulla prima
+pagina soltanto. Si prova prima l'estrazione normale con pypdf.
+Quando il testo e' scarso, pypdfium2 renderizza la pagina in memoria
+(massimo 4 milioni di pixel) e Tesseract italiano esegue OCR in locale
+con un timeout di 25 secondi.
+
+Nessun PDF, immagine renderizzata, trascrizione, titolo, link
+dell'allegato o identificativo personale viene pubblicato o scritto
+nel repository, in un artifact o nei log: soltanto stati e
+contatori aggregati. Non vengono utilizzati servizi AI cloud,
+OCR esterni o modelli linguistici.
+
+Workflow .github/workflows/ocr-pilot.yml:
+- isolato da GitHub Pages e dal sistema Telegram privato;
+- esecuzione iniziale sulle modifiche al codice, poi manuale;
+- nessuna pianificazione periodica e nessun caricamento di artifact;
+- permessi contents: read, test senza rete e limite di 10 minuti.
+
+L'indicazione di testo OCR individuato non prova ne' la qualita' della
+trascrizione ne' la correttezza degli atti; un esito insufficiente
+non autorizza inferenze sul contenuto del documento. Prima di
+elaborare piu' documenti o produrre sintesi occorrono revisione
+della base giuridica, privacy, verifiche editoriali, controlli
+della provenienza e citazioni puntuali alle pagine dell'atto.
+
+Le dimensioni massime e le esclusioni del pilota restano in vigore:
+non viene effettuato download massivo e i PDF di grandi dimensioni
+non sono analizzati mediante questo percorso.
