@@ -3,7 +3,7 @@
   "items": [
     {
       "codice": "2026001320",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-11",
       "fine_pubblicazione": "2026-12-26",
@@ -13,7 +13,7 @@
     },
     {
       "codice": "2026001319",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Viabilità e trasporti",
       "inizio_pubblicazione": "2026-12-11",
       "fine_pubblicazione": "2026-12-26",
@@ -42,7 +42,7 @@
     },
     {
       "codice": "2026001315",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-11",
       "fine_pubblicazione": "2026-12-26",
@@ -52,7 +52,7 @@
     },
     {
       "codice": "2026001314",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Bilancio e tributi",
       "inizio_pubblicazione": "2026-12-11",
       "fine_pubblicazione": "2026-12-26",
@@ -62,7 +62,7 @@
     },
     {
       "codice": "2026001313",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Bilancio e tributi",
       "inizio_pubblicazione": "2026-12-11",
       "fine_pubblicazione": "2026-12-26",
@@ -72,7 +72,7 @@
     },
     {
       "codice": "2026001312",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Bilancio e tributi",
       "inizio_pubblicazione": "2026-12-11",
       "fine_pubblicazione": "2026-12-26",
@@ -82,7 +82,7 @@
     },
     {
       "codice": "2026001311",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Bilancio e tributi",
       "inizio_pubblicazione": "2026-12-11",
       "fine_pubblicazione": "2026-12-26",
@@ -92,7 +92,7 @@
     },
     {
       "codice": "2026001310",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Bilancio e tributi",
       "inizio_pubblicazione": "2026-12-11",
       "fine_pubblicazione": "2026-12-26",
@@ -102,7 +102,7 @@
     },
     {
       "codice": "2026001309",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Lavori pubblici",
       "inizio_pubblicazione": "2026-12-11",
       "fine_pubblicazione": "2026-12-26",
@@ -112,7 +112,7 @@
     },
     {
       "codice": "2026001308",
-      "categoria": "Avviso",
+      "categoria": "Deliberazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-11",
       "fine_pubblicazione": "2026-12-26",
@@ -122,7 +122,7 @@
     },
     {
       "codice": "2026001307",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-11",
       "fine_pubblicazione": "2026-12-26",
@@ -142,7 +142,7 @@
     },
     {
       "codice": "2026001305",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Gare e affidamenti",
       "inizio_pubblicazione": "2026-12-11",
       "fine_pubblicazione": "2026-12-26",
@@ -152,7 +152,7 @@
     },
     {
       "codice": "2026001304",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Bilancio e tributi",
       "inizio_pubblicazione": "2026-12-10",
       "fine_pubblicazione": "2026-12-25",
@@ -161,7 +161,7 @@
     },
     {
       "codice": "2026001303",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Gare e affidamenti",
       "inizio_pubblicazione": "2026-12-10",
       "fine_pubblicazione": "2026-12-25",
@@ -179,7 +179,7 @@
     },
     {
       "codice": "2026001301",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Gare e affidamenti",
       "inizio_pubblicazione": "2026-12-10",
       "fine_pubblicazione": "2026-12-25",
@@ -188,7 +188,7 @@
     },
     {
       "codice": "2026001300",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Gare e affidamenti",
       "inizio_pubblicazione": "2026-12-10",
       "fine_pubblicazione": "2026-12-25",
@@ -197,7 +197,7 @@
     },
     {
       "codice": "2026001299",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Gare e affidamenti",
       "inizio_pubblicazione": "2026-12-10",
       "fine_pubblicazione": "2026-12-25",
@@ -206,7 +206,7 @@
     },
     {
       "codice": "2026001298",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-10",
       "fine_pubblicazione": "2026-12-25",
@@ -215,7 +215,7 @@
     },
     {
       "codice": "2026001297",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Gare e affidamenti",
       "inizio_pubblicazione": "2026-12-10",
       "fine_pubblicazione": "2026-12-25",
@@ -224,7 +224,7 @@
     },
     {
       "codice": "2026001296",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-10",
       "fine_pubblicazione": "2026-12-25",
@@ -233,7 +233,7 @@
     },
     {
       "codice": "2026001295",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-09",
       "fine_pubblicazione": "2026-12-24",
@@ -242,7 +242,7 @@
     },
     {
       "codice": "2026001294",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-09",
       "fine_pubblicazione": "2026-12-24",
@@ -251,7 +251,7 @@
     },
     {
       "codice": "2026001293",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-09",
       "fine_pubblicazione": "2026-12-24",
@@ -285,7 +285,7 @@
     },
     {
       "codice": "2026001289",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-03",
       "fine_pubblicazione": "2026-12-18",
@@ -294,7 +294,7 @@
     },
     {
       "codice": "2026001288",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Lavori pubblici",
       "inizio_pubblicazione": "2026-12-03",
       "fine_pubblicazione": "2026-12-18",
@@ -303,7 +303,7 @@
     },
     {
       "codice": "2026001287",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-03",
       "fine_pubblicazione": "2026-12-18",
@@ -321,7 +321,7 @@
     },
     {
       "codice": "2026001285",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-03",
       "fine_pubblicazione": "2026-12-18",
@@ -339,7 +339,7 @@
     },
     {
       "codice": "2026001283",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-03",
       "fine_pubblicazione": "2026-12-18",
@@ -348,7 +348,7 @@
     },
     {
       "codice": "2026001282",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-03",
       "fine_pubblicazione": "2026-12-18",
@@ -357,7 +357,7 @@
     },
     {
       "codice": "2026001281",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-03",
       "fine_pubblicazione": "2026-12-18",
@@ -366,7 +366,7 @@
     },
     {
       "codice": "2026001280",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Lavori pubblici",
       "inizio_pubblicazione": "2026-12-03",
       "fine_pubblicazione": "2026-12-18",
@@ -375,7 +375,7 @@
     },
     {
       "codice": "2026001279",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Gare e affidamenti",
       "inizio_pubblicazione": "2026-12-03",
       "fine_pubblicazione": "2026-12-18",
@@ -384,7 +384,7 @@
     },
     {
       "codice": "2026001278",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Bilancio e tributi",
       "inizio_pubblicazione": "2026-12-03",
       "fine_pubblicazione": "2026-12-18",
@@ -393,7 +393,7 @@
     },
     {
       "codice": "2026001277",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Bilancio e tributi",
       "inizio_pubblicazione": "2026-12-03",
       "fine_pubblicazione": "2026-12-18",
@@ -402,7 +402,7 @@
     },
     {
       "codice": "2026001276",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-02",
       "fine_pubblicazione": "2026-12-17",
@@ -411,7 +411,7 @@
     },
     {
       "codice": "2026001275",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Lavori pubblici",
       "inizio_pubblicazione": "2026-12-02",
       "fine_pubblicazione": "2026-12-17",
@@ -420,7 +420,7 @@
     },
     {
       "codice": "2026001274",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-12-02",
       "fine_pubblicazione": "2026-12-17",
@@ -447,7 +447,7 @@
     },
     {
       "codice": "2026001271",
-      "categoria": "Atto amministrativo",
+      "categoria": "Ordinanza",
       "argomento": "Viabilità e trasporti",
       "inizio_pubblicazione": "2026-12-02",
       "fine_pubblicazione": "2026-12-17",
@@ -456,7 +456,7 @@
     },
     {
       "codice": "2026001270",
-      "categoria": "Atto amministrativo",
+      "categoria": "Ordinanza",
       "argomento": "Viabilità e trasporti",
       "inizio_pubblicazione": "2026-12-02",
       "fine_pubblicazione": "2026-12-17",
@@ -473,7 +473,7 @@
     },
     {
       "codice": "2026001268",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Ambiente",
       "inizio_pubblicazione": "2026-12-02",
       "fine_pubblicazione": "2026-12-17",
@@ -499,7 +499,7 @@
     },
     {
       "codice": "2026001265",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Gare e affidamenti",
       "inizio_pubblicazione": "2026-11-30",
       "fine_pubblicazione": "2026-12-15",
@@ -516,7 +516,7 @@
     },
     {
       "codice": "2026001263",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-11-30",
       "fine_pubblicazione": "2026-12-15",
@@ -525,7 +525,7 @@
     },
     {
       "codice": "2026001262",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-11-30",
       "fine_pubblicazione": "2026-12-15",
@@ -534,7 +534,7 @@
     },
     {
       "codice": "2026001261",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Viabilità e trasporti",
       "inizio_pubblicazione": "2026-11-30",
       "fine_pubblicazione": "2026-12-15",
@@ -552,7 +552,7 @@
     },
     {
       "codice": "2026001259",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Ambiente",
       "inizio_pubblicazione": "2026-11-30",
       "fine_pubblicazione": "2026-12-15",
@@ -561,7 +561,7 @@
     },
     {
       "codice": "2026001258",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Viabilità e trasporti",
       "inizio_pubblicazione": "2026-11-30",
       "fine_pubblicazione": "2026-12-15",
@@ -570,7 +570,7 @@
     },
     {
       "codice": "2026001257",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Ambiente",
       "inizio_pubblicazione": "2026-11-30",
       "fine_pubblicazione": "2026-12-15",
@@ -579,7 +579,7 @@
     },
     {
       "codice": "2026001256",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Attività amministrativa",
       "inizio_pubblicazione": "2026-11-27",
       "fine_pubblicazione": "2026-12-12",
@@ -588,7 +588,7 @@
     },
     {
       "codice": "2026001255",
-      "categoria": "Atto amministrativo",
+      "categoria": "Deliberazione",
       "argomento": "Gare e affidamenti",
       "inizio_pubblicazione": "2026-11-27",
       "fine_pubblicazione": "2026-12-12",
@@ -597,7 +597,7 @@
     },
     {
       "codice": "2026001254",
-      "categoria": "Atto amministrativo",
+      "categoria": "Determinazione",
       "argomento": "Gare e affidamenti",
       "inizio_pubblicazione": "2026-11-27",
       "fine_pubblicazione": "2026-12-12",
