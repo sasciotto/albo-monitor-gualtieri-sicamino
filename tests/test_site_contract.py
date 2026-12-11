@@ -115,6 +115,10 @@ class SiteContractTests(unittest.TestCase):
     def test_lab_is_local_only_and_requires_manual_checks(self):
         html = read("laboratorio.html")
         script = read("assets/laboratorio.js")
+        self.assertIn('id="lab-pilot-title"', html)
+        self.assertIn("DD_733_2026.pdf", html)
+        self.assertIn("2026001276", html)
+        self.assertIn("scripts/ocr_test_locale.py", html)
         for marker in ["lab-file", "lab-preview", "lab-open-pdf", "lab-ocr",
                        "lab-reference", "lab-page", "lab-section", "lab-compare",
                        "lab-reset", "lab-results", "lab-visual-check",
