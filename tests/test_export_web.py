@@ -82,6 +82,28 @@ class WebsiteTests(unittest.TestCase):
         older = merge_history(archive, self.acts, SOURCE, self.today, {})
         self.assertEqual(next(x for x in older if x["codice"] == "123/2026")["data_emissione"], "2026-11-24")
 
+
+    def test_history_url_is_minimized_but_active_link_is_preserved(self):
+        detailed = "https://comune.gualtieri.me.it/albo-pretorio/tipologie/123/pubblicazioni/456-nominativo-descrittivo"
+        act = Act("130/2026", "Manutenzione impianti comunali", "Determina", "",
+                  date(2026, 11, 25), date(2026, 12, 5), detailed)
+        history = merge_history([], [act], SOURCE, self.today)
+        self.assertEqual(history[0]["link_istituzionale"], SOURCE)
+        active = archive_for_site(history, records_for_site([act], SOURCE, self.today), self.today)
+        self.assertEqual(active[0]["link_istituzionale"], detailed)
+        after = archive_for_site(history, [], date(2026, 12, 10))
+        self.assertEqual(after[0]["link_istituzionale"], SOURCE)
+        self.assertNotIn("nominativo", json.dumps(history))
+
+    def test_old_detailed_url_is_removed_during_migration(self):
+        old = [{
+            "codice": "100/2026", "categoria": "Avviso", "argomento": "Attività amministrativa",
+            "inizio_pubblicazione": "2026-10-01", "fine_pubblicazione": "2026-10-20",
+            "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/1/pubblicazioni/2-descrizione-personale",
+        }]
+        migrated = merge_history(old, [], SOURCE, self.today)
+        self.assertEqual(migrated[0]["link_istituzionale"], SOURCE)
+
     def test_safe_source_and_code(self):
         self.assertEqual(safe_code("ABC-123"), "")
         self.assertEqual(safe_code("123/2026"), "123/2026")

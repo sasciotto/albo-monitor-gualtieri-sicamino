@@ -246,7 +246,7 @@ def merge_history(history: list[dict], acts, source: str, today: date, issue_dat
                 {item[0] for item in TOPICS} | {"Attività amministrativa"} else "Attività amministrativa",
             "inizio_pubblicazione": start,
             "fine_pubblicazione": end,
-            "link_istituzionale": safe_link(entry.get("link_istituzionale", ""), source),
+            "link_istituzionale": source,  # Lo storico conserva soltanto la pagina generale dell'Albo.
         }
         issued = valid_issue_date(entry.get("data_emissione"), today)
         if issued:
@@ -261,8 +261,10 @@ def merge_history(history: list[dict], acts, source: str, today: date, issue_dat
         first_seen = merged.get(key, {}).get("rilevato_il")
         merged[key] = {k: row[k] for k in (
             "codice", "categoria", "argomento", "inizio_pubblicazione",
-            "fine_pubblicazione", "link_istituzionale"
+            "fine_pubblicazione"
         )}
+        # Evita slug descrittivi persistenti nella cronologia Git.
+        merged[key]["link_istituzionale"] = source
         issued = valid_issue_date(row.get("data_emissione"), today) or previous_issued
         if issued:
             merged[key]["data_emissione"] = issued
@@ -330,7 +332,8 @@ def write_feed(path: Path, recent: list[dict], source: str, now: datetime) -> No
     for item in recent[:50]:
         entry = ET.SubElement(channel, "item")
         ET.SubElement(entry, "title").text = f"{item['codice']} · {item['categoria']}"
-        ET.SubElement(entry, "link").text = safe_link(item["link_istituzionale"], source)
+        # I lettori RSS possono conservare le voci dopo la scadenza.
+        ET.SubElement(entry, "link").text = source
         ET.SubElement(entry, "description").text = f"{item['categoria']} · {item['argomento']}"
         ET.SubElement(entry, "guid", {"isPermaLink": "false"}).text = (
             f"albo-monitor:{item['codice']}:{item['inizio_pubblicazione']}"
@@ -443,16 +446,17 @@ def quality_summary(acts, current: list[dict], diagnostics: dict,
 
 
 def archive_for_site(history: list[dict], current: list[dict], today: date):
-    live = {(x["codice"], x["inizio_pubblicazione"]): x["titolo"] for x in current}
+    live = {(x["codice"], x["inizio_pubblicazione"]): x for x in current}
     items = []
     for x in history:
         key = (x["codice"], x["inizio_pubblicazione"])
-        is_current = x["inizio_pubblicazione"] <= today.isoformat() <= x["fine_pubblicazione"]
-        title = live.get(key) if is_current else None
+        # Soltanto un atto realmente rilevato come corrente riceve il link al dettaglio.
+        active = live.get(key)
         items.append({
             **x,
-            "titolo": title or (x["categoria"] + " · " + x["argomento"]),
-            "stato": "corrente" if is_current else "concluso",
+            "link_istituzionale": active["link_istituzionale"] if active else SOURCE,
+            "titolo": active["titolo"] if active else (x["categoria"] + " · " + x["argomento"]),
+            "stato": "corrente" if active else "concluso",
         })
     return items
 

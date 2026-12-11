@@ -16,12 +16,20 @@ def verify(site: Path, archive: Path) -> dict:
         raise ValueError("Archivio del sito incoerente con quello persistito")
     if any("titolo" in item or "requester" in item for item in history):
         raise ValueError("Lo storico contiene un titolo o un richiedente")
+    source = "https://comune.gualtieri.me.it/albo-pretorio"
+    if any(item.get("link_istituzionale") != source for item in history):
+        raise ValueError("Lo storico contiene URL dettagliati o descrittivi")
     for item in data["pubblicazioni"]:
         if not {"codice", "titolo", "inizio_pubblicazione", "fine_pubblicazione"} <= set(item):
             raise ValueError("Campi di pubblicazione mancanti")
+    current_keys = {(x["codice"], x["inizio_pubblicazione"]) for x in data["pubblicazioni"]}
     for item in data["novita"]:
-        if not any(x["codice"] == item["codice"] and x["inizio_pubblicazione"] == item["inizio_pubblicazione"] for x in data["pubblicazioni"]):
+        if (item["codice"], item["inizio_pubblicazione"]) not in current_keys:
             raise ValueError("Novita' non corrente")
+    for item in data["archivio"]:
+        key = (item["codice"], item["inizio_pubblicazione"])
+        if key not in current_keys and item.get("link_istituzionale") != source:
+            raise ValueError("Archivio scaduto con collegamento descrittivo")
     if len(data["monitoraggio"]["controlli"]) == 0:
         raise ValueError("Cronologia controlli non disponibile")
     quality = data.get("qualita", {})
@@ -73,6 +81,9 @@ def verify(site: Path, archive: Path) -> dict:
             if "titolo" in item or "richiedente" in item:
                 raise ValueError("Dati superflui in collegamenti procedurali")
     rss = ET.parse(site / "feed.xml").getroot()
+    for item in rss.findall("./channel/item"):
+        if item.findtext("link") != source:
+            raise ValueError("RSS contiene URL dettagliati conservabili da terzi")
     if rss.tag != "rss":
         raise ValueError("Feed RSS non valido")
     for item in rss.findall("./channel/item"):
