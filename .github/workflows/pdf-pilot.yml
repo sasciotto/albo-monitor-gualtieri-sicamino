@@ -1,0 +1,29 @@
+name: PDF - verifica tecnica pilota senza pubblicazione
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pdf-pilot.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installa dipendenze del pilota
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install 'pypdf>=5,<7'
+      - name: Esegui i test senza rete
+        run: PYTHONPATH=scripts python -m unittest discover -s tests -p 'test_verifica_pdf.py'
+      - name: Verifica aggregata di due allegati amministrativi
+        run: python scripts/verifica_pdf.py --live

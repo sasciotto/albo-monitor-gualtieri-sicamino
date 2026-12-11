@@ -467,3 +467,35 @@ Nei log tecnici vengono ora stampati soltanto conteggi aggregati di
 classificazioni specifiche, generiche e anomalie. I test coprono le
 etichette presenti sulla pagina ufficiale, il caso di titoli discordanti
 e il flusso di estrazione dall'elenco: non pubblicano nuovi dati personali.
+
+
+## Pilota per verificare la leggibilita' tecnica dei PDF (dicembre 2026)
+
+Le pagine dell'Albo comunale riportano allegati PDF, spesso ospitati
+sul servizio esterno mycity.s3.sbg.io.cloud.ovh.net. Alcuni allegati
+sono grandi e possono contenere dati personali.
+
+Il modulo scripts/verifica_pdf.py controlla soltanto due pagine
+preselezionate relative a lavori pubblici e bilancio, quando avviato
+esplicitamente con --live. Riconosce link PDF, dimensione e accesso
+e misura il testo estraibile nelle prime tre pagine.
+Un testo scarso e' indicato come testo_scarso_o_scansione:
+non costituisce prova che il PDF sia una scansione.
+Il pilota non esegue OCR.
+
+I download di PDF di oltre 8 MB sono bloccati, come pure link su host
+non autorizzati e redirect. I contenuti vengono elaborati soltanto
+in memoria e non sono salvati in repository o artifact.
+Nei log vengono mostrati solo contatori aggregati, mai testi,
+nomi di persone, URL di allegati o titoli di provvedimenti.
+Non viene chiamato nessun modello linguistico.
+
+Il workflow .github/workflows/pdf-pilot.yml e' separato dal portale
+Pages: si avvia una volta alla sua introduzione e successivamente
+solo su richiesta manuale, senza programmazione periodica.
+Un campione inaccessibile produce un esito non conclusivo, non una
+conferma della leggibilita'.
+
+OCR, accesso ai documenti su larga scala, analisi intelligente e
+pubblicazione di risultati richiedono un progetto successivo con
+valutazione privacy e controlli editoriali indipendenti.
