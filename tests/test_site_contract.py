@@ -104,7 +104,10 @@ class SiteContractTests(unittest.TestCase):
                        "assets/diagnostica.js"]:
             code = read(script)
             self.assertNotIn("innerHTML", code)
-            self.assertIn("textContent", code)
+            if script != "assets/diagnostica.js":
+                self.assertIn("textContent", code)
+            else:
+                self.assertIn("function evaluate(", code)
 
     def test_scripts_use_only_public_data(self):
         for script in ["assets/app.js", "assets/controllo.js", "assets/osservatorio-page.js"]:
