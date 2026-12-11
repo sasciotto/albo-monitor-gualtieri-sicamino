@@ -20,6 +20,7 @@ on:
       - 'tests/test_site_contract.py'
       - 'tests/test_osservatorio.js'
       - 'tests/test_diagnostica.js'
+      - 'tests/test_laboratorio.js'
       - 'tests/test_hardening.py'
       - 'scripts/check_site_data.py'
       - 'requirements.txt'
@@ -73,8 +74,10 @@ jobs:
           node --check site/assets/diagnostica.js
           node --check site/assets/controllo.js
           node --check site/assets/osservatorio-page.js
+          node --check site/assets/laboratorio.js
           node tests/test_osservatorio.js
           node tests/test_diagnostica.js
+          node tests/test_laboratorio.js
       - name: Acquisisci i dati e aggiorna archivio
         env:
           ALBO_BASE_URL: ${{ vars.ALBO_BASE_URL }}

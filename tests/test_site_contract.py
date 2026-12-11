@@ -1,4 +1,4 @@
-"""Contratti delle tre pagine: navigazione, sezioni, DOM e accessibilità."""
+"""Contratti delle quattro pagine: navigazione, sezioni, DOM e accessibilità."""
 import re
 import unittest
 from pathlib import Path
@@ -8,6 +8,7 @@ PAGES = {
     "index.html": ("pubblicazioni", ["assets/app.js"]),
     "controllo.html": ("controllo", ["assets/controllo.js"]),
     "osservatorio.html": ("osservatorio", ["assets/osservatorio-page.js"]),
+    "laboratorio.html": ("laboratorio", ["assets/laboratorio.js"]),
 }
 
 
@@ -89,7 +90,8 @@ class SiteContractTests(unittest.TestCase):
     def test_selectors_exist_on_their_own_page(self):
         pairs = [("index.html","assets/app.js"),
                  ("controllo.html","assets/controllo.js"),
-                 ("osservatorio.html","assets/osservatorio-page.js")]
+                 ("osservatorio.html","assets/osservatorio-page.js"),
+                 ("laboratorio.html","assets/laboratorio.js")]
         for page, script in pairs:
             ids = set(re.findall(r'\bid="([^"]+)"', read(page)))
             used = set(re.findall(r'\bel\("([^"]+)"\)', read(script)))
@@ -102,13 +104,34 @@ class SiteContractTests(unittest.TestCase):
                 self.assertTrue((SITE / asset).exists(), f"Script mancante: {asset}")
         for script in ["assets/app.js", "assets/controllo.js",
                        "assets/osservatorio.js", "assets/osservatorio-page.js",
-                       "assets/diagnostica.js"]:
+                       "assets/diagnostica.js", "assets/laboratorio.js"]:
             code = read(script)
             self.assertNotIn("innerHTML", code)
             if script != "assets/diagnostica.js":
                 self.assertIn("textContent", code)
             else:
                 self.assertIn("function evaluate(", code)
+
+    def test_lab_is_local_only_and_requires_manual_checks(self):
+        html = read("laboratorio.html")
+        script = read("assets/laboratorio.js")
+        for marker in ["lab-file", "lab-preview", "lab-open-pdf", "lab-ocr",
+                       "lab-reference", "lab-page", "lab-section", "lab-compare",
+                       "lab-reset", "lab-results", "lab-visual-check",
+                       "lab-privacy-check", "lab-export", "lab-error"]:
+            self.assertIn('id="' + marker + '"', html)
+        self.assertIn('accept=".pdf,application/pdf"', html)
+        self.assertIn("connect-src 'none'", html)
+        self.assertIn('object-src blob:', html)
+        self.assertIn('metadataOnly', script)
+        self.assertIn('file.slice(0, 5).arrayBuffer()', script)
+        self.assertIn('URL.revokeObjectURL', script)
+        self.assertIn('exportButton.disabled', script)
+        for forbidden in ('fetch(', 'XMLHttpRequest', 'localStorage',
+                          'sessionStorage', 'sendBeacon', 'innerHTML'):
+            self.assertNotIn(forbidden, script)
+        self.assertNotIn('https://cdn.', html)
+        self.assertNotIn('OPENAI_API_KEY', html + script)
 
     def test_scripts_use_only_public_data(self):
         for script in ["assets/app.js", "assets/controllo.js", "assets/osservatorio-page.js"]:
