@@ -2,6 +2,106 @@
   "schema": 1,
   "items": [
     {
+      "codice": "2026001316",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-11",
+      "fine_pubblicazione": "2026-12-26",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3698683-risarcimento-danni-ex-art-2051-sinistro-06-2020",
+      "data_emissione": "2026-12-11",
+      "rilevato_il": "2026-12-11T16:11:35+00:00"
+    },
+    {
+      "codice": "2026001315",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-11",
+      "fine_pubblicazione": "2026-12-26",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3698682-approvazione-progetto-solidarieta-2026-atto",
+      "data_emissione": "2026-12-11",
+      "rilevato_il": "2026-12-11T16:11:35+00:00"
+    },
+    {
+      "codice": "2026001314",
+      "categoria": "Atto amministrativo",
+      "argomento": "Bilancio e tributi",
+      "inizio_pubblicazione": "2026-12-11",
+      "fine_pubblicazione": "2026-12-26",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3698680-presa-d-atto-deliberazione-n-10-30-11-2026",
+      "data_emissione": "2026-12-11",
+      "rilevato_il": "2026-12-11T16:11:35+00:00"
+    },
+    {
+      "codice": "2026001313",
+      "categoria": "Atto amministrativo",
+      "argomento": "Bilancio e tributi",
+      "inizio_pubblicazione": "2026-12-11",
+      "fine_pubblicazione": "2026-12-26",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3698679-presa-d-atto-deliberazione-n-9-30-11-2026",
+      "data_emissione": "2026-12-11",
+      "rilevato_il": "2026-12-11T16:11:35+00:00"
+    },
+    {
+      "codice": "2026001312",
+      "categoria": "Atto amministrativo",
+      "argomento": "Bilancio e tributi",
+      "inizio_pubblicazione": "2026-12-11",
+      "fine_pubblicazione": "2026-12-26",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3698678-presa-d-atto-deliberazione-n-8-30-11-2026",
+      "data_emissione": "2026-12-11",
+      "rilevato_il": "2026-12-11T16:11:35+00:00"
+    },
+    {
+      "codice": "2026001311",
+      "categoria": "Atto amministrativo",
+      "argomento": "Bilancio e tributi",
+      "inizio_pubblicazione": "2026-12-11",
+      "fine_pubblicazione": "2026-12-26",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3698677-presa-d-atto-deliberazione-n-7-30-11-2026",
+      "data_emissione": "2026-12-11",
+      "rilevato_il": "2026-12-11T16:11:35+00:00"
+    },
+    {
+      "codice": "2026001310",
+      "categoria": "Atto amministrativo",
+      "argomento": "Bilancio e tributi",
+      "inizio_pubblicazione": "2026-12-11",
+      "fine_pubblicazione": "2026-12-26",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3698676-presa-d-atto-deliberazione-n-6-30-11-2026",
+      "data_emissione": "2026-12-11",
+      "rilevato_il": "2026-12-11T16:11:35+00:00"
+    },
+    {
+      "codice": "2026001309",
+      "categoria": "Atto amministrativo",
+      "argomento": "Lavori pubblici",
+      "inizio_pubblicazione": "2026-12-11",
+      "fine_pubblicazione": "2026-12-26",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3698674-interventi-ricostruzione-riqualificazione",
+      "data_emissione": "2026-12-11",
+      "rilevato_il": "2026-12-11T16:11:35+00:00"
+    },
+    {
+      "codice": "2026001308",
+      "categoria": "Avviso",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-11",
+      "fine_pubblicazione": "2026-12-26",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3698673-avviso-pubblico-borghi-natale-magia-siciliano",
+      "data_emissione": "2026-12-11",
+      "rilevato_il": "2026-12-11T16:11:35+00:00"
+    },
+    {
+      "codice": "2026001307",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-11",
+      "fine_pubblicazione": "2026-12-26",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61412/pubblicazioni/3698672-festivita-natalizie-2026-atto-indirizzo",
+      "data_emissione": "2026-12-11",
+      "rilevato_il": "2026-12-11T16:11:35+00:00"
+    },
+    {
       "codice": "2026001306",
       "categoria": "Atto amministrativo",
       "argomento": "Bilancio e tributi",
