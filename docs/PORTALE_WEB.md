@@ -781,3 +781,55 @@ approvazione editoriale indipendente.
 Il nuovo laboratorio e' validato in GitHub Actions con test
 deterministici JavaScript e verifiche strutturali Python.
 Il sistema Telegram privato non viene modificato.
+
+
+## Prima prova guidata del Laboratorio: determinazione 733/2026
+
+Il Laboratorio PDF presenta ora un campione istituzionale identificato
+dalla pagina ufficiale (repertorio 2026001276, atto 733 del 1 dicembre
+2026, pubblicazione 2-17 dicembre, lavori sull'impianto di riscaldamento
+del plesso scolastico di Piazza Carmine). L'allegato indicato dalla
+fonte e' DD_733_2026.pdf, circa 2,76 MB.
+
+La prova guidata NON scarica il PDF nel sito, NON pubblica la
+trascrizione e non dichiara che il suo contenuto sia privo di dati
+personali. La fonte comunale deve essere verificata direttamente
+e il file deve essere scaricato soltanto da una persona autorizzata.
+
+### Preparazione del testo OCR sul computer
+
+Per chi usa l'ambiente Python del repository:
+1. Ottenere l'allegato dalla pagina ufficiale, controllare che sia
+   quello giusto e che il trattamento locale sia consentito.
+2. Collocarlo sul proprio computer in
+   input_privati/allegati/campione.pdf. Non committarlo su GitHub.
+3. Installare localmente Tesseract italiano e le dipendenze Python
+   gia' previste per il pilota OCR (pypdf, pypdfium2 e Pillow).
+4. Eseguire il comando:
+   python scripts/ocr_test_locale.py --pagina 1 --conferma-trattamento
+5. Aprire il risultato locale:
+   input_privati/ocr_pagine/pagina_1.txt.
+   Il programma non stampa il contenuto e non sovrascrive trascrizioni
+   gia' presenti: per ripetere una prova, conservare prima
+   l'esito originale e rimuovere esplicitamente il vecchio file.
+6. Aprire il menu Laboratorio PDF, selezionare la copia locale
+   del PDF e incollare il testo OCR nel primo campo.
+   Trascrivere e controllare visivamente la stessa pagina nel
+   secondo campo, quindi eseguire il confronto CER/WER.
+7. Il solo punteggio non costituisce verifica documentale:
+   controllare errori su cifre, numeri di atto, date, CIG e CUP,
+   importi e riferimenti amministrativi, ove presenti.
+
+Il modulo locale richiede un consenso esplicito dell'operatore
+al trattamento locale, limita l'esecuzione alle pagine 1-3 e
+ai PDF nella directory ignorata input_privati. Tutti i file OCR
+rimangono in tale directory e non vengono inviati in rete.
+Il contenuto puo' comunque comprendere dati personali: va gestito
+secondo le regole applicabili e non condiviso pubblicamente.
+
+**Risultato non ancora conseguito**: il confronto visivo completo
+con una trascrizione corretta della pagina reale, e quindi CER/WER
+effettivi del documento comunale. I punteggi precedenti sul PDF
+(confidenza Tesseract 92,2/100) e sul benchmark artificiale (0% CER/WER)
+non sostituiscono questo controllo. Non sono state approvate
+spiegazioni documentali o schede dell'Osservatorio.
