@@ -2,6 +2,15 @@
   "schema": 1,
   "items": [
     {
+      "codice": "2026001317",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-11",
+      "fine_pubblicazione": "2026-12-31",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/251658/pubblicazioni/3698685-revisione-semestrale-liste-elettorali",
+      "rilevato_il": "2026-12-11T16:15:34+00:00"
+    },
+    {
       "codice": "2026001316",
       "categoria": "Atto amministrativo",
       "argomento": "Attività amministrativa",
