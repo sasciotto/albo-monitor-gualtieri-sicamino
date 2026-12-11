@@ -80,7 +80,7 @@
       stato: "bozza_privata_non_approvata",
       pubblicazione_autorizzata: false,
       pagina_pdf_indicata: page,
-      sezione,
+      sezione: section,
       impronta_pdf_sha256: fingerprint,
       cer: result.cer,
       wer: result.wer,

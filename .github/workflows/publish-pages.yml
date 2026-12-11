@@ -78,6 +78,10 @@ jobs:
           node tests/test_osservatorio.js
           node tests/test_diagnostica.js
           node tests/test_laboratorio.js
+      - name: Allinea i registri storici prima della scansione
+        run: |
+          git fetch origin main
+          git checkout origin/main -- history/index.json history/monitor.json history/snapshot.json history/changes.json
       - name: Acquisisci i dati e aggiorna archivio
         env:
           ALBO_BASE_URL: ${{ vars.ALBO_BASE_URL }}
@@ -96,7 +100,8 @@ jobs:
             # preservale riallineando la modifica automatica al main piu' recente.
             for attempt in 1 2 3; do
               git fetch origin main
-              if ! git rebase origin/main; then
+              # Durante un rebase, theirs indica la nuova scansione da riprodurre.
+              if ! git rebase -X theirs origin/main; then
                 git rebase --abort || true
                 echo "Conflitto nello storico: richiede verifica manuale."
                 exit 1
