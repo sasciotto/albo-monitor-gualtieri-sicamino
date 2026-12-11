@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "aggiornato": "2026-12-11",
+  "descrizione": "Sedute segnalate da convocazioni istituzionali. Non certifica la celebrazione della seduta né riporta punti dell'ordine del giorno non verificati.",
+  "sedute": [
+    {
+      "data": "2026-11-30",
+      "ora": "16:00",
+      "tipo": "Straordinaria",
+      "stato": "Convocazione pubblicata",
+      "fonte": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/196565/pubblicazioni/3689018-convocazione-consiglio-comunale-seduta",
+      "punti_verificati": []
+    },
+    {
+      "data": "2026-11-16",
+      "ora": "16:30",
+      "tipo": "Straordinaria",
+      "stato": "Convocazione pubblicata",
+      "fonte": "https://comune.gualtieri.me.it/notizie/3082964/convocazione-consiglio-comunale-seduta",
+      "punti_verificati": []
+    }
+  ]
+}

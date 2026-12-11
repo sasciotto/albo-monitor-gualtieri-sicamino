@@ -86,6 +86,14 @@ function entryCard(x) {
   title.appendChild(issue);body.appendChild(title);
   const dates=create("p","dates");addDate(dates,"Scadenza pubblicazione",x.fine_pubblicazione);body.appendChild(dates);
   if(view==="news"&&x.rilevato_il)body.appendChild(create("p","news-seen","Prima rilevazione: "+formatTime(x.rilevato_il)));
+  if(rowStatus(x)==="corrente" && window.AlboOsservatorio) {
+    const explanation=window.AlboOsservatorio.explainTitle(x.titolo, x.categoria);
+    const detail=create("details","entry-explanation");
+    detail.appendChild(create("summary","","Comprendi il titolo"));
+    detail.appendChild(create("p","",explanation.testo));
+    detail.appendChild(create("p","explanation-caution",explanation.limite));
+    body.appendChild(detail);
+  }
   card.appendChild(body);
   const a=create("a","entry-link","Approfondisci ↗");a.href=officialLink(x.link_istituzionale);
   a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","Consulta la fonte ufficiale per l'atto "+x.codice);
@@ -289,7 +297,9 @@ async function load(quiet){
     el("history-total").textContent=archive.length.toLocaleString("it-IT");
     el("last-update").textContent=formatTime(data.aggiornato_utc);
     el("news-badge").textContent=String(news.length);el("news-badge").hidden=!news.length;
-    renderStatus();renderQuality();renderChanges();notifyIfNeeded();
+    renderStatus();renderQuality();renderChanges();
+    if(window.AlboOsservatorio) window.AlboOsservatorio.render(data);
+    notifyIfNeeded();
     if(loaded){updateOptions();draw();}else switchTab("current");
   }catch(error){
     if(!available){el("current-total").textContent="—";el("history-total").textContent="—";

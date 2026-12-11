@@ -124,3 +124,63 @@ footer{border-top:1px solid var(--line);background:#fff;font-size:13px;color:var
 .change-blank{background:#f7fafc;border:1px dashed var(--line);padding:14px;border-radius:9px;font-size:13px;color:var(--muted)}
 @media(max-width:850px){.diagnostics-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.quality-panel,.changes-panel{padding:18px 16px}.diagnostics-head{align-items:flex-start;flex-direction:column}.diagnostics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.diagnostics-grid>div{padding:10px}}
+
+
+/* Osservatorio amministrativo: schede responsive senza dipendenze esterne */
+.observatory{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:0 0 24px;padding:24px 26px}
+.observatory-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.observatory-intro,.observatory-disclaimer{font-size:13px;line-height:1.6;color:var(--muted);max-width:880px}
+.observatory-intro{margin:12px 0 20px}
+.observatory-disclaimer{margin:17px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.observatory-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:0 0 20px}
+.observatory-tab{border:0;border-bottom:3px solid transparent;background:transparent;padding:12px 17px;color:var(--muted);font-size:14px;font-weight:720}
+.observatory-tab.is-active{border-color:var(--aqua);color:var(--navy)}
+.observatory-loading,.ob-empty{font-size:13px;color:var(--muted);padding:16px;background:#f7fafc;border-radius:10px}
+.ob-digest-counters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:0 0 18px}
+.ob-stat{border-radius:9px;background:#edf4f7;padding:15px}
+.ob-stat span{display:block;color:var(--muted);font-size:12px}
+.ob-stat strong{font-size:23px;color:var(--navy);font-variant-numeric:tabular-nums}
+.ob-section-title{font-size:17px;margin:18px 0 10px}
+.ob-digest-topics{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 17px}
+.ob-topic{background:#edf5f2;color:#1f6056;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700}
+.ob-entries{display:grid;gap:10px}
+.ob-article{border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.ob-article strong{display:block;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.ob-article small{display:block;color:var(--muted);margin:5px 0;font-size:12px}
+.ob-article p{font-size:13px;color:var(--muted);margin:9px 0;line-height:1.55}
+.ob-article a{font-size:13px;font-weight:730}
+.ob-article details{margin:9px 0 0;border-top:1px solid var(--line);padding-top:9px}
+.ob-article summary,.entry-explanation summary{color:var(--blue);font-size:13px;font-weight:720;cursor:pointer}
+.entry-explanation{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.entry-explanation p{font-size:13px;line-height:1.55;margin:9px 0 0}
+.entry-explanation .explanation-caution{font-size:12px;color:var(--muted)}
+.ob-calendar-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ob-calendar-nav{display:flex;align-items:center;gap:8px}
+.ob-calendar-nav button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:var(--blue);font-weight:750}
+.ob-calendar-label{min-width:145px;text-align:center;font-weight:750;font-size:14px}
+.ob-weekdays,.ob-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.ob-weekdays{margin-top:16px}
+.ob-weekdays span{text-align:center;color:var(--muted);font-size:11px;font-weight:700;padding:5px 0}
+.ob-calendar-day{min-height:58px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px}
+.ob-calendar-day:hover{background:#f2f7fa}
+.ob-calendar-day.is-selected{border-color:var(--blue);outline:2px solid #cce3ed}
+.ob-calendar-day.is-today{font-weight:850}
+.ob-calendar-day:disabled{background:transparent;border-color:transparent;cursor:default}
+.ob-calendar-day .ob-day-number{font-variant-numeric:tabular-nums;font-size:13px}
+.ob-calendar-day .ob-day-count{background:#e8f2f6;border-radius:99px;color:var(--blue);font-size:11px;font-weight:800;min-width:21px;padding:1px 5px}
+.ob-calendar-legend{display:flex;gap:9px 18px;flex-wrap:wrap;margin:15px 0;font-size:12px;color:var(--muted)}
+.ob-events{margin-top:18px;display:grid;gap:8px}
+.ob-events h3{margin:0 0 4px;font-size:17px}
+.ob-event{border-left:3px solid var(--aqua);border-radius:0 8px 8px 0;background:#f7fafc;padding:11px 13px}
+.ob-event strong{font-size:13px;display:block}
+.ob-event p{font-size:12px;line-height:1.5;color:var(--muted);margin:3px 0 5px}
+.ob-event a{font-size:12px;font-weight:730}
+.ob-event.is-deadline{border-left-color:#b17d39}
+.ob-event.is-council{border-left-color:#6b6aa5}
+.ob-council-intro{font-size:13px;line-height:1.6;color:var(--muted)}
+.ob-meetings,.ob-council-docs{display:grid;gap:10px;margin:13px 0 19px}
+.ob-meeting{border:1px solid var(--line);border-radius:10px;padding:15px}
+.ob-meeting strong{font-size:15px;display:block}
+.ob-meeting small,.ob-meeting p{display:block;font-size:12px;color:var(--muted);margin:7px 0}
+.ob-meeting a{font-size:13px;font-weight:720}
+@media(max-width:640px){.observatory{padding:18px 14px}.observatory-heading{align-items:flex-start;flex-direction:column}.observatory-tab{flex:1;padding:12px 5px;font-size:12px}.ob-digest-counters{grid-template-columns:1fr 1fr}.ob-digest-counters .ob-stat:last-child{grid-column:1/-1}.ob-calendar-day{min-height:49px;padding:5px 2px}.ob-calendar-day .ob-day-number{font-size:12px}.ob-calendar-day .ob-day-count{font-size:10px}}

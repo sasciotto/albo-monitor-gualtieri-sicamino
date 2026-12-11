@@ -6,9 +6,10 @@
   <meta name="description" content="Albo Monitor: pubblicazioni correnti e indice storico dell'attività amministrativa di Gualtieri Sicaminò.">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>Albo Monitor | Gualtieri Sicaminò</title>
-  <link rel="stylesheet" href="./assets/style.css?v=9">
+  <link rel="stylesheet" href="./assets/style.css?v=10">
   <link rel="alternate" type="application/rss+xml" title="Albo Monitor · Nuove pubblicazioni" href="./feed.xml">
-  <script src="./assets/app.js?v=9" defer></script>
+  <script src="./assets/osservatorio.js?v=1" defer></script>
+  <script src="./assets/app.js?v=10" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -28,6 +29,25 @@
     <div class="metric"><span>Atti correnti</span><strong id="current-total">—</strong></div>
     <div class="metric"><span>Voci nell'archivio</span><strong id="history-total">—</strong></div>
     <div class="metric metric-update"><span>Ultimo controllo effettuato</span><strong id="last-update">—</strong></div>
+  </section>
+  <section class="observatory" id="osservatorio" aria-labelledby="observatory-heading">
+    <div class="observatory-heading">
+      <div>
+        <p class="eyebrow">LE ATTIVITÀ DEL COMUNE, SPIEGATE</p>
+        <h2 id="observatory-heading">Osservatorio amministrativo</h2>
+      </div>
+      <span class="source-pill">Riepiloghi basati su fonti ufficiali</span>
+    </div>
+    <p class="observatory-intro">Riepiloghi delle pubblicazioni, spiegazioni dei titoli, calendario delle date documentate e riferimenti al Consiglio comunale. Non è un resoconto ufficiale delle sedute.</p>
+    <div class="observatory-tabs" role="tablist" aria-label="Sezioni dell'Osservatorio">
+      <button type="button" class="observatory-tab is-active" id="ob-tab-digest" data-ob-tab="digest" role="tab" aria-selected="true" aria-controls="ob-panel">Riepiloghi</button>
+      <button type="button" class="observatory-tab" id="ob-tab-calendar" data-ob-tab="calendar" role="tab" aria-selected="false" aria-controls="ob-panel">Calendario</button>
+      <button type="button" class="observatory-tab" id="ob-tab-council" data-ob-tab="council" role="tab" aria-selected="false" aria-controls="ob-panel">Consiglio comunale</button>
+    </div>
+    <div id="ob-panel" role="tabpanel" aria-labelledby="ob-tab-digest">
+      <p class="observatory-loading" id="ob-placeholder">Caricamento dei dati dell'Osservatorio…</p>
+    </div>
+    <p class="observatory-disclaimer">Le spiegazioni sono orientative e derivano dai titoli o dalla tipologia degli atti. Per decisioni, importi, scadenze procedurali e stato dei lavori fa fede esclusivamente il documento istituzionale.</p>
   </section>
   <section class="monitor-panel" aria-labelledby="monitor-heading">
     <div class="monitor-heading"><div><p class="eyebrow">AFFIDABILITÀ DEL SERVIZIO</p><h2 id="monitor-heading">Centro di monitoraggio</h2></div>
