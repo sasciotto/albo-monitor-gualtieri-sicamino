@@ -19,6 +19,7 @@ on:
       - 'tests/test_quality_changes.py'
       - 'tests/test_site_contract.py'
       - 'tests/test_osservatorio.js'
+      - 'tests/test_hardening.py'
       - 'scripts/check_site_data.py'
       - 'requirements.txt'
   schedule:
@@ -63,6 +64,7 @@ jobs:
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_quality_changes.py'
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_analisi_amministrativa.py'
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_bozze_assistite.py'
+          PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_hardening.py'
       - name: Verifica il codice dell'interfaccia e dell'Osservatorio
         run: |
           node --check site/assets/app.js

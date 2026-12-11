@@ -54,10 +54,6 @@ def send_message(token: str, destination_id: str, text: str) -> None:
                 timeout=25,
             )
             response.raise_for_status()
-        except requests.RequestException as exc:
-            detail = ""
-            try:
-                detail = f" - {response.text}"  # type: ignore[name-defined]
-            except Exception:
-                pass
-            raise TelegramError(f"Invio Telegram non riuscito: {exc}{detail}") from exc
+        except requests.RequestException:
+            # L'URL include il token del bot: eccezioni/risposte non vanno nei log.
+            raise TelegramError("Invio Telegram non riuscito; verificare credenziali e servizio") from None

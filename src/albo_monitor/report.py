@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections import Counter
 from datetime import date
+import re
 
 from .models import Act, normalize_text
 
@@ -18,12 +19,23 @@ SENSITIVE_KEYWORDS = [
     "notifiche",
     "anagrafe",
     "stato civile",
+    # Casi che possono rivelare condizioni o vicende individuali.
+    "disabilità", "invalidità", "servizi sociali", "assistenza domiciliare",
+    "amministrazione di sostegno", "contributo economico individuale",
+    "contributo straordinario", "sostegno al reddito", "ricovero",
+    "risarcimento danni", "liste elettorali",
+]
+SENSITIVE_PATTERNS = [
+    re.compile(r"\b[A-Z]{6}\d{2}[A-EHLMPRST]\d{2}[A-Z]\d{3}[A-Z]\b", re.I),
+    re.compile(r"[\w.+-]+@[\w.-]+\.[A-Z]{2,}", re.I),
+    re.compile(r"\bIT\d{2}[A-Z]\d{10}[A-Z0-9]{12}\b", re.I),
 ]
 
 
 def is_sensitive(act: Act) -> bool:
-    haystack = " ".join([act.title, act.typology, act.requester]).lower()
-    return any(keyword in haystack for keyword in SENSITIVE_KEYWORDS)
+    haystack = " ".join([act.title, act.typology, act.requester]).casefold()
+    return (any(keyword in haystack for keyword in SENSITIVE_KEYWORDS)
+            or any(pattern.search(haystack) for pattern in SENSITIVE_PATTERNS))
 
 
 def redact_sensitive(acts: list[Act], enabled: bool = True) -> tuple[list[Act], int]:

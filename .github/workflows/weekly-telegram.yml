@@ -5,9 +5,15 @@ name: Weekly Telegram report
   schedule:
     - cron: "17 6 * * 1"
 
+permissions:
+  contents: read
+
 jobs:
   send-report:
+    # Il portale pubblico non invia messaggi senza opt-in esplicito.
+    if: ${{ vars.ALBO_PUBLIC_TELEGRAM_ENABLED == 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 12
 
     steps:
       - name: Checkout
@@ -26,5 +32,5 @@ jobs:
           ALBO_BASE_URL: ${{ vars.ALBO_BASE_URL }}
           ALBO_TELEGRAM_BOT_TOKEN: ${{ secrets.ALBO_TELEGRAM_BOT_TOKEN }}
           ALBO_TELEGRAM_DESTINATION_ID: ${{ secrets.ALBO_TELEGRAM_DESTINATION_ID }}
-          ALBO_MAX_PAGES: "5"
+          ALBO_MAX_PAGES: "30"
         run: PYTHONPATH=src python -m albo_monitor.main telegram-weekly
