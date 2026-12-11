@@ -18,3 +18,8 @@ Thumbs.db
 
 .vscode/
 .idea/
+
+# Estratti privati e bozze non pubblicate
+bozze/
+input_privati/
+*.segreto.json
