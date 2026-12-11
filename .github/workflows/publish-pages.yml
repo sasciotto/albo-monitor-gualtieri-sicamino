@@ -55,8 +55,11 @@ jobs:
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_site_contract.py'
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_parser.py'
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_quality_changes.py'
-      - name: Verifica il codice dell'interfaccia
-        run: node --check site/assets/app.js
+      - name: Verifica il codice dell'interfaccia e dell'Osservatorio
+        run: |
+          node --check site/assets/app.js
+          node --check site/assets/osservatorio.js
+          node tests/test_osservatorio.js
       - name: Acquisisci i dati e aggiorna archivio
         env:
           ALBO_BASE_URL: ${{ vars.ALBO_BASE_URL }}
