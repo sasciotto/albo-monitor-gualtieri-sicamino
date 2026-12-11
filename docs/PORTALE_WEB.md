@@ -422,3 +422,19 @@ l'ultima acquisizione è troppo vecchia. Le regole isolate sono
 in `site/assets/diagnostica.js` e sono verificate con
 `tests/test_diagnostica.js`. Il riquadro è adattabile a smartphone
 e rimane secondario rispetto a **Esplora le pubblicazioni**.
+
+
+### Interpretazione degli avvisi sulla classificazione (dicembre 2026)
+
+La segnalazione `tipologie_generiche` scatta quando almeno 15 atti sono
+correnti e oltre il 65% non ha una tipologia amministrativa specifica.
+Il riquadro sintetico e la pagina Controllo mostrano quanti atti risultano
+classificati in modo generico e la relativa percentuale. L'avviso indica
+una **limitazione dei filtri di classificazione**, non un guasto della
+scansione o un errore degli atti comunali. Le segnalazioni di riduzione
+significativa del numero degli atti restano prioritarie e vengono distinte
+da questo indicatore.
+
+La classificazione non viene forzata artificialmente solo per eliminare
+l'avviso: l'assegnazione di categorie più specifiche richiede elementi
+verificabili nella fonte ufficiale.

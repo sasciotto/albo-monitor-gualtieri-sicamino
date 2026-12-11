@@ -34,7 +34,22 @@
       return result("warning", "Scansione da verificare", "Non è confermata la lettura completa delle pagine dell'Albo.");
     }
     if (Array.isArray(quality.anomalie) && quality.anomalie.length > 0) {
-      return result("warning", "Anomalie da verificare", "Il controllo segnala dati da approfondire nella pagina dedicata.");
+      if (quality.anomalie.includes("riduzione_significativa")) {
+        return result("warning", "Riduzione delle pubblicazioni da verificare",
+          "Il numero di atti rilevati è diminuito significativamente rispetto al controllo precedente.");
+      }
+      if (quality.anomalie.includes("tipologie_generiche")) {
+        const generic = quality.tipologie_generiche;
+        const total = Array.isArray(data.pubblicazioni) ? data.pubblicazioni.length : 0;
+        const valid = Number.isInteger(generic) && generic >= 0 && total > 0 && generic <= total;
+        const detail = valid ?
+          generic + " atti su " + total + " (" + (generic * 100 / total).toFixed(1).replace(".", ",") +
+          "%) hanno la categoria generica “Atto amministrativo”. L'acquisizione risulta riuscita." :
+          "Molti atti hanno una categoria generica. L'acquisizione risulta riuscita.";
+        return result("warning", "Classificazione da approfondire", detail);
+      }
+      return result("warning", "Altre anomalie da verificare",
+        "Il controllo segnala dati da approfondire nella pagina dedicata.");
     }
     return result("success", "Controllo regolare", "Acquisizione recente e scansione completata, secondo i controlli disponibili.");
   }

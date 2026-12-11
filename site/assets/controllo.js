@@ -73,10 +73,22 @@
     const complete=q.paginazione_completa===true;
     const badge=el("quality-status");
     badge.className="monitor-badge"+(!complete?" is-error":warnings.length?" is-late":"");
-    badge.textContent=!complete?"Verifica incompleta":warnings.length?"Da controllare":"Scansione completa";
+    badge.textContent=!complete?"Verifica incompleta":
+      warnings.includes("riduzione_significativa")?"Riduzione da verificare":
+      warnings.includes("tipologie_generiche")?"Classificazione da approfondire":
+      warnings.length?"Da controllare":"Scansione completa";
     const explanations=[];
     if(warnings.includes("riduzione_significativa"))explanations.push("Numero di pubblicazioni significativamente diminuito rispetto al controllo precedente.");
-    if(warnings.includes("tipologie_generiche"))explanations.push("Molti atti presentano una tipologia generica.");
+    if(warnings.includes("tipologie_generiche")){
+      const total=Array.isArray(data.pubblicazioni)?data.pubblicazioni.length:0;
+      const generic=q.tipologie_generiche;
+      if(Number.isInteger(generic)&&generic>=0&&total>0&&generic<=total){
+        explanations.push(generic+" atti su "+total+" ("+
+          (generic*100/total).toFixed(1).replace(".",",")+
+          "%) risultano classificati genericamente come “Atto amministrativo”. "+
+          "È una limitazione dei filtri per tipologia, non un errore di acquisizione.");
+      }else explanations.push("Molti atti presentano una tipologia generica.");
+    }
     el("quality-note").textContent=complete?
       "La scansione ha raggiunto la fine dell'elenco verificabile. "+
       (explanations.length?explanations.join(" "):"Nessuna anomalia quantitativa secondo le soglie impostate.")

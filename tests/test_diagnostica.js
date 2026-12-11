@@ -22,8 +22,20 @@ assert.equal(assess({...base,monitoraggio:{ultimo_successo_utc:"2026-12-10T02:00
 assert.equal(assess({...base,monitoraggio:{}}),"warning","Successo non verificabile");
 assert.equal(assess({...base,qualita:{paginazione_completa:false,anomalie:[]}}),"warning","Scansione non completa");
 assert.equal(assess({...base,qualita:{paginazione_completa:true,anomalie:["tipologie_generiche"]}}),"warning","Anomalie da approfondire");
+const genericData={...base,pubblicazioni:Array.from({length:60},()=>({})),
+  qualita:{paginazione_completa:true,anomalie:["tipologie_generiche"],tipologie_generiche:49}};
+const genericStatus=evalState(genericData,now);
+assert.equal(genericStatus.label,"Classificazione da approfondire");
+assert.ok(genericStatus.detail.includes("49 atti su 60 (81,7%)"),"Mostra la causa misurata");
+assert.ok(genericStatus.detail.includes("L'acquisizione risulta riuscita."),"Distingue categoria e guasto");
+const reduced={...genericData,qualita:{...genericData.qualita,
+  anomalie:["tipologie_generiche","riduzione_significativa"]}};
+assert.equal(evalState(reduced,now).label,"Riduzione delle pubblicazioni da verificare",
+  "Riduzione consistente prevale sulla classificazione");
+assert.equal(evalState({...base,qualita:{paginazione_completa:true,
+  anomalie:["elemento_inatteso"]}},now).label,"Altre anomalie da verificare");
 assert.equal(assess({...base,aggiornato_utc:"data-non-valida"}),"error","Data non valida");
 assert.equal(assess({...base,aggiornato_utc:"2027-01-11T17:00:00Z"}),"error","Data futura non valida");
 assert.equal(assess(null),"error","Nessun dato");
 assert.equal(evalState(base,now).label,"Controllo regolare");
-console.log("Diagnostica homepage: 11 verifiche superate");
+console.log("Diagnostica homepage: verifiche superate (classificazione, riduzione, guasti e ritardi)");
