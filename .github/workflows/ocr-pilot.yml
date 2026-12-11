@@ -10,6 +10,8 @@ on:
       - 'tests/test_ocr_pilota.py'
       - 'scripts/qualita_ocr.py'
       - 'tests/test_qualita_ocr.py'
+      - 'scripts/riferimenti_pdf.py'
+      - 'tests/test_riferimenti_pdf.py'
 
 permissions:
   contents: read
@@ -39,6 +41,7 @@ jobs:
           PYTHONPATH=scripts python -m unittest discover -s tests -p 'test_verifica_pdf.py'
           PYTHONPATH=scripts python -m unittest discover -s tests -p 'test_ocr_pilota.py'
           PYTHONPATH=scripts python -m unittest discover -s tests -p 'test_qualita_ocr.py'
+          PYTHONPATH=scripts python -m unittest discover -s tests -p 'test_riferimenti_pdf.py'
       - name: Confronta OCR italiano con riferimento sintetico
         run: python scripts/qualita_ocr.py --benchmark
       - name: Prova OCR di una sola pagina di un PDF selezionato
