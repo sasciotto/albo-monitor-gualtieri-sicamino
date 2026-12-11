@@ -727,3 +727,57 @@ editorial/approvate.json ne' a site/data/albo.json. Prima
 di pubblicare una spiegazione serve inoltre verificare
 ciascuna affermazione con le fonti puntuali e approvarla
 separatamente.
+
+
+## Laboratorio PDF - nuova pagina di verifica locale (dicembre 2026)
+
+La pagina site/laboratorio.html e' raggiungibile dal quarto collegamento
+della navigazione del portale e dalla scorciatoia in homepage.
+E' un ambiente di controllo sperimentale, indipendente dal servizio
+automatico di monitoraggio e dai workflow di acquisizione.
+
+Utilizzo:
+1. Selezionare un PDF dal dispositivo (massimo 8 MB).
+   Il browser verifica il formato e mostra una visualizzazione temporanea
+   dove supportata. Se la visualizzazione integrata non funziona,
+   si puo' aprire il PDF in un'altra scheda.
+2. Consultare visivamente una pagina e copiare il testo OCR
+   precedentemente ottenuto tramite gli strumenti locali.
+   Questa pagina NON esegue OCR automaticamente.
+3. Trascrivere o correggere in una seconda casella il contenuto della
+   stessa pagina, senza aggiungere interpretazioni.
+   Il confronto richiede almeno 60 parole di riferimento e accetta
+   massimo 3500 caratteri per ciascuna casella.
+4. Indicare il numero della pagina (1-3) e la sezione.
+   Premere Confronta i testi per ottenere CER, WER, numero di parole
+   e posizione della prima differenza.
+5. Se sono state svolte realmente, dichiarare la verifica visiva
+   della pagina e la verifica privacy. Il pulsante di esportazione
+   prepara esclusivamente un JSON locale contenente misure, pagina,
+   sezione e impronta SHA-256 del PDF.
+   Il JSON mantiene sempre lo stato bozza_privata_non_approvata
+   e pubblicazione_autorizzata=false.
+
+Il laboratorio non trasmette PDF o testi al server, non include
+dipendenze esterne e non usa fetch, cookie, storage locale,
+OCR cloud o servizi di intelligenza artificiale.
+I dati esistono solo durante la sessione corrente. I collegamenti
+temporanei ai PDF sono revocati alla sostituzione del file, allo
+svuotamento o all'uscita dalla pagina.
+
+La pagina NON puo' provare che un PDF corrisponda al suo atto
+istituzionale, che la pagina indicata esista o che la sezione
+selezionata sia corretta. Queste informazioni richiedono un
+controllo umano. Anche le caselle di conferma attestano soltanto
+la dichiarazione dell'operatore, non una certificazione automatica.
+
+Le soglie usate per un allineamento indicativo sono CER <= 10% e
+WER <= 20%; misurano la differenza tra due trascrizioni e non
+l'esattezza amministrativa del documento.
+Le schede pubbliche dell'Osservatorio continuano a richiedere
+verifica della fonte, dei riferimenti, della privacy e
+approvazione editoriale indipendente.
+
+Il nuovo laboratorio e' validato in GitHub Actions con test
+deterministici JavaScript e verifiche strutturali Python.
+Il sistema Telegram privato non viene modificato.
