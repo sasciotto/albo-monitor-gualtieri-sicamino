@@ -54,75 +54,119 @@ def parse_date(value: str | None) -> date | None:
     return None
 
 
-def parse_listing_html(html: str, source_url: str) -> list[Act]:
-    """Estrae gli atti dalla pagina HTML dell'albo."""
+def _header_key(value: str) -> str | None:
+    text = normalize_text(value).casefold().replace("à", "a").replace("ì", "i").replace("ò", "o")
+    if any(w in text for w in ("repertorio", "numero", "n. atto", "n°")):
+        return "code"
+    if any(w in text for w in ("oggetto", "titolo", "descrizione")):
+        return "title"
+    if any(w in text for w in ("tipologia", "tipo atto", "tipo documento")):
+        return "kind"
+    if any(w in text for w in ("richiedente", "proponente", "ufficio")):
+        return "requester"
+    if any(w in text for w in ("inizio", "dal ", "data pubblicazione")) and "fine" not in text:
+        return "start"
+    if any(w in text for w in ("fine", "scadenza", "termine")):
+        return "end"
+    return None
+
+
+def parse_listing_with_quality(html: str, source_url: str) -> tuple[list[Act], dict]:
+    """Analizza l'HTML conservando le colonne vuote e interpretando le intestazioni."""
     soup = BeautifulSoup(html, "html.parser")
     acts: list[Act] = []
+    metrics = {"righe": 0, "date_mancanti": 0, "record_invalidi": 0}
+    tables = soup.select("table")
+    for table in tables:
+        header = table.select_one("thead tr")
+        if header is None:
+            header = next((r for r in table.select("tr") if r.select_one("th")), None)
+        positions = {}
+        if header is not None:
+            headings = header.find_all(["th", "td"], recursive=False)
+            positions = {key: i for i, cell in enumerate(headings)
+                         if (key := _header_key(cell.get_text(" ", strip=True))) is not None}
+        if positions and not {"code", "title", "start", "end"} <= set(positions):
+            raise ScraperError("Intestazioni dell'Albo modificate o incomplete")
+        if not positions:
+            positions = {"code": 0, "title": 1, "kind": 2, "requester": 3, "start": 4, "end": 5}
 
-    rows = soup.select("table tbody tr") or soup.select("table tr")
-    for row in rows:
-        cells = row.find_all(["td", "th"])
-        if not cells:
-            continue
-
-        texts = [normalize_text(cell.get_text(" ", strip=True)) for cell in cells]
-        texts = [text for text in texts if text]
-        if len(texts) < 3:
-            continue
-
-        # Salta eventuali intestazioni.
-        first = texts[0].lower()
-        if first in {"repertorio", "n.", "numero", "num"}:
-            continue
-
-        link_tag = row.find("a", href=True)
-        detail_url = urljoin(source_url, link_tag["href"]) if link_tag else ""
-
-        repertorio = texts[0] if len(texts) > 0 else ""
-        title = texts[1] if len(texts) > 1 else ""
-        typology = texts[2] if len(texts) > 2 else ""
-        requester = texts[3] if len(texts) > 3 else ""
-        start_date = parse_date(texts[4]) if len(texts) > 4 else None
-        end_date = parse_date(texts[5]) if len(texts) > 5 else None
-
-        raw = "|".join(texts + [detail_url])
-        acts.append(
-            Act(
-                repertorio=repertorio,
-                title=title,
-                typology=typology,
-                requester=requester,
-                start_date=start_date,
-                end_date=end_date,
-                detail_url=detail_url,
-                source_url=source_url,
+        rows = table.select("tbody tr") or table.select("tr")
+        for row in rows:
+            if row is header:
+                continue
+            cells = row.find_all(["td", "th"], recursive=False)
+            if not cells or not row.find("td"):
+                continue
+            texts = [normalize_text(cell.get_text(" ", strip=True)) for cell in cells]
+            metrics["righe"] += 1
+            def col(key):
+                i = positions.get(key)
+                return texts[i] if i is not None and i < len(texts) else ""
+            repertorio, title = col("code"), col("title")
+            if not repertorio or not title:
+                metrics["record_invalidi"] += 1
+                continue
+            start, end = parse_date(col("start")), parse_date(col("end"))
+            if start is None or end is None or start > end:
+                metrics["date_mancanti"] += 1
+            # Collega solo l'ancora nella colonna del titolo, se presente.
+            title_idx = positions.get("title", 1)
+            title_cell = cells[title_idx] if title_idx < len(cells) else row
+            link_tag = title_cell.find("a", href=True) or row.find("a", href=True)
+            detail_url = urljoin(source_url, link_tag["href"]) if link_tag else ""
+            raw = "|".join(texts + [detail_url])
+            acts.append(Act(
+                repertorio=repertorio, title=title, typology=col("kind"),
+                requester=col("requester"), start_date=start, end_date=end,
+                detail_url=detail_url, source_url=source_url,
                 content_hash=sha256(raw.encode("utf-8")).hexdigest(),
-            )
-        )
+            ))
+    return acts, metrics
 
-    return acts
+
+def parse_listing_html(html: str, source_url: str) -> list[Act]:
+    """Interfaccia retrocompatibile per il lettore dell'Albo."""
+    return parse_listing_with_quality(html, source_url)[0]
+
+
+def scrape_with_quality(base_url: str, max_pages: int = 30) -> tuple[list[Act], dict]:
+    """Legge tutte le pagine fino al termine verificabile o segnala l'incompletezza."""
+    if max_pages < 2:
+        raise ScraperError("Per verificare la fine dell'elenco occorrono almeno due pagine")
+    found: dict[str, Act] = {}
+    diagnostics = {"pagine_lette": 0, "righe_esaminate": 0, "date_mancanti": 0,
+                   "record_invalidi": 0, "paginazione_completa": False}
+    for page in range(1, max_pages + 1):
+        current_url = page_url(base_url, page)
+        acts, metric = parse_listing_with_quality(fetch_html(current_url), current_url)
+        diagnostics["pagine_lette"] += 1
+        diagnostics["righe_esaminate"] += metric["righe"]
+        diagnostics["date_mancanti"] += metric["date_mancanti"]
+        diagnostics["record_invalidi"] += metric["record_invalidi"]
+        if not acts:
+            if page == 1 or metric["righe"] > 0:
+                raise ScraperError("Prima pagina vuota oppure righe non leggibili")
+            diagnostics["paginazione_completa"] = True
+            break
+        before = len(found)
+        for act in acts:
+            found.setdefault(act.stable_id, act)
+        if len(found) == before and page > 1:
+            # Sito che ripete l'ultima pagina: consideriamo conclusa la scansione.
+            diagnostics["paginazione_completa"] = True
+            break
+    if not diagnostics["paginazione_completa"]:
+        raise ScraperError(f"Elenco forse incompleto: limite di {max_pages} pagine raggiunto")
+    if diagnostics["date_mancanti"] > max(3, diagnostics["righe_esaminate"] // 5):
+        raise ScraperError("Troppe date non leggibili nell'Albo")
+    diagnostics["record_unici"] = len(found)
+    return list(found.values()), diagnostics
 
 
 def scrape_pages(base_url: str, max_pages: int = 5) -> list[Act]:
-    """Scarica più pagine dell'albo e restituisce atti deduplicati."""
-    found: dict[str, Act] = {}
-
-    for page in range(1, max_pages + 1):
-        current_url = page_url(base_url, page)
-        html = fetch_html(current_url)
-        page_acts = parse_listing_html(html, current_url)
-        if not page_acts:
-            break
-
-        before = len(found)
-        for act in page_acts:
-            found.setdefault(act.stable_id, act)
-
-        # Se una pagina non introduce nulla di nuovo, probabilmente siamo oltre.
-        if len(found) == before and page > 1:
-            break
-
-    return list(found.values())
+    """Interfaccia retrocompatibile per gli altri usi del progetto."""
+    return scrape_with_quality(base_url, max_pages)[0]
 
 
 def filter_since(acts: Iterable[Act], since: date) -> list[Act]:
