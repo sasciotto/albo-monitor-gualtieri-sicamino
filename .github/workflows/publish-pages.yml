@@ -10,6 +10,10 @@ on:
       - 'scripts/export_web.py'
       - 'src/**'
       - 'tests/test_export_web.py'
+      - 'tests/test_parser.py'
+      - 'tests/test_quality_changes.py'
+      - 'tests/test_site_contract.py'
+      - 'scripts/check_site_data.py'
       - 'requirements.txt'
   schedule:
     # Orari in UTC: 06:17, 12:17 e 18:17 in Italia durante l'ora solare.
