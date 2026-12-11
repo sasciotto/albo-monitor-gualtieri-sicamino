@@ -499,3 +499,29 @@ conferma della leggibilita'.
 OCR, accesso ai documenti su larga scala, analisi intelligente e
 pubblicazione di risultati richiedono un progetto successivo con
 valutazione privacy e controlli editoriali indipendenti.
+
+
+### Esito reale del primo pilota PDF - 11 dicembre 2026
+
+Workflow:
+https://github.com/sasciotto/albo-monitor-gualtieri-sicamino/actions/runs/48866947177
+
+La verifica ha raggiunto 2 pagine istituzionali su 2 e ha individuato
+un PDF per ciascuna. Su due allegati preselezionati:
+- 1 PDF supera il limite temporaneo di 8 MB e non e' stato analizzato.
+- 1 PDF e' stato letto senza errori ma ha prodotto meno di 120 caratteri
+  estratti dalle prime tre pagine: stato testo_scarso_o_scansione.
+- 0 PDF hanno superato la soglia per testo_leggibile.
+- 0 allegati sono risultati inaccessibili nel test.
+
+Il risultato non dimostra che l'allegato sia una scansione:
+puo' contenere poco testo oppure testo non estraibile con il metodo
+utilizzato. Prima dell'analisi AI, sperimentare su un campione
+selezionato un controllo della componente immagine e, ove
+giuridicamente e tecnicamente ammesso, OCR temporaneo.
+Per documenti oltre 8 MB occorrono limiti differenziati e gestione
+delle risorse; non disabilitare automaticamente il controllo dimensionale.
+
+La verifica e' stata eseguita in memoria e ha prodotto nei log solo
+statistiche aggregate. Non sono stati pubblicati o archiviati i PDF
+o il loro testo e non e' stato avviato alcun servizio AI esterno.
