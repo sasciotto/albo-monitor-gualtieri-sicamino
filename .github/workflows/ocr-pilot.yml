@@ -8,6 +8,8 @@ on:
       - '.github/workflows/ocr-pilot.yml'
       - 'scripts/ocr_pilota.py'
       - 'tests/test_ocr_pilota.py'
+      - 'scripts/qualita_ocr.py'
+      - 'tests/test_qualita_ocr.py'
 
 permissions:
   contents: read
@@ -36,5 +38,8 @@ jobs:
           python -m py_compile scripts/ocr_pilota.py
           PYTHONPATH=scripts python -m unittest discover -s tests -p 'test_verifica_pdf.py'
           PYTHONPATH=scripts python -m unittest discover -s tests -p 'test_ocr_pilota.py'
+          PYTHONPATH=scripts python -m unittest discover -s tests -p 'test_qualita_ocr.py'
+      - name: Confronta OCR italiano con riferimento sintetico
+        run: python scripts/qualita_ocr.py --benchmark
       - name: Prova OCR di una sola pagina di un PDF selezionato
         run: python scripts/ocr_pilota.py --live
