@@ -68,33 +68,42 @@ def safe_link(url: str, source: str) -> str:
 
 
 def category_for(value: str, title: str = "") -> str:
-    """Classifica solo marcatori amministrativi espliciti, senza inferire da persone o enti."""
+    """Riconosce PRIMA la tipologia ufficiale, senza dedurre il tipo dall'oggetto.
+
+    L'Albo usa anche forme plurali (es. "Determine Dirigenziali", "Delibere
+    di Giunta Municipale", "Ordinanze Sindacali"). La tipologia pubblicata
+    prevale sempre sulle parole nel titolo, che possono citare altri atti.
+    """
     typology = normalize_text(value).casefold()
-    if re.search(r"\b(?:determina(?:zione)?|determinazioni)\b", typology):
+    # I nomi sono quelli effettivamente presenti nella colonna Tipologia
+    # dell'Albo comunale, inclusi i rispettivi singolari.
+    if re.search(r"\b(?:determina|determine|determinazione|determinazioni)\b", typology):
         return "Determinazione"
-    if re.search(r"\b(?:deliberazione|delibera|deliberazioni)\b", typology):
+    if re.search(r"\b(?:delibera|delibere|deliberazione|deliberazioni)\b", typology):
         return "Deliberazione"
-    if "ordinanza" in typology:
+    if re.search(r"\b(?:ordinanza|ordinanze)\b", typology):
         return "Ordinanza"
-    if "decreto" in typology:
+    if re.search(r"\b(?:decreto|decreti)\b", typology):
         return "Decreto"
-    if "bando" in typology or "gara" in typology:
+    if re.search(r"\b(?:bando|bandi|gara|gare)\b", typology):
         return "Bando o gara"
-    if "avviso" in typology:
+    if re.search(r"\b(?:avviso|avvisi)\b", typology):
         return "Avviso"
-    # Fallback limitato all'incipit formale dell'oggetto, non all'intero testo.
+    # Solo se la tipologia ufficiale non identifica il tipo:
+    # usare un incipit formalmente esplicito, non il tema del provvedimento.
     head = normalize_text(title).casefold()[:110]
-    if re.match(r"^(?:n[.°]\s*\d+[\s\-:]+)?(?:determina(?:zione)?|determinazioni)\b", head):
+    prefix = r"^(?:n[.°]\s*\d+[\s\-:]+)?"
+    if re.match(prefix + r"(?:determina|determine|determinazione|determinazioni)\b", head):
         return "Determinazione"
-    if re.match(r"^(?:n[.°]\s*\d+[\s\-:]+)?(?:deliberazione|delibera|verbale di deliberazione)\b", head):
+    if re.match(prefix + r"(?:deliberazione|deliberazioni|delibera|delibere|verbale di deliberazione)\b", head):
         return "Deliberazione"
-    if re.match(r"^ordinanza\b", head):
+    if re.match(prefix + r"(?:ordinanza|ordinanze)\b", head):
         return "Ordinanza"
-    if re.match(r"^decreto\b", head):
+    if re.match(prefix + r"(?:decreto|decreti)\b", head):
         return "Decreto"
-    if re.match(r"^(?:bando|avviso pubblico|avviso di gara)\b", head):
-        return "Bando o gara" if "gara" in head[:35] or head.startswith("bando") else "Avviso"
-    if re.match(r"^avviso\b", head):
+    if re.match(prefix + r"(?:bando|bandi|avviso di gara)\b", head):
+        return "Bando o gara"
+    if re.match(prefix + r"(?:avviso pubblico|avviso|avvisi)\b", head):
         return "Avviso"
     return "Atto amministrativo"
 
@@ -513,6 +522,11 @@ def export(
     checks_path.write_text(json.dumps({"schema": 1, "controlli": checks}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     latest_success = next((x["timestamp_utc"] for x in checks if x["esito"] == "ok"), None)
     print(f"Riepilogo acquisizione: correnti={len(current)}, archivio={len(all_history)}, nuovi_rilevamenti={new_entries}, recenti={len(recent)}")
+    generic = quality["tipologie_generiche"]
+    percentage = (100 * generic / len(current)) if current else 0
+    print(f"Verifica classificazione: specifiche={len(current) - generic}, "
+          f"generiche={generic}, percentuale_generiche={percentage:.1f}%, "
+          f"anomalie={','.join(quality['anomalie']) or 'nessuna'}")
     payload = {
         "progetto": "Albo Monitor",
         "stato": state,

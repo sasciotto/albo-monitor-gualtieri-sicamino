@@ -438,3 +438,32 @@ da questo indicatore.
 La classificazione non viene forzata artificialmente solo per eliminare
 l'avviso: l'assegnazione di categorie più specifiche richiede elementi
 verificabili nella fonte ufficiale.
+
+
+## Correzione del classificatore amministrativo (dicembre 2026)
+
+**Causa verificata:** la colonna **Tipologia** dell'Albo comunale utilizza
+anche nomi plurali come `Determine Dirigenziali`, `Determine Sindacali`,
+`Delibere di Giunta Municipale` e `Ordinanze Sindacali`. La vecchia
+ricerca riconosceva solo alcune forme singolari: gli atti venivano
+erroneamente inseriti in `Atto amministrativo`.
+
+La classificazione adesso privilegia esplicitamente le diciture ufficiali
+singolari e plurali (determinazioni, deliberazioni, ordinanze, avvisi,
+gare e decreti). **Le parole contenute nell'oggetto non prevalgono sulla
+tipologia pubblicata.** Solo quando quest'ultima non permette una
+corrispondenza si usa un incipit formale del titolo; altrimenti resta
+la categoria generica. Nessuna deduzione automatica del tipo di atto da
+termini come `lavori`, `affidamento` o `bilancio`.
+
+Le categorie riconosciute sostituiscono le precedenti etichette generiche
+per gli atti ancora pubblicati. Gli atti storici scaduti non vengono
+riclassificati retroattivamente senza nuove fonti e mantengono lo
+storico minimizzato. Il Registro delle variazioni potrà mostrare
+`Classificazione aggiornata`: riguarda l'etichetta interna del portale,
+non necessariamente un cambiamento amministrativo dell'atto.
+
+Nei log tecnici vengono ora stampati soltanto conteggi aggregati di
+classificazioni specifiche, generiche e anomalie. I test coprono le
+etichette presenti sulla pagina ufficiale, il caso di titoli discordanti
+e il flusso di estrazione dall'elenco: non pubblicano nuovi dati personali.
