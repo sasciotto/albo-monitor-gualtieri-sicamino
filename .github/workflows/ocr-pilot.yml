@@ -1,0 +1,40 @@
+name: PDF OCR - test controllato e senza pubblicazione
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ocr-pilot.yml'
+      - 'scripts/ocr_pilota.py'
+      - 'tests/test_ocr_pilota.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: albo-monitor-ocr-pilot
+  cancel-in-progress: false
+
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installa motore OCR italiano locale
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-ita
+          python -m pip install -r requirements.txt
+          python -m pip install 'pypdf>=5,<7' 'pypdfium2>=5,<6' 'Pillow>=11,<13'
+      - name: Controlla il codice e verifica le protezioni senza rete
+        run: |
+          python -m py_compile scripts/ocr_pilota.py
+          PYTHONPATH=scripts python -m unittest discover -s tests -p 'test_verifica_pdf.py'
+          PYTHONPATH=scripts python -m unittest discover -s tests -p 'test_ocr_pilota.py'
+      - name: Prova OCR di una sola pagina di un PDF selezionato
+        run: python scripts/ocr_pilota.py --live
