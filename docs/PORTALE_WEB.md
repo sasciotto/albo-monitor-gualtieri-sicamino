@@ -645,3 +645,85 @@ registro delle pagine resta separato: nessuna scheda viene promossa
 automaticamente da bozza a documento approvato. Le conferme di
 pagina e sezione devono essere verificate nel PDF originale
 prima di essere utilizzate per affermazioni amministrative.
+
+
+## Validazione OCR con trascrizione umana: percorso privato (11 dicembre 2026)
+
+Il controllo reale della qualita' del testo richiede una **trascrizione
+di riferimento effettuata da una persona** che abbia consultato la
+pagina originale. Un punteggio Tesseract elevato, o il benchmark
+artificiale senza errori, non sono validazioni del PDF comunale.
+La lettura automatica dei PDF e la revisione editoriale rimangono
+operazioni distinte.
+
+### Il campione pilota da revisionare
+
+Il codice 2026001276 (inizio pubblicazione 02/12/2026, determinazione
+n. 733 del 01/12/2026, argomento lavori di adeguamento dell'impianto
+scolastico) e' una prima candidatura tecnica, non un atto revisionato
+o una prova di assenza di dati personali. Non si aggiungono
+automaticamente altre fonti, PDF o dati personali al repository.
+Il risultato precedente dell'OCR su una prima pagina
+(411 parole Tesseract, confidenza indicativa 92,2/100) non misura
+quante parole corrispondano al documento originale.
+
+### Guida operativa per la revisione
+
+1. Clonare il repository pubblico su un computer autorizzato.
+   Preparare un ambiente Python locale con pypdf, pypdfium2 e Pillow
+   e installare Tesseract con il pacchetto lingua italiana.
+2. Eseguire python scripts/confronto_ocr_privato.py --modello:
+   viene creato esclusivamente
+   input_privati/modello_confronto_ocr.json, mai pubblicato.
+3. Consultare il dettaglio ufficiale e verificare che la categoria,
+   il documento e i dati non presentino criticita' privacy. Se non
+   si puo' confermarlo, escludere l'atto senza procedere.
+4. Copiare il PDF ufficiale revisionato nella cartella locale
+   input_privati/allegati/campione.pdf (limite 8 MB).
+   Aprirne visivamente la prima pagina e trascrivere fedelmente
+   il suo testo nella cartella
+   input_privati/trascrizioni/pagina_1.txt (minimo 60 parole,
+   massimo 3500 caratteri); non inventare o correggere il testo
+   amministrativo.
+5. Copiare il modello come input_privati/confronto_ocr.json,
+   controllare il numero della pagina e la sezione,
+   inserire l'identificativo del revisore e la data, e impostare
+   privacy_verificata: true e verificata_visivamente: true
+   **soltanto** se le verifiche sono state davvero eseguite.
+6. Eseguire python scripts/confronto_ocr_privato.py --confronta.
+   Il programma renderizza una pagina del PDF in memoria,
+   esegue Tesseract e confronta le parole riconosciute con
+   la trascrizione della persona.
+7. Il risultato locale si trova in
+   bozze/riscontro_ocr_privato.json. Comprende soltanto
+   la fonte, il codice, la pagina, la sezione, l'impronta SHA-256,
+   CER, WER e l'esito. Non contiene trascrizione, testo OCR
+   o PDF. Resta in stato bozza_privata_non_approvata.
+   Un CER fino al 10% e un WER fino al 20% danno esclusivamente
+   l'esito allineamento_campione, non l'approvazione dell'atto.
+
+Le percentuali CER e WER si riferiscono **solo alla pagina
+trascritta e confrontata**, non all'intero documento.
+Il programma supporta un massimo di 3 documenti e di 3 pagine
+per ciascuno, soltanto file PDF locali di 8 MB o meno.
+Non scarica documenti e non effettua richieste di rete.
+
+I dati privati devono rimanere esclusivamente in input_privati/
+e bozze/, ignorate dal versionamento. Nessuna trascrizione deve
+essere allegata a ticket pubblici, pull request o log. Se il
+documento viene aggiornato, l'impronta SHA-256 cambia: serve una
+nuova revisione della versione corretta.
+
+### Confine di responsabilita'
+
+L'esecuzione di un test automatico non puo' dichiarare di aver
+compiuto una revisione visiva umana. Questa fase e' predisposta
+e testata su contenuti fittizi, ma gli atti reali non diventano
+approvati finche' un revisore autorizzato non completa il
+controllo documentale, privacy e l'eventuale confronto manuale.
+
+I risultati non sono collegati automaticamente a
+editorial/approvate.json ne' a site/data/albo.json. Prima
+di pubblicare una spiegazione serve inoltre verificare
+ciascuna affermazione con le fonti puntuali e approvarla
+separatamente.
