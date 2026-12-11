@@ -565,3 +565,24 @@ della provenienza e citazioni puntuali alle pagine dell'atto.
 Le dimensioni massime e le esclusioni del pilota restano in vigore:
 non viene effettuato download massivo e i PDF di grandi dimensioni
 non sono analizzati mediante questo percorso.
+
+
+### Esito reale del primo pilota OCR — 11 dicembre 2026
+
+Workflow:
+https://github.com/sasciotto/albo-monitor-gualtieri-sicamino/actions/runs/48868990651
+
+Il controllo isolato ha completato con successo:
+- 2 pagine istituzionali raggiunte, con PDF individuati in entrambe;
+- esattamente 1 tentativo OCR sulla prima pagina di un PDF selezionato;
+- 1 tentativo con testo significativo rilevato (soglia tecnica di 120
+  caratteri alfanumerici riconosciuti);
+- 0 errori di rendering o dell'OCR.
+Sono stati superati 6 test PDF e 8 test OCR.
+
+Questi risultati verificano il funzionamento del percorso tecnico
+ma non l'accuratezza del contenuto riconosciuto. La prova non ha
+salvato trascrizioni o documenti e non ha prodotto sintesi AI.
+Il passaggio successivo deve prevedere revisione di accuratezza,
+citazioni a pagine controllate e verifica privacy prima di ampliare
+il numero dei documenti o pubblicare analisi.
