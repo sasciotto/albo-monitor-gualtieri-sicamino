@@ -6,6 +6,22 @@ Il progetto legge le pubblicazioni dall'Albo Pretorio online, estrae i dati prin
 
 > Progetto indipendente e non ufficiale. Non è affiliato ad alcun ente pubblico. Le informazioni devono essere sempre verificate sul sito istituzionale del Comune di riferimento.
 
+
+## Portale pubblico e conservazione dei dati
+
+Il sito GitHub Pages del progetto e' disponibile su
+https://sasciotto.github.io/albo-monitor-gualtieri-sicamino/ .
+
+Il portale comprende pubblicazioni correnti, archivio storico minimizzato,
+calendario, Osservatorio amministrativo e analisi dei titoli.
+Il registro storico e il feed RSS conservano link non descrittivi.
+Le sintesi documentali richiedono verifica e approvazione umana.
+L'analisi con servizi linguistici esterni non e' automatica.
+
+Il workflow Telegram pubblico e' disattivato finche' non viene impostata
+ALBO_PUBLIC_TELEGRAM_ENABLED=true. Consultare SECURITY.md e
+docs/PORTALE_WEB.md prima di riattivarlo.
+
 ## Uso per altri Comuni
 
 Il progetto può essere riutilizzato anche per il proprio Comune di riferimento, purché l'Albo Pretorio online utilizzi una struttura compatibile con quella prevista dallo scraper.

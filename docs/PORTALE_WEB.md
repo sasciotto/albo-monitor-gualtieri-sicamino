@@ -323,3 +323,37 @@ PDF, estrazione/trascrizione automatica degli interventi, invio a un
 modello esterno durante gli aggiornamenti programmati e pubblicazione
 automatica di riassunti. Queste attività richiedono una valutazione
 privacy e fonti appropriate, oltre a un eventuale modello/chiave API.
+
+
+## Hardening del portale pubblico - dicembre 2026
+
+**Storico e RSS:** i link descrittivi delle pubblicazioni non vengono piu'
+mantenuti nei 112 riferimenti storici. Al loro posto rimane l'URL generale
+dell'Albo. Gli atti ancora correnti conservano nel sito il loro link diretto;
+per un atto scaduto bisogna cercare il codice sulla fonte ufficiale. Il feed
+RSS non distribuisce indirizzi contenenti slug descrittivi.
+
+**Cronologia Git:** il ramo attuale non contiene piu' i precedenti URL
+descrittivi nel file di archivio, ma i vecchi commit e le copie esterne
+potrebbero conservarli. Non e' stata riscritta la cronologia condivisa.
+La valutazione di una bonifica richiede un responsabile del trattamento.
+
+**Approvazione delle sintesi:** non e' sufficiente lo stato approvato.
+La scheda deve indicare un identificativo del revisore, la data della
+verifica, l'attestazione di revisione privacy e da uno a cinque
+riferimenti precisi al documento. Le date e i riferimenti vengono
+mostrati nel sito; l'ID del revisore resta nel file redazionale.
+Tale controllo non sostituisce una verifica umana realmente eseguita.
+
+**Telegram pubblico:** il workflow settimanale e' protetto dalla
+variabile ALBO_PUBLIC_TELEGRAM_ENABLED. Senza impostarla a true
+non effettua invii; il repository privato non viene modificato.
+L'invio evita di includere token o risposte grezze nei messaggi di errore.
+
+**Altri controlli:** casi di test su privacy, dati identificativi, link
+storici, RSS e credenziali Telegram. Sono predisposte proposte automatiche
+di aggiornamento delle dipendenze tramite Dependabot.
+
+**Interventi operativi ancora da decidere:** base giuridica, periodo di
+conservazione dei metadati storici, eventuale bonifica Git e protezione
+del branch principale mediante revisioni indipendenti.
