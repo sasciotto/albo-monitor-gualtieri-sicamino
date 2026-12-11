@@ -19,6 +19,16 @@ class SiteContractTests(unittest.TestCase):
                     "enable-notify", "show-more"]:
             self.assertIn(key, ids)
 
+    def test_quality_and_change_history_panels(self):
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        js = (SITE / "assets/app.js").read_text(encoding="utf-8")
+        for marker in ["quality-status", "quality-pages", "quality-rows",
+                       "quality-dates", "quality-exclusions", "quality-generic",
+                       "changes-list", "changes-total"]:
+            self.assertIn('id="' + marker + '"', html)
+        self.assertIn("renderQuality()", js)
+        self.assertIn("renderChanges()", js)
+
     def test_privacy_and_rss_navigation(self):
         html = (SITE / "index.html").read_text(encoding="utf-8")
         js = (SITE / "assets/app.js").read_text(encoding="utf-8")

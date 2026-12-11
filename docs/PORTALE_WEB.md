@@ -139,3 +139,45 @@ Il pulsante **Ricarica dati** legge la versione già presente su
 GitHub Pages e non effettua una nuova acquisizione dal Comune.
 Se il centro di monitoraggio segnala un ritardo, aprire
 GitHub Actions e utilizzare **Run workflow**.
+
+
+## Qualità dei dati e registro delle variazioni
+
+Il lettore conserva le celle vuote e associa le colonne alle loro intestazioni
+quando presenti; in caso di intestazioni incomplete segnala un errore invece
+di spostare i dati fra le colonne. La scansione prosegue fino al termine
+verificabile dell'elenco (massimo 30 pagine per impostazione predefinita).
+In presenza di paginazione non conclusa, nessun atto leggibile o un numero
+eccessivo di date assenti, non viene pubblicato un nuovo pacchetto del sito.
+
+Il pannello "Qualità dell'acquisizione" mostra soltanto contatori aggregati:
+pagine, righe esaminate, date mancanti, voci escluse e classificazioni
+generiche, oltre a segnalazioni di variazioni quantitative sospette.
+Questi indicatori non certificano la completezza assoluta dell'Albo ufficiale.
+
+Il riconoscimento delle categorie usa prima la tipologia proveniente dalla
+fonte, quindi, solo quando questa non è specifica, le denominazioni formali
+all'inizio dell'oggetto (es. Determina, Deliberazione, Ordinanza, Decreto,
+Avviso, Bando). Quando non è possibile dedurre una tipologia in modo
+prudente viene mantenuta la voce "Atto amministrativo".
+
+Il "Registro delle variazioni" confronta le ultime due istantanee complete
+di pubblicazioni correnti. Rileva nuovi riferimenti, cambi di scadenza,
+riclassificazioni e riferimenti che non compaiono più prima della scadenza.
+Questi ultimi eventi NON dimostrano la revoca di un atto: vanno verificati
+sulla fonte ufficiale. Alla prima acquisizione viene creata un'istantanea
+di riferimento senza inventare modifiche retroattive.
+
+Archivi di servizio:
+- history/index.json: indice storico già esistente;
+- history/monitor.json: cronologia degli esiti;
+- history/snapshot.json: istantanea con solo codice, categoria e date;
+- history/changes.json: fino a 300 eventi sintetici senza titoli o collegamenti.
+
+La pagina mostra i 15 eventi più recenti. I codici possono consentire di
+risalire ad atti riferiti a persone: la minimizzazione richiede comunque
+verifica periodica della legittimità della conservazione e della diffusione.
+
+I test verificano anche la conservazione delle celle vuote, il rilevamento
+delle colonne riordinate, il limite della paginazione, la classificazione
+dei titoli e l'assenza di titoli integrali nel registro delle variazioni.
