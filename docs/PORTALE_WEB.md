@@ -221,3 +221,105 @@ servizi esterni, chiavi o sistemi di profilazione. I test
 filtri per lavori, consiglio e trattamento prudente dei titoli scaduti.
 La pubblicazione verifica anche il formato del registro sedute e
 l'appartenenza degli URL al sito ufficiale.
+
+
+## Analisi amministrativa estesa: interpretazione, documenti, sedute e procedure
+
+Questa estensione si sviluppa su **tre livelli separati**, per evitare di
+confondere una spiegazione lessicale con la conoscenza del testo ufficiale.
+
+### Livello A – spiegazione orientativa dal titolo (attivo)
+
+Le schede correnti mantengono **Comprendi il titolo**, con spiegazioni
+prudenti e limiti espliciti. Questo non equivale a una lettura del documento.
+In assenza di testo verificato non vengono dedotti importi, beneficiari,
+effettiva aggiudicazione, avanzamento o completamento di lavori.
+
+### Livello B – correlazioni tra procedure (attivo, con limiti)
+
+Il generatore \`scripts/analisi_amministrativa.py\` ricerca negli atti
+**ancora correnti** gli identificativi CUP/CIG che compaiono esplicitamente
+nei titoli. La sezione **Procedure e lavori** raggruppa solamente almeno
+**due atti con lo stesso identificativo valido**. Presenta codici, date,
+fonti e fasi *richiamate nel titolo*, non stati reali di cantiere.
+
+Quando un CUP/CIG non appare nel titolo, quando esiste un solo atto
+riconducibile oppure quando gli atti sono scaduti, il sistema non
+ricostruisce collegamenti. Questa limitazione protegge da correlazioni
+inventate. Le date del calendario **non** equivalgono alle scadenze
+contrattuali o all'inizio/fine dei lavori.
+
+### Livello C – analisi documentale assistita e verifica editoriale
+
+Il file \`editorial/approvate.json\` contiene inizialmente una lista vuota.
+Il sito mostra una **Sintesi documentale verificata** solo se per un
+atto ancora corrente esiste una scheda con:
+- codice, inizio pubblicazione e URL istituzionale corrispondenti all'atto;
+- \`stato: "approvato"\` e \`verifica_documentale: true\`;
+- \`approvato_il\` valido e tre campi testuali controllati:
+  \`spiegazione\`, \`cosa_emerge\`, \`cosa_non_si_sa\`.
+
+Il generatore non pubblica schede in stato *bozza*, schede senza verifica
+documentale o relative ad atti non correnti. Verifica inoltre la presenza
+di email, codici fiscali, IBAN, numeri di telefono e marcatori HTML.
+**Non è una garanzia completa di anonimizzazione**: prima del commit è
+indispensabile una valutazione umana del contenuto e della liceità
+della pubblicazione. Qualunque contenuto committato in un repository
+pubblico può restare raggiungibile nella cronologia Git anche dopo
+una successiva cancellazione.
+
+### Modulo facoltativo di linguaggio naturale
+
+Lo script \`scripts/bozze_assistite.py\` è preparato per produrre
+localmente delle **bozze**, senza toccare il sito. Non è invocato dal
+workflow GitHub Pages e non viene attivato automaticamente.
+
+1. Preparare sul proprio dispositivo un file
+   \`input_privati/richiesta.json\`, con struttura:
+   \`{"schema":1,"documenti":[{"codice":"123/2026","inizio_pubblicazione":"2026-12-10","fonte":"https://comune.gualtieri.me.it/albo-pretorio","estratto_pubblico_approvato":"Testo dell'estratto pubblico gia' rivisto, con contenuto amministrativo generico e nessun dato personale.","revisione_privacy":true,"consenso_invio_esterno":true}]}\`.
+   Il codice e la data nell'esempio sono fittizi. Il file privato
+   **non va caricato nel repository pubblico**.
+2. Con Python 3.12 eseguire il controllo *senza trasmissione*:
+   \`PYTHONPATH=scripts python scripts/bozze_assistite.py --input input_privati/richiesta.json\`.
+3. Solo dopo un'autorizzazione esplicita, configurare in un ambiente
+   locale sicuro \`OPENAI_API_KEY\`, \`OPENAI_MODEL\` e
+   \`ALBO_ANALISI_ESTERNA=abilitata\`; l'opzione \`--invia\`
+   effettua le chiamate API. Il costo varia in base al modello e al testo.
+   Il parametro \`store: false\` evita la memorizzazione volontaria
+   delle risposte come oggetti persistenti nell'API, ma non elimina
+   tutti gli obblighi di protezione dei dati e di valutazione del fornitore.
+4. Le bozze vengono scritte in \`bozze/analisi.json\` e **non
+   sono pubblicate**, anche dopo l'esecuzione dello script.
+   Un revisore deve confrontare ogni affermazione con le fonti e
+   predisporre autonomamente un'eventuale scheda editoriale approvata.
+
+I percorsi \`bozze/\` e \`input_privati/\` sono esclusi da Git tramite
+\`.gitignore\`. Non esiste un endpoint API pubblico e le chiavi non
+sono inserite nel sito web, negli script versionati o nei file JSON.
+
+### Consiglio comunale: punti previsti, discussi e deliberati
+
+Il registro \`site/data/sedute.json\` supporta ora la pubblicazione
+di \`punti_verificati\`, ma **resta vuoto** fino alla verifica di una
+fonte ufficiale. Gli stati ammessi sono:
+- \`previsto\`: risulta dall'ordine del giorno;
+- \`discusso_documentato\`: risulta da un verbale verificato;
+- \`deliberato_documentato\`: risulta da una deliberazione verificata.
+
+Ogni punto richiede \`titolo_sintetico\` e \`fonte\` ufficiale.
+Non bisogna dedurre un voto o una discussione dalla sola convocazione.
+Non viene svolta alcuna elaborazione automatica di PDF, allegati o
+trascrizioni delle sedute nella presente fase.
+
+### Test ed evoluzione
+
+I test impediscono di pubblicare schede non approvate, correlazioni senza
+almeno due atti correnti, dati eccedenti nei collegamenti e punti
+consiliari con fonti non ufficiali. I test del modulo esterno sono
+svolti senza chiamare servizi reali.
+
+**Non ancora attivati**: lettura integrale sistematica degli atti e dei
+PDF, estrazione/trascrizione automatica degli interventi, invio a un
+modello esterno durante gli aggiornamenti programmati e pubblicazione
+automatica di riassunti. Queste attività richiedono una valutazione
+privacy e fonti appropriate, oltre a un eventuale modello/chiave API.
