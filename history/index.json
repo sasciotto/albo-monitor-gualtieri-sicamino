@@ -2,6 +2,26 @@
   "schema": 1,
   "items": [
     {
+      "codice": "2026001306",
+      "categoria": "Atto amministrativo",
+      "argomento": "Bilancio e tributi",
+      "inizio_pubblicazione": "2026-12-11",
+      "fine_pubblicazione": "2026-12-26",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3698256-progetto-consulta-giovanile-giovani-protagonisti",
+      "data_emissione": "2026-12-11",
+      "rilevato_il": "2026-12-11T12:33:24+00:00"
+    },
+    {
+      "codice": "2026001305",
+      "categoria": "Atto amministrativo",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-12-11",
+      "fine_pubblicazione": "2026-12-26",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio/tipologie/61466/pubblicazioni/3698250-servizio-derattizzazione-territorio-comunale",
+      "data_emissione": "2026-12-11",
+      "rilevato_il": "2026-12-11T12:33:24+00:00"
+    },
+    {
       "codice": "2026001304",
       "categoria": "Atto amministrativo",
       "argomento": "Bilancio e tributi",
