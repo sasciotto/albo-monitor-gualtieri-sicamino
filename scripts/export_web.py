@@ -22,6 +22,7 @@ from bs4 import BeautifulSoup
 from albo_monitor.models import normalize_text
 from albo_monitor.report import is_sensitive
 from albo_monitor.scraper import ScraperError, parse_date, scrape_with_quality
+from analisi_amministrativa import link_procedures, approved_interpretations
 
 SOURCE = "https://comune.gualtieri.me.it/albo-pretorio"
 CODE = re.compile(r"^[0-9]{1,12}(?:[/._-][0-9]{2,6})?$", re.ASCII)
@@ -464,6 +465,7 @@ def export(
     snapshot_path: Path | None = None,
     changes_path: Path | None = None,
     diagnostics: dict | None = None,
+    approved_path: Path | None = None,
 ) -> int:
     today = today or datetime.now(ZoneInfo("Europe/Rome")).date()
     history_path = history_path or Path("history/index.json")
@@ -471,6 +473,7 @@ def export(
     snapshot_path = snapshot_path or history_path.with_name("snapshot.json")
     changes_path = changes_path or history_path.with_name("changes.json")
     now = datetime.now(timezone.utc)
+    approved_path = approved_path or Path("editorial/approvate.json")
     old_history = load_history(history_path)
     initialized, old_snapshot = load_snapshot(snapshot_path)
     old_changes = load_changes(changes_path)
@@ -496,6 +499,8 @@ def export(
     old_keys = {(x.get("codice"), x.get("inizio_pubblicazione")) for x in old_history if isinstance(x, dict)}
     new_entries = sum((x["codice"], x["inizio_pubblicazione"]) not in old_keys for x in all_history)
     recent = recent_publications(current, all_history, now)
+    linked_procedures = link_procedures(current, today)
+    approved_cards = approved_interpretations(approved_path, current, today)
     checks = build_checks(
         load_checks(checks_path), now=now, state=state,
         current_count=len(current), archive_count=len(all_history), new_count=new_entries,
@@ -511,6 +516,13 @@ def export(
         "pubblicazioni": current,
         "archivio": archive,
         "novita": recent,
+        "procedure_collegate": linked_procedures,
+        "schede_approvate": approved_cards,
+        "analisi_assistita": {
+            "stato": "pubblicazione_solo_dopo_verifica",
+            "schede_pubblicate": len(approved_cards),
+            "procedure_correlate": len(linked_procedures),
+        },
         "qualita": quality,
         "variazioni": changes[:40],
         "riepilogo_variazioni": {
@@ -544,6 +556,7 @@ def main() -> int:
     parser.add_argument("--checks", type=Path, default=Path("history/monitor.json"))
     parser.add_argument("--snapshot", type=Path, default=Path("history/snapshot.json"))
     parser.add_argument("--changes", type=Path, default=Path("history/changes.json"))
+    parser.add_argument("--approved", type=Path, default=Path("editorial/approvate.json"))
     args = parser.parse_args()
     if not 1 <= args.max_pages <= 30:
         parser.error("--max-pages deve essere compreso fra 1 e 30")
@@ -561,7 +574,8 @@ def main() -> int:
     today = datetime.now(ZoneInfo("Europe/Rome")).date()
     issue_dates = collect_issue_dates(acts, args.base_url, today, load_history(args.history)) if state == "ok" else {}
     count = export(args.output, args.base_url, acts, state, args.history, today,
-                   issue_dates, args.checks, args.snapshot, args.changes, diagnostics)
+                   issue_dates, args.checks, args.snapshot, args.changes,
+                   diagnostics, args.approved)
     print(f"Stato: {state}; atti correnti: {count}")
     # Non far apparire "verde" un workflow che non ha acquisito l'Albo.
     return 0 if state == "ok" else 1

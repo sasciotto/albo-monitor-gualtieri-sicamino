@@ -45,6 +45,21 @@ def verify(site: Path, archive: Path) -> dict:
             raise ValueError("Fonte della convocazione non istituzionale")
         if meeting.get("punti_verificati") != []:
             raise ValueError("Punti del Consiglio non supportati da contenuti verificati")
+    live = {(x["codice"], x["inizio_pubblicazione"]): x for x in data["pubblicazioni"]}
+    for card in data.get("schede_approvate", []):
+        act = live.get((card.get("codice"), card.get("inizio_pubblicazione")))
+        if not act or card.get("fonte") != act.get("link_istituzionale"):
+            raise ValueError("Scheda approvata fuori dalla pubblicazione corrente")
+        if card.get("metodo") != "sintesi_documentale_revisionata":
+            raise ValueError("Scheda senza revisione documentale")
+    for group in data.get("procedure_collegate", []):
+        if group.get("n_riferimenti", 0) < 2 or len(group.get("atti", [])) < 2:
+            raise ValueError("Collegamento procedurale senza prove sufficienti")
+        for item in group["atti"]:
+            if (item.get("codice"), item.get("inizio_pubblicazione")) not in live:
+                raise ValueError("Collegamento su riferimento non corrente")
+            if "titolo" in item or "richiedente" in item:
+                raise ValueError("Dati superflui in collegamenti procedurali")
     rss = ET.parse(site / "feed.xml").getroot()
     if rss.tag != "rss":
         raise ValueError("Feed RSS non valido")

@@ -8,6 +8,9 @@ on:
       - '.github/workflows/publish-pages.yml'
       - 'site/**'
       - 'scripts/export_web.py'
+      - 'scripts/analisi_amministrativa.py'
+      - 'tests/test_analisi_amministrativa.py'
+      - 'editorial/approvate.json'
       - 'src/**'
       - 'tests/test_export_web.py'
       - 'tests/test_parser.py'
@@ -56,6 +59,7 @@ jobs:
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_site_contract.py'
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_parser.py'
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_quality_changes.py'
+          PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_analisi_amministrativa.py'
       - name: Verifica il codice dell'interfaccia e dell'Osservatorio
         run: |
           node --check site/assets/app.js
@@ -65,7 +69,7 @@ jobs:
         env:
           ALBO_BASE_URL: ${{ vars.ALBO_BASE_URL }}
           ALBO_MAX_PAGES: ${{ vars.ALBO_MAX_PAGES || '30' }}
-        run: PYTHONPATH=src python scripts/export_web.py --output site --history history/index.json --checks history/monitor.json --snapshot history/snapshot.json --changes history/changes.json
+        run: PYTHONPATH=src python scripts/export_web.py --output site --history history/index.json --checks history/monitor.json --snapshot history/snapshot.json --changes history/changes.json --approved editorial/approvate.json
       - name: Verifica integrita dei dati pubblici
         run: PYTHONPATH=src:scripts python scripts/check_site_data.py --site site --history history/index.json
       - name: Salva registri storici minimizzati
