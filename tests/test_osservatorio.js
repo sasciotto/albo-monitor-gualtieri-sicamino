@@ -30,7 +30,7 @@ assert.equal(digest.recent,1);
 assert.equal(digest.selected[0].codice,"120/2026");
 const calendar=ob.calendarEvents(data,[],today);
 assert.equal(calendar.length,6);
-assert.equal(ob.filterCalendarEvents(calendar,"procedure").length,3);
+assert.equal(ob.filterCalendarEvents(calendar,"procedure").length,6); // due atti: emissione, inizio e fine
 assert.equal(ob.filterCalendarEvents(calendar,"council").length,0);
 assert.ok(calendar.some(x=>x.data==="2026-12-25"&&x.tipo==="fine"));
 assert.ok(!calendar.some(x=>x.titolo.includes("Titolo nominativo")));
