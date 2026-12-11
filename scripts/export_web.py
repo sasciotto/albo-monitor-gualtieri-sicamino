@@ -21,12 +21,14 @@ from bs4 import BeautifulSoup
 
 from albo_monitor.models import normalize_text
 from albo_monitor.report import is_sensitive
-from albo_monitor.scraper import ScraperError, parse_date, scrape_pages
+from albo_monitor.scraper import ScraperError, parse_date, scrape_with_quality
 
 SOURCE = "https://comune.gualtieri.me.it/albo-pretorio"
 CODE = re.compile(r"^[0-9]{1,12}(?:[/._-][0-9]{2,6})?$", re.ASCII)
 MAX_ARCHIVE = 10000
 MAX_DETAIL_LOOKUPS = 90
+MAX_CHANGE_EVENTS = 300
+CLASSIFICATIONS = {"Determinazione", "Deliberazione", "Ordinanza", "Decreto", "Bando o gara", "Avviso", "Atto amministrativo"}
 CHECK_HISTORY_LIMIT = 90
 RECENT_DAYS = 7
 SITE_URL = "https://sasciotto.github.io/albo-monitor-gualtieri-sicamino/"
@@ -64,17 +66,34 @@ def safe_link(url: str, source: str) -> str:
     return source
 
 
-def category_for(value: str) -> str:
-    text = normalize_text(value).lower()
-    if "determina" in text:
+def category_for(value: str, title: str = "") -> str:
+    """Classifica solo marcatori amministrativi espliciti, senza inferire da persone o enti."""
+    typology = normalize_text(value).casefold()
+    if re.search(r"\b(?:determina(?:zione)?|determinazioni)\b", typology):
         return "Determinazione"
-    if "delib" in text:
+    if re.search(r"\b(?:deliberazione|delibera|deliberazioni)\b", typology):
         return "Deliberazione"
-    if "ordinanza" in text:
+    if "ordinanza" in typology:
         return "Ordinanza"
-    if "bando" in text or "gara" in text:
+    if "decreto" in typology:
+        return "Decreto"
+    if "bando" in typology or "gara" in typology:
         return "Bando o gara"
-    if "avviso" in text:
+    if "avviso" in typology:
+        return "Avviso"
+    # Fallback limitato all'incipit formale dell'oggetto, non all'intero testo.
+    head = normalize_text(title).casefold()[:110]
+    if re.match(r"^(?:n[.°]\s*\d+[\s\-:]+)?(?:determina(?:zione)?|determinazioni)\b", head):
+        return "Determinazione"
+    if re.match(r"^(?:n[.°]\s*\d+[\s\-:]+)?(?:deliberazione|delibera|verbale di deliberazione)\b", head):
+        return "Deliberazione"
+    if re.match(r"^ordinanza\b", head):
+        return "Ordinanza"
+    if re.match(r"^decreto\b", head):
+        return "Decreto"
+    if re.match(r"^(?:bando|avviso pubblico|avviso di gara)\b", head):
+        return "Bando o gara" if "gara" in head[:35] or head.startswith("bando") else "Avviso"
+    if re.match(r"^avviso\b", head):
         return "Avviso"
     return "Atto amministrativo"
 
@@ -174,7 +193,7 @@ def eligible(acts, source: str, today: date, issue_dates: dict | None = None):
             "codice": code,
             "titolo": title,
             "data_emissione": (issue_dates or {}).get(key),
-            "categoria": category_for(act.typology),
+            "categoria": category_for(act.typology, title),
             "argomento": topic_for(title),
             "inizio_pubblicazione": act.start_date.isoformat(),
             "fine_pubblicazione": act.end_date.isoformat(),
@@ -220,9 +239,8 @@ def merge_history(history: list[dict], acts, source: str, today: date, issue_dat
         key = (code, start)
         merged[key] = {
             "codice": code,
-            "categoria": category_for(entry.get("categoria", "")) if entry.get("categoria") not in
-                {"Determinazione", "Deliberazione", "Ordinanza", "Bando o gara", "Avviso", "Atto amministrativo"}
-                else entry["categoria"],
+            "categoria": entry["categoria"] if entry.get("categoria") in CLASSIFICATIONS
+                else "Atto amministrativo",
             "argomento": entry.get("argomento") if entry.get("argomento") in
                 {item[0] for item in TOPICS} | {"Attività amministrativa"} else "Attività amministrativa",
             "inizio_pubblicazione": start,
@@ -341,6 +359,88 @@ def build_checks(
     return ([item] + valid_previous)[:CHECK_HISTORY_LIMIT]
 
 
+
+
+def load_snapshot(path: Path) -> tuple[bool, list[dict]]:
+    if not path.exists():
+        return False, []
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if raw.get("schema") != 1 or not isinstance(raw.get("items"), list):
+        raise ValueError("Formato istantanea non valido")
+    return bool(raw.get("inizializzato")), raw["items"]
+
+
+def load_changes(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if raw.get("schema") != 1 or not isinstance(raw.get("eventi"), list):
+        raise ValueError("Formato registro variazioni non valido")
+    return raw["eventi"][:MAX_CHANGE_EVENTS]
+
+
+def snapshot_records(current: list[dict]) -> list[dict]:
+    """La fotografia non contiene titolo, URL o nominativi."""
+    return [{k: row[k] for k in ("codice", "categoria", "inizio_pubblicazione",
+                                 "fine_pubblicazione")} for row in current]
+
+
+def detect_changes(previous: list[dict], current: list[dict], today: date,
+                   when: datetime, initialized: bool) -> list[dict]:
+    """Annota le differenze fra controlli completi, senza affermare cancellazioni legali."""
+    if not initialized:
+        return []
+    old = {(r["codice"], r["inizio_pubblicazione"]): r for r in previous}
+    new = {(r["codice"], r["inizio_pubblicazione"]): r for r in current}
+    seen = when.isoformat(timespec="seconds")
+    events = []
+    for key, row in new.items():
+        prev = old.get(key)
+        if prev is None:
+            events.append({"evento": "nuovo", "codice": key[0],
+                           "inizio_pubblicazione": key[1], "rilevato_utc": seen})
+            continue
+        if prev["fine_pubblicazione"] != row["fine_pubblicazione"]:
+            events.append({"evento": "scadenza_modificata", "codice": key[0],
+                           "inizio_pubblicazione": key[1], "rilevato_utc": seen,
+                           "prima": prev["fine_pubblicazione"], "dopo": row["fine_pubblicazione"]})
+        if prev["categoria"] != row["categoria"]:
+            events.append({"evento": "categoria_modificata", "codice": key[0],
+                           "inizio_pubblicazione": key[1], "rilevato_utc": seen,
+                           "prima": prev["categoria"], "dopo": row["categoria"]})
+    for key, row in old.items():
+        if key not in new and row["fine_pubblicazione"] >= today.isoformat():
+            events.append({"evento": "non_rilevato_prima_scadenza", "codice": key[0],
+                           "inizio_pubblicazione": key[1], "rilevato_utc": seen})
+    return sorted(events, key=lambda x: (x["rilevato_utc"], x["codice"]), reverse=True)
+
+
+def quality_summary(acts, current: list[dict], diagnostics: dict,
+                    previous_snapshot: list[dict]) -> dict:
+    """Pubblica solo statistiche aggregate delle operazioni, non dati esclusi."""
+    sensitive = sum(bool(is_sensitive(a)) for a in acts)
+    invalid = sum(not safe_code(a.repertorio) or not normalize_text(a.title)
+                  or not a.start_date or not a.end_date for a in acts if not is_sensitive(a))
+    generic = sum(x["categoria"] == "Atto amministrativo" for x in current)
+    anomalies = []
+    if len(previous_snapshot) >= 20 and len(current) < len(previous_snapshot) * 0.65:
+        anomalies.append("riduzione_significativa")
+    if len(current) >= 15 and generic / len(current) > 0.65:
+        anomalies.append("tipologie_generiche")
+    return {
+        "pagine_lette": diagnostics.get("pagine_lette", 0),
+        "righe_esaminate": diagnostics.get("righe_esaminate", 0),
+        "record_unici": diagnostics.get("record_unici", len(acts)),
+        "date_mancanti": diagnostics.get("date_mancanti", 0),
+        "righe_non_valide": diagnostics.get("record_invalidi", 0),
+        "esclusi_sensibili": sensitive,
+        "esclusi_non_validi": invalid,
+        "tipologie_generiche": generic,
+        "paginazione_completa": diagnostics.get("paginazione_completa", False),
+        "anomalie": anomalies,
+    }
+
+
 def archive_for_site(history: list[dict], current: list[dict], today: date):
     live = {(x["codice"], x["inizio_pubblicazione"]): x["titolo"] for x in current}
     items = []
@@ -361,12 +461,19 @@ def export(
     history_path: Path | None = None, today: date | None = None,
     issue_dates: dict | None = None,
     checks_path: Path | None = None,
+    snapshot_path: Path | None = None,
+    changes_path: Path | None = None,
+    diagnostics: dict | None = None,
 ) -> int:
     today = today or datetime.now(ZoneInfo("Europe/Rome")).date()
     history_path = history_path or Path("history/index.json")
     checks_path = checks_path or history_path.with_name("monitor.json")
+    snapshot_path = snapshot_path or history_path.with_name("snapshot.json")
+    changes_path = changes_path or history_path.with_name("changes.json")
     now = datetime.now(timezone.utc)
     old_history = load_history(history_path)
+    initialized, old_snapshot = load_snapshot(snapshot_path)
+    old_changes = load_changes(changes_path)
     current = records_for_site(acts, source, today, issue_dates) if state == "ok" else []
     all_history = merge_history(old_history, acts if state == "ok" else [], source, today, issue_dates)
     if all_history != old_history:
@@ -376,6 +483,16 @@ def export(
             encoding="utf-8",
         )
     archive = archive_for_site(all_history, current, today)
+    quality = quality_summary(acts, current, diagnostics or {}, old_snapshot)
+    new_events = detect_changes(old_snapshot, current, today, now, initialized) if state == "ok" else []
+    changes = (new_events + old_changes)[:MAX_CHANGE_EVENTS]
+    if state == "ok":
+        for path, content in (
+            (snapshot_path, {"schema": 1, "inizializzato": True, "items": snapshot_records(current)}),
+            (changes_path, {"schema": 1, "eventi": changes}),
+        ):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     old_keys = {(x.get("codice"), x.get("inizio_pubblicazione")) for x in old_history if isinstance(x, dict)}
     new_entries = sum((x["codice"], x["inizio_pubblicazione"]) not in old_keys for x in all_history)
     recent = recent_publications(current, all_history, now)
@@ -394,6 +511,13 @@ def export(
         "pubblicazioni": current,
         "archivio": archive,
         "novita": recent,
+        "qualita": quality,
+        "variazioni": changes[:40],
+        "riepilogo_variazioni": {
+            "nuovi": sum(x["evento"] == "nuovo" for x in new_events),
+            "modificati": sum(x["evento"] in ("categoria_modificata", "scadenza_modificata") for x in new_events),
+            "non_rilevati": sum(x["evento"] == "non_rilevato_prima_scadenza" for x in new_events),
+        },
         "monitoraggio": {
             "ultimo_controllo_utc": now.isoformat(timespec="seconds"),
             "ultimo_successo_utc": latest_success,
@@ -414,10 +538,12 @@ def export(
 def main() -> int:
     parser = argparse.ArgumentParser(description="Aggiorna portale e indice storico")
     parser.add_argument("--base-url", default=os.getenv("ALBO_BASE_URL") or SOURCE)
-    parser.add_argument("--max-pages", type=int, default=int(os.getenv("ALBO_MAX_PAGES") or "5"))
+    parser.add_argument("--max-pages", type=int, default=int(os.getenv("ALBO_MAX_PAGES") or "30"))
     parser.add_argument("--output", type=Path, default=Path("site"))
     parser.add_argument("--history", type=Path, default=Path("history/index.json"))
     parser.add_argument("--checks", type=Path, default=Path("history/monitor.json"))
+    parser.add_argument("--snapshot", type=Path, default=Path("history/snapshot.json"))
+    parser.add_argument("--changes", type=Path, default=Path("history/changes.json"))
     args = parser.parse_args()
     if not 1 <= args.max_pages <= 30:
         parser.error("--max-pages deve essere compreso fra 1 e 30")
@@ -425,16 +551,17 @@ def main() -> int:
     if url.scheme != "https" or url.hostname != urlparse(SOURCE).hostname:
         parser.error("L'URL deve appartenere all'Albo di Gualtieri Sicaminò")
     try:
-        acts = scrape_pages(args.base_url, args.max_pages)
+        acts, diagnostics = scrape_with_quality(args.base_url, args.max_pages)
         if not acts:
             raise ScraperError("Nessun elemento rilevato")
         state = "ok"
     except ScraperError as exc:
-        print(f"Acquisizione non disponibile: {type(exc).__name__}")
-        acts, state = [], "non_disponibile"
+        print(f"Acquisizione non disponibile: {type(exc).__name__}: {exc}")
+        acts, diagnostics, state = [], {}, "non_disponibile"
     today = datetime.now(ZoneInfo("Europe/Rome")).date()
     issue_dates = collect_issue_dates(acts, args.base_url, today, load_history(args.history)) if state == "ok" else {}
-    count = export(args.output, args.base_url, acts, state, args.history, today, issue_dates, args.checks)
+    count = export(args.output, args.base_url, acts, state, args.history, today,
+                   issue_dates, args.checks, args.snapshot, args.changes, diagnostics)
     print(f"Stato: {state}; atti correnti: {count}")
     # Non far apparire "verde" un workflow che non ha acquisito l'Albo.
     return 0 if state == "ok" else 1

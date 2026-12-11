@@ -49,24 +49,26 @@ jobs:
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_export_web.py'
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_watchdog_pages.py'
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_site_contract.py'
+          PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_parser.py'
+          PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_quality_changes.py'
       - name: Verifica il codice dell'interfaccia
         run: node --check site/assets/app.js
       - name: Acquisisci i dati e aggiorna archivio
         env:
           ALBO_BASE_URL: ${{ vars.ALBO_BASE_URL }}
-          ALBO_MAX_PAGES: ${{ vars.ALBO_MAX_PAGES || '5' }}
-        run: PYTHONPATH=src python scripts/export_web.py --output site --history history/index.json --checks history/monitor.json
-      - name: Salva indice storico pubblico minimizzato
+          ALBO_MAX_PAGES: ${{ vars.ALBO_MAX_PAGES || '30' }}
+        run: PYTHONPATH=src python scripts/export_web.py --output site --history history/index.json --checks history/monitor.json --snapshot history/snapshot.json --changes history/changes.json
+      - name: Verifica integrita dei dati pubblici
+        run: PYTHONPATH=src:scripts python scripts/check_site_data.py --site site --history history/index.json
+      - name: Salva registri storici minimizzati
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add history/index.json history/monitor.json
+          git add history/index.json history/monitor.json history/snapshot.json history/changes.json
           if ! git diff --cached --quiet; then
             git commit -m "Aggiorna indice storico Albo Monitor [skip ci]"
             git push origin HEAD:main
           fi
-      - name: Verifica integrita dei dati pubblici
-        run: PYTHONPATH=src:scripts python scripts/check_site_data.py --site site --history history/index.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

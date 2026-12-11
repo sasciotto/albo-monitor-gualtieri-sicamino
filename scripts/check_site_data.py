@@ -22,6 +22,14 @@ def verify(site: Path, archive: Path) -> dict:
             raise ValueError("Novita' non corrente")
     if len(data["monitoraggio"]["controlli"]) == 0:
         raise ValueError("Cronologia controlli non disponibile")
+    quality = data.get("qualita", {})
+    if not quality.get("paginazione_completa"):
+        raise ValueError("Scansione dell'Albo non verificata come completa")
+    if not isinstance(quality.get("pagine_lette"), int) or quality["pagine_lette"] < 1:
+        raise ValueError("Diagnostica pagine non valida")
+    if any("titolo" in entry or "link_istituzionale" in entry
+           for entry in data.get("variazioni", [])):
+        raise ValueError("Il registro variazioni contiene dati non necessari")
     rss = ET.parse(site / "feed.xml").getroot()
     if rss.tag != "rss":
         raise ValueError("Feed RSS non valido")
