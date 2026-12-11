@@ -72,6 +72,10 @@ def verify(site: Path, archive: Path) -> dict:
             raise ValueError("Scheda approvata fuori dalla pubblicazione corrente")
         if card.get("metodo") != "sintesi_documentale_revisionata":
             raise ValueError("Scheda senza revisione documentale")
+        if not isinstance(card.get("riferimenti"), list) or not card["riferimenti"]:
+            raise ValueError("Scheda senza riferimenti verificabili")
+        if not card.get("verificato_il"):
+            raise ValueError("Scheda senza data di verifica")
     for group in data.get("procedure_collegate", []):
         if group.get("n_riferimenti", 0) < 2 or len(group.get("atti", [])) < 2:
             raise ValueError("Collegamento procedurale senza prove sufficienti")

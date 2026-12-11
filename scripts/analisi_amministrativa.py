@@ -144,16 +144,30 @@ def approved_interpretations(path: Path, current: list[dict], today: date) -> li
         if not all(_plain_public_text(entry.get(name), limit) for name, limit in fields.items()):
             raise ValueError("Contenuto editoriale non idoneo alla diffusione")
         approved = entry.get("approvato_il")
+        review = entry.get("revisione")
+        if not isinstance(review, dict) or review.get("privacy_verificata") is not True:
+            raise ValueError("Revisione editoriale e privacy obbligatoria")
+        reviewer = review.get("revisore_id")
+        if not isinstance(reviewer, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]{2,30}", reviewer):
+            raise ValueError("Identificativo interno del revisore non valido")
+        references = entry.get("riferimenti")
+        if (not isinstance(references, list) or not 1 <= len(references) <= 5 or
+                not all(_plain_public_text(ref, 120) for ref in references)):
+            raise ValueError("Riferimenti puntuali al documento obbligatori")
         try:
-            if date.fromisoformat(approved) > today:
+            approved_day = date.fromisoformat(approved)
+            reviewed_day = date.fromisoformat(review.get("verificato_il"))
+            if not reviewed_day <= approved_day <= today:
                 raise ValueError
         except (ValueError, TypeError):
-            raise ValueError("Data approvazione non valida") from None
+            raise ValueError("Data di revisione o approvazione non valida") from None
         result.append({
             "codice": key[0], "inizio_pubblicazione": key[1],
             **{name: entry[name].strip() for name in fields},
             "fonte": entry["fonte"],
             "approvato_il": approved,
+            "verificato_il": review["verificato_il"],
+            "riferimenti": [s.strip() for s in references],
             "stato": "approvato",
             "metodo": "sintesi_documentale_revisionata",
         })

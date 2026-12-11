@@ -57,6 +57,9 @@ class AnalysisTests(unittest.TestCase):
                 "codice": "101/2026", "inizio_pubblicazione": "2026-12-10",
                 "fonte": SOURCE, "stato": "approvato",
                 "verifica_documentale": True, "approvato_il": "2026-12-11",
+                "revisione": {"revisore_id": "redazione-01", "verificato_il": "2026-12-11",
+                             "privacy_verificata": True},
+                "riferimenti": ["Pagina 2 - dispositivo, paragrafo 1"],
                 "spiegazione": "L'atto riguarda un procedimento amministrativo descritto nella fonte.",
                 "cosa_emerge": "Il testo indica il passaggio descritto nel provvedimento pubblico.",
                 "cosa_non_si_sa": "La documentazione consultata non permette di confermare gli sviluppi successivi.",
@@ -65,6 +68,19 @@ class AnalysisTests(unittest.TestCase):
             good = approved_interpretations(path, [act("101/2026", "Procedura")], TODAY)
             self.assertEqual(len(good), 1)
             self.assertEqual(good[0]["metodo"], "sintesi_documentale_revisionata")
+            self.assertEqual(good[0]["riferimenti"], ["Pagina 2 - dispositivo, paragrafo 1"])
+            self.assertNotIn("revisore_id", good[0])
+            del record["revisione"]
+            path.write_text(json.dumps({"schema":1,"schede":[record]}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                approved_interpretations(path, [act("101/2026", "Procedura")], TODAY)
+            record["revisione"] = {"revisore_id": "redazione-01", "verificato_il": "2026-12-11",
+                                  "privacy_verificata": True}
+            record["riferimenti"] = []
+            path.write_text(json.dumps({"schema":1,"schede":[record]}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                approved_interpretations(path, [act("101/2026", "Procedura")], TODAY)
+            record["riferimenti"] = ["Pagina 2 - dispositivo, paragrafo 1"]
             record["cosa_emerge"] = "Scrivi a persona@example.org per info sulla procedura"
             path.write_text(json.dumps({"schema":1,"schede":[record]}), encoding="utf-8")
             with self.assertRaises(ValueError):

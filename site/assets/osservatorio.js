@@ -71,7 +71,9 @@
     if (!act || !currentAt(act, today) || !Array.isArray(data.schede_approvate)) return null;
     return data.schede_approvate.find(x => x && x.stato === "approvato" &&
       x.codice === act.codice && x.inizio_pubblicazione === act.inizio_pubblicazione &&
-      x.fonte === act.link_istituzionale) || null;
+      x.fonte === act.link_istituzionale &&
+      x.metodo === "sintesi_documentale_revisionata" &&
+      Array.isArray(x.riferimenti) && x.riferimenti.length > 0) || null;
   }
   function procedureGroups(data) {
     return (Array.isArray(data.procedure_collegate) ? data.procedure_collegate : [])
@@ -92,7 +94,14 @@
       p.appendChild(document.createTextNode(value));
       wrap.appendChild(p);
     }
-    wrap.appendChild(node("small","","Revisione: "+italianDate(record.approvato_il)+". Interpretazione informativa, non sostituisce l'atto."));
+    if (Array.isArray(record.riferimenti)) {
+      for (const reference of record.riferimenti.slice(0,5)) {
+        if(typeof reference==="string")wrap.appendChild(node("small","","Riferimento documentale: "+reference));
+      }
+    }
+    wrap.appendChild(node("small","","Verificata il "+italianDate(record.verificato_il)+
+      ", approvata il "+italianDate(record.approvato_il)+
+      ". Interpretazione informativa, non sostituisce l'atto."));
     wrap.appendChild(link("Documento istituzionale",record.fonte));
     parent.appendChild(wrap);
   }

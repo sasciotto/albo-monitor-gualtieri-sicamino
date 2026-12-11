@@ -101,6 +101,9 @@ function entryCard(x) {
       verified.appendChild(create("p","",vetted.spiegazione));
       verified.appendChild(create("p","",vetted.cosa_emerge));
       verified.appendChild(create("p","explanation-caution",vetted.cosa_non_si_sa));
+      for(const reference of vetted.riferimenti.slice(0,5)) {
+        verified.appendChild(create("p","explanation-caution","Fonte nel documento: "+reference));
+      }
       body.appendChild(verified);
     }
   }
