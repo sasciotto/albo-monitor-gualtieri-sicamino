@@ -2,6 +2,13 @@
   "schema": 1,
   "controlli": [
     {
+      "timestamp_utc": "2026-12-11T04:27:26+00:00",
+      "esito": "ok",
+      "pubblicazioni_correnti": 58,
+      "voci_archivio": 99,
+      "nuovi_rilevamenti": 0
+    },
+    {
       "timestamp_utc": "2026-12-10T21:51:37+00:00",
       "esito": "ok",
       "pubblicazioni_correnti": 58,
