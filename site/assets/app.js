@@ -8,6 +8,7 @@ const SEEN_SETTING = "albo-monitor-seen-v1";
 const MONTH_NAMES = ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
 let view = "current", current = [], archive = [], news = [];
 let dataState = "non_disponibile", lastUpdate = null, available = false;
+let diagnosticData = null, diagnosticFetchError = false;
 let shown = PAGE_LIMIT, loading = false, lastLoadAt = 0;
 
 function dateIT(v) {
@@ -169,7 +170,20 @@ function switchTab(name){
     :"Pubblicazioni correnti rilevate per la prima volta negli ultimi sette giorni.";
   resetFilters();updateOptions();draw();
 }
+function renderDiagnostic(){
+  const result = diagnosticFetchError
+    ? {level:"error",label:"Dati non disponibili",detail:"L'aggiornamento non è stato caricato. Consulta la pagina Controllo."}
+    : window.AlboDiagnostica
+      ? window.AlboDiagnostica.evaluate(diagnosticData)
+      : {level:"error",label:"Stato non verificabile",detail:"Il modulo diagnostico non è disponibile."};
+  el("diagnostic-card").dataset.level=result.level;
+  el("diagnostic-state").textContent=result.label;
+  el("diagnostic-detail").textContent=result.detail;
+  const success=diagnosticData?.monitoraggio?.ultimo_successo_utc;
+  el("diagnostic-last-success").textContent="Ultima acquisizione riuscita: "+formatTime(success);
+}
 function refreshStatus(){
+  renderDiagnostic();
   if(!available || !lastUpdate)return;
   const stale=Date.now()-lastUpdate.getTime()>FRESH_HOURS*3600000;
   const failed=dataState!=="ok";
@@ -228,6 +242,7 @@ async function load(quiet){
     if(!Number.isFinite(updated.getTime())||updated.getTime()>Date.now()+300000||!Array.isArray(data.pubblicazioni)||!Array.isArray(data.archivio))throw new Error("Schema dati non valido");
     current=data.pubblicazioni.filter(asRecord);archive=data.archivio.filter(asRecord);
     news=Array.isArray(data.novita)?data.novita.filter(asRecord):[];
+    diagnosticData=data;diagnosticFetchError=false;
     dataState=data.stato;lastUpdate=updated;lastLoadAt=Date.now();
     const loaded=available;available=true;
     el("current-total").textContent=tabDataCurrentCount().toLocaleString("it-IT");
@@ -240,6 +255,7 @@ async function load(quiet){
     notifyIfNeeded();
     if(loaded){updateOptions();draw();}else switchTab("current");
   }catch(error){
+    diagnosticFetchError=true;renderDiagnostic();
     if(!available){el("current-total").textContent="—";el("history-total").textContent="—";
       el("last-update").textContent="Non disponibile";el("result-count").textContent="Dati non disponibili";el("items").replaceChildren();}
     showNotice("Impossibile leggere l'indice aggiornato. Controlla l'Albo ufficiale e GitHub Actions.",true);

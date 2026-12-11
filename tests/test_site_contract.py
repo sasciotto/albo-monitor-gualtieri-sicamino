@@ -50,6 +50,15 @@ class SiteContractTests(unittest.TestCase):
             self.assertNotIn('id="' + moved + '"', html)
         self.assertIn('rel="alternate" type="application/rss+xml"', html)
         self.assertIn("feed.xml", html)
+        self.assertIn('id="diagnostic-card"', html)
+        self.assertIn('id="diagnostic-state"', html)
+        self.assertIn('id="diagnostic-detail"', html)
+        self.assertIn('id="diagnostic-last-success"', html)
+        self.assertIn('href="./controllo.html" class="diagnostic-link"', html)
+        self.assertLess(html.index('class="workspace"'), html.index('id="diagnostic-card"'))
+        self.assertLess(html.index('id="diagnostic-card"'), html.index('class="overview"'))
+        self.assertIn('assets/diagnostica.js', html)
+        self.assertLess(html.index('assets/diagnostica.js'), html.index('assets/app.js'))
 
     def test_control_holds_all_three_diagnostics(self):
         html=read("controllo.html")
@@ -91,7 +100,8 @@ class SiteContractTests(unittest.TestCase):
             for asset in re.findall(r'src="\.\/(assets\/[^"?]+\.js)(?:\?[^"]*)?"', html):
                 self.assertTrue((SITE / asset).exists(), f"Script mancante: {asset}")
         for script in ["assets/app.js", "assets/controllo.js",
-                       "assets/osservatorio.js", "assets/osservatorio-page.js"]:
+                       "assets/osservatorio.js", "assets/osservatorio-page.js",
+                       "assets/diagnostica.js"]:
             code = read(script)
             self.assertNotIn("innerHTML", code)
             self.assertIn("textContent", code)
@@ -101,6 +111,8 @@ class SiteContractTests(unittest.TestCase):
             self.assertIn("./data/albo.json", read(script))
         self.assertIn("./data/sedute.json", read("assets/osservatorio.js"))
         self.assertNotIn("OPENAI_API_KEY", read("assets/osservatorio-page.js"))
+        self.assertIn("AlboDiagnostica.evaluate", read("assets/app.js"))
+        self.assertNotIn("OPENAI_API_KEY", read("assets/diagnostica.js"))
 
 
 if __name__ == "__main__":

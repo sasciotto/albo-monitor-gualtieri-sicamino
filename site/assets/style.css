@@ -211,3 +211,21 @@ footer{border-top:1px solid var(--line);background:#fff;font-size:13px;color:var
 .shortcut strong{color:var(--blue);font-size:13px;margin-top:3px}
 @media(max-width:900px){.site-nav{order:3;flex:1 0 100%;justify-content:flex-start;border-top:1px solid var(--line);padding-top:8px}.site-nav a{flex:1;text-align:center}.topbar-inner{gap:10px}}
 @media(max-width:620px){.section-shortcuts{grid-template-columns:1fr}.site-nav a{padding:10px 5px;font-size:12px}.topbar-link{font-size:12px}.observatory .observatory-tabs{gap:3px}}
+
+
+/* Diagnostica sintetica in homepage, distinta dal Centro di controllo */
+.home-diagnostic{display:flex;align-items:center;justify-content:space-between;gap:14px 22px;flex-wrap:wrap;margin:0 0 23px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.home-diagnostic-main{display:flex;align-items:flex-start;gap:12px;flex:1 1 270px;min-width:0}
+.diagnostic-copy{min-width:0}
+.home-diagnostic h2{font-size:14px;font-weight:750;margin:0 0 3px;color:var(--navy)}
+.diagnostic-light{width:11px;height:11px;border-radius:50%;background:#7a8798;flex-shrink:0;margin-top:6px;box-shadow:0 0 0 3px #f0f3f6}
+.home-diagnostic[data-level="success"] .diagnostic-light{background:#228456;box-shadow:0 0 0 3px #e4f3e9}
+.home-diagnostic[data-level="warning"] .diagnostic-light{background:#b97b1e;box-shadow:0 0 0 3px #fff3df}
+.home-diagnostic[data-level="error"] .diagnostic-light{background:#b83d43;box-shadow:0 0 0 3px #fcebed}
+.diagnostic-state{font-size:14px;font-weight:730;margin:0;color:var(--ink)}
+.diagnostic-detail{font-size:12px;line-height:1.55;color:var(--muted);margin:2px 0 0}
+.diagnostic-aside{display:flex;align-items:flex-end;flex-direction:column;gap:5px;flex:0 1 275px;text-align:right}
+.diagnostic-last-success{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.diagnostic-link{font-size:13px;font-weight:720;text-decoration:none}
+.diagnostic-link:hover{text-decoration:underline}
+@media(max-width:670px){.home-diagnostic{padding:14px}.diagnostic-aside{flex:1 1 100%;align-items:flex-start;text-align:left;padding-left:23px}}

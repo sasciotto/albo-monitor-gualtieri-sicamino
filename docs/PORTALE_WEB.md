@@ -394,3 +394,31 @@ Nel workflow GitHub Pages vengono controllate la sintassi dei
 quattro file JavaScript, l'esistenza degli elementi HTML utilizzati
 dagli script, la navigazione fra tutte le pagine e la completezza
 dei moduli nel pacchetto da pubblicare.
+
+
+## Indicatore diagnostico sintetico in homepage
+
+La pagina iniziale mostra sotto la consultazione delle pubblicazioni
+un indicatore compatto **Stato diagnostico del servizio** con
+l'ultima acquisizione riuscita e un accesso alla pagina Controllo.
+Non sostituisce il monitoraggio dettagliato e non certifica la
+completezza assoluta dell'Albo istituzionale.
+
+La classificazione deriva esclusivamente dal pacchetto pubblico
+`data/albo.json`, senza richieste a servizi esterni e senza invio
+di dati a modelli linguistici. Gli esiti previsti sono:
+
+- **Controllo regolare:** ultimo controllo riuscito, pacchetto e
+  acquisizione recente entro 14 ore, paginazione completata e nessuna
+  anomalia quantitativa dichiarata.
+- **Attenzione:** aggiornamento in ritardo, ultimo successo non
+  verificabile, paginazione incompleta o anomalie da approfondire.
+- **Non disponibile / errore:** caricamento non riuscito, formato/data
+  incoerenti oppure esito di acquisizione non riuscito.
+
+L'indicatore si aggiorna durante i ricaricamenti della home e
+ricalcola lo stato nel tempo, evitando uno stato verde quando
+l'ultima acquisizione è troppo vecchia. Le regole isolate sono
+in `site/assets/diagnostica.js` e sono verificate con
+`tests/test_diagnostica.js`. Il riquadro è adattabile a smartphone
+e rimane secondario rispetto a **Esplora le pubblicazioni**.
