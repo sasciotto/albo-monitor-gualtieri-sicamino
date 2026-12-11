@@ -6,9 +6,9 @@
   <meta name="description" content="Albo Monitor: pubblicazioni correnti e indice storico dell'attività amministrativa di Gualtieri Sicaminò.">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>Albo Monitor | Gualtieri Sicaminò</title>
-  <link rel="stylesheet" href="./assets/style.css?v=7">
+  <link rel="stylesheet" href="./assets/style.css?v=9">
   <link rel="alternate" type="application/rss+xml" title="Albo Monitor · Nuove pubblicazioni" href="./feed.xml">
-  <script src="./assets/app.js?v=8" defer></script>
+  <script src="./assets/app.js?v=9" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -40,6 +40,28 @@
     <details class="monitor-history"><summary>Consulta la cronologia degli ultimi controlli</summary><div class="check-items" id="check-items"></div></details>
     <p class="monitor-footnote">Gli orari sono indicativi: GitHub Actions può ritardare o saltare un'esecuzione. Il controllo di riserva tenta un recupero quando necessario.</p>
     <a class="small-link" href="https://github.com/sasciotto/albo-monitor-gualtieri-sicamino/actions/workflows/publish-pages.yml" target="_blank" rel="noopener noreferrer">Verifica le esecuzioni su GitHub ↗</a>
+  </section>
+  <section class="quality-panel" aria-labelledby="quality-heading">
+    <div class="diagnostics-head">
+      <div><p class="eyebrow">AFFIDABILITÀ DEI DATI</p><h2 id="quality-heading">Qualità dell'acquisizione</h2></div>
+      <span class="monitor-badge" id="quality-status" role="status">Verifica in corso</span>
+    </div>
+    <div class="diagnostics-grid">
+      <div><span>Pagine esaminate</span><strong id="quality-pages">—</strong></div>
+      <div><span>Righe lette</span><strong id="quality-rows">—</strong></div>
+      <div><span>Date non leggibili</span><strong id="quality-dates">—</strong></div>
+      <div><span>Voci escluse dal filtro</span><strong id="quality-exclusions">—</strong></div>
+      <div><span>Classificazioni generiche</span><strong id="quality-generic">—</strong></div>
+    </div>
+    <p id="quality-note" class="quality-note">La diagnostica sarà visualizzata dopo il caricamento dei dati.</p>
+  </section>
+  <section class="changes-panel" aria-labelledby="changes-heading">
+    <div class="diagnostics-head">
+      <div><p class="eyebrow">TRASPARENZA DEL MONITORAGGIO</p><h2 id="changes-heading">Registro delle variazioni</h2></div>
+      <span class="changes-count" id="changes-total">—</span>
+    </div>
+    <p class="quality-note">Confronto fra controlli completi: nuovi riferimenti, cambi di scadenza, riclassificazioni e atti non più rilevati prima della scadenza prevista. Non indica automaticamente la revoca di un atto.</p>
+    <div id="changes-list" class="changes-list" aria-live="polite"></div>
   </section>
   <section class="workspace" aria-labelledby="section-heading">
     <div class="workspace-head">

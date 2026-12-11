@@ -8,6 +8,7 @@ const SEEN_SETTING = "albo-monitor-seen-v1";
 const MONTH_NAMES = ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
 let view = "current", current = [], archive = [], news = [], monitor = {};
 let dataState = "non_disponibile", lastUpdate = null, available = false;
+let quality = {}, changes = [];
 let shown = PAGE_LIMIT, loading = false, lastLoadAt = 0;
 
 function dateIT(v) {
@@ -70,8 +71,8 @@ function tabData() {
 function entryCard(x) {
   const card=create("article","entry"), body=create("div","entry-main"), meta=create("div","entry-top");
   meta.appendChild(create("span","code",x.codice));
+  if(x.categoria) meta.appendChild(create("span","category",x.categoria));
   if(view==="history"){
-    meta.appendChild(create("span","category",x.categoria||"Atto amministrativo"));
     meta.appendChild(create("span","state"+(rowStatus(x)==="corrente"?"":" done"),rowStatus(x)==="corrente"?"In pubblicazione":"Pubblicazione conclusa"));
   }
   body.appendChild(meta);
@@ -173,6 +174,62 @@ function refreshStatus(){
   showNotice(failed?"L'ultimo controllo non è riuscito: verifica i dati presso l'Albo istituzionale."
     :stale?"Ultimo controllo risalente a oltre 14 ore fa. Potrebbero mancare pubblicazioni recenti.":"",failed||stale);
 }
+
+function renderQuality() {
+  const count = key => Number.isInteger(quality[key]) ? quality[key].toLocaleString("it-IT") : "—";
+  el("quality-pages").textContent = count("pagine_lette");
+  el("quality-rows").textContent = count("righe_esaminate");
+  el("quality-dates").textContent = count("date_mancanti");
+  el("quality-exclusions").textContent = Number.isInteger(quality.esclusi_sensibili)
+    ? (quality.esclusi_sensibili + Number(quality.esclusi_non_validi || 0)).toLocaleString("it-IT") : "—";
+  el("quality-generic").textContent = count("tipologie_generiche");
+  const warnings = Array.isArray(quality.anomalie) ? quality.anomalie : [];
+  const badge = el("quality-status");
+  const passed = quality.paginazione_completa === true;
+  badge.className = "monitor-badge" + (!passed ? " is-error" : warnings.length ? " is-late" : "");
+  badge.textContent = !passed ? "Verifica incompleta" : warnings.length ? "Da controllare" : "Scansione completa";
+  const explanations = [];
+  if (warnings.includes("riduzione_significativa")) explanations.push("Numero di pubblicazioni significativamente diminuito rispetto al controllo precedente.");
+  if (warnings.includes("tipologie_generiche")) explanations.push("Molti atti presentano una tipologia generica.");
+  el("quality-note").textContent = passed
+    ? ("La scansione ha raggiunto la fine dell'elenco verificabile. " +
+       (explanations.length ? explanations.join(" ") : "Non risultano anomalie quantitative secondo le soglie impostate."))
+    : "Non è disponibile una verifica completa dell'acquisizione. Consulta l'Albo istituzionale.";
+}
+function renderChanges() {
+  const box = el("changes-list");
+  const events = changes.slice(0, 15);
+  const names = {
+    nuovo: "Nuovo riferimento",
+    scadenza_modificata: "Scadenza modificata",
+    categoria_modificata: "Classificazione aggiornata",
+    non_rilevato_prima_scadenza: "Non rilevato prima della scadenza"
+  };
+  el("changes-total").textContent = changes.length + (changes.length === 1 ? " variazione recente" : " variazioni registrate");
+  const fragment = document.createDocumentFragment();
+  for (const x of events) {
+    if (!x || typeof x.codice !== "string" || !Object.hasOwn(names, x.evento)) continue;
+    const row = create("div", "change-entry");
+    const detail = create("div", "");
+    detail.appendChild(create("strong", "", names[x.evento]));
+    detail.appendChild(document.createTextNode(" · "));
+    detail.appendChild(create("span", "change-code", x.codice));
+    if (typeof x.prima === "string" && typeof x.dopo === "string") {
+      const safe = x.evento === "scadenza_modificata"
+        ? /^\d{4}-\d{2}-\d{2}$/.test(x.prima) && /^\d{4}-\d{2}-\d{2}$/.test(x.dopo)
+        : x.prima.length < 60 && x.dopo.length < 60;
+      if (safe) detail.appendChild(create("span", "", " · " +
+        (x.evento === "scadenza_modificata" ? dateIT(x.prima) + " → " + dateIT(x.dopo) : x.prima + " → " + x.dopo)));
+    }
+    row.appendChild(detail);
+    row.appendChild(create("time", "", formatTime(x.rilevato_utc)));
+    fragment.appendChild(row);
+  }
+  box.replaceChildren(fragment);
+  if (!box.childNodes.length) {
+    box.appendChild(create("p", "change-blank", "Nessuna variazione registrata dopo l'attivazione del confronto tra controlli."));
+  }
+}
 function saveLocal(key,value){try{localStorage.setItem(key,value);return true;}catch(_){return false;}}
 function readLocal(key){try{return localStorage.getItem(key);}catch(_){return null;}}
 function newsKeys(){return news.map(x=>x.codice+"|"+x.inizio_pubblicazione);}
@@ -224,13 +281,15 @@ async function load(quiet){
     current=data.pubblicazioni.filter(asRecord);archive=data.archivio.filter(asRecord);
     news=Array.isArray(data.novita)?data.novita.filter(asRecord):[];
     monitor=data.monitoraggio&&typeof data.monitoraggio==="object"?data.monitoraggio:{};
+    quality=data.qualita&&typeof data.qualita==="object"?data.qualita:{};
+    changes=Array.isArray(data.variazioni)?data.variazioni:[];
     dataState=data.stato;lastUpdate=updated;lastLoadAt=Date.now();
     const loaded=available;available=true;
     el("current-total").textContent=tabDataCurrentCount().toLocaleString("it-IT");
     el("history-total").textContent=archive.length.toLocaleString("it-IT");
     el("last-update").textContent=formatTime(data.aggiornato_utc);
     el("news-badge").textContent=String(news.length);el("news-badge").hidden=!news.length;
-    renderStatus();notifyIfNeeded();
+    renderStatus();renderQuality();renderChanges();notifyIfNeeded();
     if(loaded){updateOptions();draw();}else switchTab("current");
   }catch(error){
     if(!available){el("current-total").textContent="—";el("history-total").textContent="—";
