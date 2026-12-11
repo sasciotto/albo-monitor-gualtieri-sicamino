@@ -229,3 +229,8 @@ footer{border-top:1px solid var(--line);background:#fff;font-size:13px;color:var
 .diagnostic-link{font-size:13px;font-weight:720;text-decoration:none}
 .diagnostic-link:hover{text-decoration:underline}
 @media(max-width:670px){.home-diagnostic{padding:14px}.diagnostic-aside{flex:1 1 100%;align-items:flex-start;text-align:left;padding-left:23px}}
+
+/* Indicatore sempre visibile all'inizio della home senza allontanare la ricerca */
+main > .home-diagnostic:first-child{margin-top:24px}
+main > .home-diagnostic:first-child + .intro{padding-top:17px}
+@media(max-width:620px){main > .home-diagnostic:first-child{margin-top:16px}main > .home-diagnostic:first-child + .intro{padding-top:13px}}

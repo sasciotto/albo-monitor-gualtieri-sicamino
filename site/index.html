@@ -6,7 +6,7 @@
   <meta name="description" content="Albo Monitor: pubblicazioni correnti e indice storico dell'attività amministrativa di Gualtieri Sicaminò.">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>Albo Monitor | Gualtieri Sicaminò</title>
-  <link rel="stylesheet" href="./assets/style.css?v=14">
+  <link rel="stylesheet" href="./assets/style.css?v=15">
   <link rel="alternate" type="application/rss+xml" title="Albo Monitor · Nuove pubblicazioni" href="./feed.xml">
   <script src="./assets/osservatorio.js?v=4" defer></script>
   <script src="./assets/diagnostica.js?v=1" defer></script>
@@ -26,6 +26,20 @@
   </div>
 </header>
 <main class="shell" id="contenuto">
+  <section class="home-diagnostic" id="diagnostic-card" data-level="unknown" aria-labelledby="diagnostic-heading">
+    <div class="home-diagnostic-main">
+      <span class="diagnostic-light" aria-hidden="true"></span>
+      <div class="diagnostic-copy">
+        <h2 id="diagnostic-heading">Stato diagnostico del servizio</h2>
+        <p id="diagnostic-state" class="diagnostic-state" role="status" aria-live="polite">Verifica in corso…</p>
+        <p id="diagnostic-detail" class="diagnostic-detail">Controllo dei dati disponibili.</p>
+      </div>
+    </div>
+    <div class="diagnostic-aside">
+      <span id="diagnostic-last-success" class="diagnostic-last-success">Ultima acquisizione riuscita: —</span>
+      <a href="./controllo.html" class="diagnostic-link">Apri il controllo completo ↗</a>
+    </div>
+  </section>
   <section class="intro" aria-labelledby="titolo-pagina">
     <div class="eyebrow">PROGETTO CIVICO INDIPENDENTE</div>
     <h1 id="titolo-pagina">Esplora le pubblicazioni</h1>
@@ -64,20 +78,6 @@
       <div id="items" class="entries" aria-live="polite"></div>
       <p id="empty" class="empty" hidden>Nessun risultato. Prova a modificare i filtri.</p>
       <div class="more-row"><button type="button" id="show-more" class="more-button" hidden>Mostra altri risultati</button></div>
-    </div>
-  </section>
-  <section class="home-diagnostic" id="diagnostic-card" data-level="unknown" aria-labelledby="diagnostic-heading">
-    <div class="home-diagnostic-main">
-      <span class="diagnostic-light" aria-hidden="true"></span>
-      <div class="diagnostic-copy">
-        <h2 id="diagnostic-heading">Stato diagnostico del servizio</h2>
-        <p id="diagnostic-state" class="diagnostic-state" role="status" aria-live="polite">Verifica in corso…</p>
-        <p id="diagnostic-detail" class="diagnostic-detail">Controllo dei dati disponibili.</p>
-      </div>
-    </div>
-    <div class="diagnostic-aside">
-      <span id="diagnostic-last-success" class="diagnostic-last-success">Ultima acquisizione riuscita: —</span>
-      <a href="./controllo.html" class="diagnostic-link">Apri il controllo completo ↗</a>
     </div>
   </section>
   <section class="overview" aria-label="Riepilogo monitoraggio">
