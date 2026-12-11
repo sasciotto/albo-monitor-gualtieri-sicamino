@@ -64,6 +64,20 @@ class OcrPilotTests(TestCase):
             self.assertEqual(probe_pdf(b"%PDF-..."), "render_non_disponibile")
             recognize.assert_not_called()
 
+    def test_only_aggregate_indicative_confidence(self):
+        from ocr_pilota import indicative_confidence
+        sensitive_word = "NOMINATIVO-DA-NON-STAMPARE"
+        tsv = ("level\\tconf\\ttext\\n5\\t93\\t" + sensitive_word + "\\n").encode()
+        # TSV di prova: i token non devono essere propagati nei risultati.
+        tsv = tsv.replace(b"\\t", b"\t").replace(b"\\n", b"\n")
+        with patch("ocr_pilota.subprocess.run") as process:
+            process.return_value = Mock(returncode=0, stdout=tsv)
+            result = indicative_confidence(b"PNG-fittizio")
+            self.assertEqual(result["parole_riconosciute"], 1)
+            self.assertEqual(result["confidenza_media_indicativa"], 93.0)
+            self.assertNotIn(sensitive_word, repr(result))
+            self.assertEqual(process.call_args.kwargs["stderr"], __import__("subprocess").DEVNULL)
+
     def test_ocr_timeout_is_handled_without_leaks(self):
         import subprocess
         with patch("ocr_pilota.subprocess.run", side_effect=subprocess.TimeoutExpired("tesseract", 25)):

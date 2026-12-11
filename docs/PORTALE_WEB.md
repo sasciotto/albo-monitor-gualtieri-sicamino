@@ -586,3 +586,62 @@ salvato trascrizioni o documenti e non ha prodotto sintesi AI.
 Il passaggio successivo deve prevedere revisione di accuratezza,
 citazioni a pagine controllate e verifica privacy prima di ampliare
 il numero dei documenti o pubblicare analisi.
+
+
+## Accuratezza OCR e riferimenti ai PDF (dicembre 2026)
+
+Il benchmark separato scripts/qualita_ocr.py genera localmente una
+pagina artificiale in italiano a partire da un testo campione noto,
+esegue Tesseract italiano e calcola CER (tasso di errore sui caratteri)
+e WER (tasso di errore sulle parole) dopo una normalizzazione dichiarata.
+La procedura non usa documenti comunali: il risultato misura
+**esclusivamente l'accuratezza sul campione fittizio**. Un risultato
+perfetto in tale prova non dimostra l'accuratezza sui PDF reali.
+
+Il pilota OCR dei PDF comunali aggiunge soltanto indicatori aggregati
+del TSV di Tesseract: numero di parole individuate e confidenza media
+indicativa. La confidenza non e' un tasso di correttezza e non certifica
+le affermazioni del documento. Il testo TSV viene elaborato in memoria:
+nessuna parola viene esportata, archiviata o mostrata nei log.
+
+### Riferimenti a pagine controllate da un revisore
+
+Per un riferimento utilizzabile in una futura analisi, e' predisposto
+scripts/riferimenti_pdf.py. Funziona **solo in locale** senza rete e
+senza modelli linguistici; non e' integrato nel workflow Pages.
+E' necessaria una verifica umana sul PDF e sulla correttezza della fonte
+prima di dichiarare la pagina pertinente.
+
+Procedura:
+1. Clonare il repository sul proprio computer e installare il pacchetto
+   pypdf (versione almeno 5, inferiore a 7).
+2. Eseguire: python scripts/riferimenti_pdf.py --modello
+3. Nella cartella locale input_privati copiare il modello come
+   riferimenti_da_verificare.json, quindi inserire un PDF sotto
+   input_privati/allegati. Non caricare questi file su GitHub.
+4. Sostituire il codice dell'atto, la data, la fonte istituzionale e
+   il percorso del PDF nel modello. Controllare manualmente che il file
+   corrisponda alla pagina istituzionale e che il trattamento sia
+   autorizzato. Indicare il revisore, la data, e confermare la
+   verifica privacy e la verifica visiva di ciascuna pagina.
+5. Eseguire: python scripts/riferimenti_pdf.py --verifica
+6. Il risultato locale compare in bozze/riferimenti_verificati.json:
+   riferimenti di pagina, sezione, numero totale di pagine, impronta
+   del PDF e informazioni minime di revisione. Lo stato rimane
+   bozza_da_approvare. Non viene creata alcuna sintesi e nulla viene
+   pubblicato automaticamente.
+
+Gli ingressi e le uscite si trovano solo in cartelle ignorate dal
+repository. Lo script rifiuta riferimenti oltre il numero di pagine,
+file fuori dalla cartella privata, documenti superiori a 8 MB,
+documenti cifrati, attestazioni di revisione mancanti e campi di
+contenuto OCR o altri estratti inattesi. L'impronta SHA-256 e' solo
+un riferimento tecnico locale per identificare esattamente il PDF
+revisionato. Non conferma che il testo sia stato letto correttamente.
+
+L'attuale sistema editoriale pubblico continua a richiedere
+approvazione esplicita, riferimenti e controllo privacy. Il nuovo
+registro delle pagine resta separato: nessuna scheda viene promossa
+automaticamente da bozza a documento approvato. Le conferme di
+pagina e sezione devono essere verificate nel PDF originale
+prima di essere utilizzate per affermazioni amministrative.

@@ -11,6 +11,7 @@ import pypdfium2 as pdfium
 import requests
 
 from verifica_pdf import MAX_HTML, MAX_PDF, SAMPLES, classify_pdf, get_bounded, pdf_links
+from qualita_ocr import tsv_indicators
 
 # Un solo documento e una sola pagina OCR per esecuzione.
 MAX_OCR_PAGES = 1
@@ -74,6 +75,21 @@ def recognize_png(png_bytes: bytes) -> str:
     return "ocr_testo_rilevato" if count >= MIN_OCR_CHARS else "ocr_testo_insufficiente"
 
 
+def indicative_confidence(png_bytes: bytes) -> dict | None:
+    """Raccoglie soltanto statistiche TSV; non certifica l'accuratezza del testo."""
+    if not png_bytes or len(png_bytes) > 15_000_000:
+        return None
+    try:
+        completed = subprocess.run(
+            ["tesseract", "stdin", "stdout", "-l", "ita", "--psm", "3", "tsv"],
+            input=png_bytes, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            timeout=OCR_TIMEOUT, check=False,
+        )
+        return tsv_indicators(completed.stdout) if completed.returncode == 0 else None
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+
+
 def probe_pdf(data: bytes) -> str:
     """Esegue OCR esclusivamente quando l'estrazione normale e' insufficiente."""
     kind = classify_pdf(data)
@@ -91,6 +107,7 @@ def run_live() -> int:
     """Campione ristretto agli stessi due atti selezionati nel pilota PDF."""
     stats = Counter()
     ocr_attempted = False
+    confidence = None
     with requests.Session() as session:
         for detail_page in SAMPLES:
             html, _status = get_bounded(session, detail_page, MAX_HTML, html=True)
@@ -118,7 +135,11 @@ def run_live() -> int:
                 continue
             ocr_attempted = True
             stats["ocr_tentativi"] += 1
-            stats[probe_pdf(content)] += 1
+            result = probe_pdf(content)
+            stats[result] += 1
+            if result in ("ocr_testo_rilevato", "ocr_testo_insufficiente"):
+                image = render_first_page(content)
+                confidence = indicative_confidence(image) if image else None
 
     # Solo contatori: mai URL, titoli, nomi, testo, immagini, file o PDF.
     for name in (
@@ -129,6 +150,11 @@ def run_live() -> int:
         "render_non_disponibile", "pdf_non_idoneo", "ocr_non_necessario",
     ):
         print(f"ocr_pilota_{name}={stats[name]}")
+    if confidence:
+        # Confidenza stimata dall'OCR, non percentuale di parole corrette.
+        print("ocr_pilota_parole_ts=" + str(confidence["parole_riconosciute"]))
+        score = confidence["confidenza_media_indicativa"]
+        print("ocr_pilota_confidenza_indicativa=" + (str(score) if score is not None else "non_disponibile"))
     return 0 if stats["ocr_tentativi"] == 1 and (
         stats["ocr_testo_rilevato"] or stats["ocr_testo_insufficiente"]
     ) else 1
