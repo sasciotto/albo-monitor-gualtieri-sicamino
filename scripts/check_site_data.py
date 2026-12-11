@@ -43,8 +43,20 @@ def verify(site: Path, archive: Path) -> dict:
         url = urlparse(meeting.get("fonte", ""))
         if url.scheme != "https" or url.hostname != "comune.gualtieri.me.it":
             raise ValueError("Fonte della convocazione non istituzionale")
-        if meeting.get("punti_verificati") != []:
-            raise ValueError("Punti del Consiglio non supportati da contenuti verificati")
+        agenda = meeting.get("punti_verificati", [])
+        if not isinstance(agenda, list) or len(agenda) > 20:
+            raise ValueError("Numero punti consiliari non valido")
+        for point in agenda:
+            if not isinstance(point, dict) or point.get("stato") not in (
+                "previsto", "discusso_documentato", "deliberato_documentato"
+            ):
+                raise ValueError("Stato del punto consiliare non verificabile")
+            title = point.get("titolo_sintetico")
+            if not isinstance(title, str) or not 5 <= len(title) <= 150:
+                raise ValueError("Titolo sintetico del punto non valido")
+            source = urlparse(point.get("fonte", ""))
+            if source.scheme != "https" or source.hostname != "comune.gualtieri.me.it":
+                raise ValueError("Fonte punto consiliare non istituzionale")
     live = {(x["codice"], x["inizio_pubblicazione"]): x for x in data["pubblicazioni"]}
     for card in data.get("schede_approvate", []):
         act = live.get((card.get("codice"), card.get("inizio_pubblicazione")))

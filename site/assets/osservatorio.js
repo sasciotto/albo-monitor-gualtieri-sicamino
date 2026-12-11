@@ -5,7 +5,7 @@
 (function (global) {
   const OFFICIAL = "https://comune.gualtieri.me.it/albo-pretorio";
   const SOURCE_HOST = "comune.gualtieri.me.it";
-  const SECTION_NAMES = {digest: "Riepiloghi", calendar: "Calendario", council: "Consiglio comunale"};
+  const SECTION_NAMES = {digest: "Riepiloghi", calendar: "Calendario", council: "Consiglio comunale", procedures: "Procedure e lavori"};
   const TYPES = {
     emissione: "Data di emissione dell'atto",
     inizio: "Inizio pubblicazione",
@@ -67,6 +67,35 @@
     return live && currentAt(row,today) ? live.titolo : safeHistoricalTitle(row);
   }
 
+  function approvedFor(data, act, today) {
+    if (!act || !currentAt(act, today) || !Array.isArray(data.schede_approvate)) return null;
+    return data.schede_approvate.find(x => x && x.stato === "approvato" &&
+      x.codice === act.codice && x.inizio_pubblicazione === act.inizio_pubblicazione &&
+      x.fonte === act.link_istituzionale) || null;
+  }
+  function procedureGroups(data) {
+    return (Array.isArray(data.procedure_collegate) ? data.procedure_collegate : [])
+      .filter(x => x && typeof x.identificativo === "string" &&
+        /^(?:CUP:[A-Z0-9]{15}|CIG:[A-Z0-9]{10})$/.test(x.identificativo) &&
+        Array.isArray(x.atti) && x.atti.length >= 2);
+  }
+  function verifiedCard(parent, record) {
+    const wrap=node("div","ob-approved-summary");
+    wrap.appendChild(node("strong","","Sintesi documentale verificata"));
+    for (const [label, value] of [
+      ["Spiegazione", record.spiegazione], ["Cosa emerge", record.cosa_emerge],
+      ["Cosa non è verificato", record.cosa_non_si_sa]
+    ]) {
+      if (typeof value !== "string") continue;
+      const p=node("p","","");
+      p.appendChild(node("b","",label+": "));
+      p.appendChild(document.createTextNode(value));
+      wrap.appendChild(p);
+    }
+    wrap.appendChild(node("small","","Revisione: "+italianDate(record.approvato_il)+". Interpretazione informativa, non sostituisce l'atto."));
+    wrap.appendChild(link("Documento istituzionale",record.fonte));
+    parent.appendChild(wrap);
+  }
   function explainTitle(title, kind) {
     const t = String(title || "").toLocaleLowerCase("it");
     const c = String(kind || "").toLocaleLowerCase("it");
@@ -180,6 +209,8 @@
       "Pubblicato il "+italianDate(item.inizio_pubblicazione);
     card.appendChild(node("small","",item.codice+" · "+category(item)+" · "+date));
     if (showExplanation && item.titolo) {
+      const vetted=context ? approvedFor(context,item,todayRome()) : null;
+      if (vetted) verifiedCard(card,vetted);
       const details=node("details","");
       details.appendChild(node("summary","","Spiegazione del titolo"));
       const explanation=explainTitle(item.titolo,item.categoria);
@@ -287,6 +318,32 @@
     filterSelect.addEventListener("change",()=>{drawDays();drawEvents();});
     drawDays();drawEvents();
   }
+  function renderProcedures(root, data, today) {
+    root.appendChild(node("p","ob-council-intro",
+      "Collegamenti prudenziali tra atti ancora pubblicati che riportano lo stesso CUP o CIG nel titolo. Non sono stati verificati avanzamento fisico, esecuzione o ultimazione dei lavori."));
+    const groups=procedureGroups(data);
+    sectionHead("Procedure con almeno due atti collegabili",root);
+    root.appendChild(node("p","quality-note","Le fasi elencate indicano esclusivamente termini presenti nei titoli. Le date sono date di emissione o pubblicazione, non scadenze dei lavori."));
+    const items=node("div","ob-entries");
+    for (const g of groups.slice(0,25)) {
+      const card=node("article","ob-article");
+      card.appendChild(node("strong","",g.identificativo+" · "+g.atti.length+" riferimenti"));
+      for(const entry of g.atti) {
+        const line=node("div","ob-procedure-event");
+        const date=isISO(entry.data_emissione) ? entry.data_emissione : entry.inizio_pubblicazione;
+        line.appendChild(node("b","",italianDate(date)+" · "+entry.fase_richiamata));
+        line.appendChild(node("small","","Atto "+entry.codice));
+        line.appendChild(link("Fonte ufficiale",entry.fonte));
+        card.appendChild(line);
+      }
+      card.appendChild(node("p","quality-note","Stato dei lavori non determinabile dai soli riferimenti. Verificare sempre i singoli documenti."));
+      items.appendChild(card);
+    }
+    if(!groups.length)items.appendChild(node("p","ob-empty","Non risultano al momento più atti correnti collegabili tramite lo stesso CUP o CIG esplicitamente riportato nei titoli. Questo non significa che non siano in corso lavori pubblici."));
+    root.appendChild(items);
+    sectionHead("Come leggere i passaggi amministrativi",root);
+    root.appendChild(node("p","quality-note","Progettazione, affidamento, consegna, avanzamento, liquidazione e collaudo sono fasi diverse. La presenza di un titolo che le cita non conferma automaticamente l'esecuzione di una fase."));
+  }
   function renderCouncil(root,data,today) {
     root.appendChild(node("p","ob-council-intro","Le sedute sotto indicate risultano da convocazioni ufficiali. Le convocazioni non provano che ogni punto sia stato discusso o approvato. Le deliberazioni datate nello stesso giorno sono riferimenti documentali, non verbali completi."));
     sectionHead("Sedute con convocazione verificata",root);
@@ -298,7 +355,16 @@
       card.appendChild(node("strong","","Seduta "+String(s.tipo||"consiliare").toLowerCase()+" · "+italianDate(s.data)+
         (s.ora?" · ore "+s.ora:"")));
       card.appendChild(node("small","",String(s.stato||"Convocazione pubblicata")));
-      card.appendChild(node("p","","I punti all'ordine del giorno sono da verificare nell'allegato originale. Non sono disponibili in questa versione resoconti verificati degli interventi."));
+      const agenda=Array.isArray(s.punti_verificati)?s.punti_verificati:[];
+      if (!agenda.length) card.appendChild(node("p","","I punti all'ordine del giorno non sono ancora trascritti da allegati verificati. La convocazione non conferma decisioni o votazioni."));
+      for (const p of agenda) {
+        if (!p || typeof p.titolo_sintetico!=="string" || typeof p.stato!=="string") continue;
+        const line=node("div","ob-procedure-event");
+        line.appendChild(node("b","","Punto: "+p.titolo_sintetico));
+        line.appendChild(node("small","","Stato documentato: "+p.stato));
+        if (p.fonte) line.appendChild(link("Fonte",p.fonte));
+        card.appendChild(line);
+      }
       card.appendChild(link("Convocazione istituzionale",s.fonte));
       const related=acts.filter(a=>a.data_emissione===s.data).slice(0,8);
       if (related.length) {
@@ -328,6 +394,7 @@
     const frag=document.createDocumentFragment();
     if(selectedView==="calendar")makeCalendar(frag,data,today);
     else if(selectedView==="council")renderCouncil(frag,data,today);
+    else if(selectedView==="procedures")renderProcedures(frag,data,today);
     else renderDigest(frag,data,today);
     root.setAttribute("aria-labelledby","ob-tab-"+selectedView);
     root.replaceChildren(frag);
@@ -335,12 +402,12 @@
   function init() {
     if(initialized)return;
     initialized=true;
-    for(const view of ["digest","calendar","council"]) {
+    for(const view of ["digest","calendar","council","procedures"]) {
       const button=document.getElementById("ob-tab-"+view);
       if(!button)continue;
       button.addEventListener("click",()=>{
         selectedView=view;
-        for(const name of ["digest","calendar","council"]) {
+        for(const name of ["digest","calendar","council","procedures"]) {
           const btn=document.getElementById("ob-tab-"+name);
           if(btn){btn.classList.toggle("is-active",name===view);btn.setAttribute("aria-selected",String(name===view));}
         }
@@ -366,6 +433,7 @@
     }
   }
   global.AlboOsservatorio = {
-    render,explainTitle,digest,calendarEvents,filterCalendarEvents,councilActs,italianDate,officialLink
+    render,explainTitle,digest,calendarEvents,filterCalendarEvents,councilActs,italianDate,officialLink,
+    approvedFor,procedureGroups
   };
 })(globalThis);

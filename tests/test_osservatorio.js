@@ -7,6 +7,9 @@ const ctx=vm.createContext({URL,Intl,Date});
 vm.runInContext(code,ctx);
 const ob=ctx.AlboOsservatorio;
 assert.ok(ob);
+assert.equal(ob.procedureGroups({procedure_collegate:[]}).length,0);
+assert.equal(ob.procedureGroups({procedure_collegate:[{identificativo:"CIG:A123456789",atti:[{},{}]}]}).length,1);
+assert.equal(ob.procedureGroups({procedure_collegate:[{identificativo:"CIG:<script>",atti:[{},{}]}]}).length,0);
 
 const generic=ob.explainTitle("Lavori di manutenzione", "Atto amministrativo");
 assert.ok(generic.testo.includes("Non permette"));

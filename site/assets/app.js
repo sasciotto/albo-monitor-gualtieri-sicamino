@@ -93,6 +93,16 @@ function entryCard(x) {
     detail.appendChild(create("p","",explanation.testo));
     detail.appendChild(create("p","explanation-caution",explanation.limite));
     body.appendChild(detail);
+    const vetted=window.AlboOsservatorio.approvedFor(
+      {schede_approvate: window.AlboOsservatorio.currentApproved || []}, x, todayRomeISO());
+    if(vetted){
+      const verified=create("details","entry-explanation");
+      verified.appendChild(create("summary","","Sintesi documentale verificata"));
+      verified.appendChild(create("p","",vetted.spiegazione));
+      verified.appendChild(create("p","",vetted.cosa_emerge));
+      verified.appendChild(create("p","explanation-caution",vetted.cosa_non_si_sa));
+      body.appendChild(verified);
+    }
   }
   card.appendChild(body);
   const a=create("a","entry-link","Approfondisci ↗");a.href=officialLink(x.link_istituzionale);
@@ -298,7 +308,10 @@ async function load(quiet){
     el("last-update").textContent=formatTime(data.aggiornato_utc);
     el("news-badge").textContent=String(news.length);el("news-badge").hidden=!news.length;
     renderStatus();renderQuality();renderChanges();
-    if(window.AlboOsservatorio) window.AlboOsservatorio.render(data);
+    if(window.AlboOsservatorio) {
+      window.AlboOsservatorio.currentApproved=Array.isArray(data.schede_approvate)?data.schede_approvate:[];
+      window.AlboOsservatorio.render(data);
+    }
     notifyIfNeeded();
     if(loaded){updateOptions();draw();}else switchTab("current");
   }catch(error){
