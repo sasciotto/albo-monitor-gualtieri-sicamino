@@ -1,1 +1,318 @@
-{"schema": 1, "inizializzato": false, "items": []}
+{
+  "schema": 1,
+  "inizializzato": true,
+  "items": [
+    {
+      "codice": "2026001306",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-11",
+      "fine_pubblicazione": "2026-12-26"
+    },
+    {
+      "codice": "2026001305",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-11",
+      "fine_pubblicazione": "2026-12-26"
+    },
+    {
+      "codice": "2026001304",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25"
+    },
+    {
+      "codice": "2026001303",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25"
+    },
+    {
+      "codice": "2026001302",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25"
+    },
+    {
+      "codice": "2026001301",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25"
+    },
+    {
+      "codice": "2026001300",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25"
+    },
+    {
+      "codice": "2026001299",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25"
+    },
+    {
+      "codice": "2026001298",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25"
+    },
+    {
+      "codice": "2026001297",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25"
+    },
+    {
+      "codice": "2026001296",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-10",
+      "fine_pubblicazione": "2026-12-25"
+    },
+    {
+      "codice": "2026001295",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-09",
+      "fine_pubblicazione": "2026-12-24"
+    },
+    {
+      "codice": "2026001294",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-09",
+      "fine_pubblicazione": "2026-12-24"
+    },
+    {
+      "codice": "2026001293",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-09",
+      "fine_pubblicazione": "2026-12-24"
+    },
+    {
+      "codice": "2026001292",
+      "categoria": "Avviso",
+      "inizio_pubblicazione": "2026-12-09",
+      "fine_pubblicazione": "2026-12-17"
+    },
+    {
+      "codice": "2026001291",
+      "categoria": "Deliberazione",
+      "inizio_pubblicazione": "2026-12-09",
+      "fine_pubblicazione": "2026-12-24"
+    },
+    {
+      "codice": "2026001290",
+      "categoria": "Avviso",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2027-02-09"
+    },
+    {
+      "codice": "2026001289",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18"
+    },
+    {
+      "codice": "2026001288",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18"
+    },
+    {
+      "codice": "2026001287",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18"
+    },
+    {
+      "codice": "2026001286",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18"
+    },
+    {
+      "codice": "2026001285",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18"
+    },
+    {
+      "codice": "2026001284",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18"
+    },
+    {
+      "codice": "2026001283",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18"
+    },
+    {
+      "codice": "2026001282",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18"
+    },
+    {
+      "codice": "2026001281",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18"
+    },
+    {
+      "codice": "2026001280",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18"
+    },
+    {
+      "codice": "2026001279",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18"
+    },
+    {
+      "codice": "2026001278",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18"
+    },
+    {
+      "codice": "2026001277",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-03",
+      "fine_pubblicazione": "2026-12-18"
+    },
+    {
+      "codice": "2026001276",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17"
+    },
+    {
+      "codice": "2026001275",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17"
+    },
+    {
+      "codice": "2026001274",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17"
+    },
+    {
+      "codice": "2026001273",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17"
+    },
+    {
+      "codice": "2026001272",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17"
+    },
+    {
+      "codice": "2026001271",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17"
+    },
+    {
+      "codice": "2026001270",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17"
+    },
+    {
+      "codice": "2026001269",
+      "categoria": "Avviso",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17"
+    },
+    {
+      "codice": "2026001268",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17"
+    },
+    {
+      "codice": "2026001267",
+      "categoria": "Avviso",
+      "inizio_pubblicazione": "2026-12-02",
+      "fine_pubblicazione": "2026-12-17"
+    },
+    {
+      "codice": "2026001266",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15"
+    },
+    {
+      "codice": "2026001265",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15"
+    },
+    {
+      "codice": "2026001263",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15"
+    },
+    {
+      "codice": "2026001262",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15"
+    },
+    {
+      "codice": "2026001261",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15"
+    },
+    {
+      "codice": "2026001260",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15"
+    },
+    {
+      "codice": "2026001259",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15"
+    },
+    {
+      "codice": "2026001258",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15"
+    },
+    {
+      "codice": "2026001257",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-11-30",
+      "fine_pubblicazione": "2026-12-15"
+    },
+    {
+      "codice": "2026001256",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-11-27",
+      "fine_pubblicazione": "2026-12-12"
+    },
+    {
+      "codice": "2026001255",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-11-27",
+      "fine_pubblicazione": "2026-12-12"
+    },
+    {
+      "codice": "2026001254",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-11-27",
+      "fine_pubblicazione": "2026-12-12"
+    }
+  ]
+}
