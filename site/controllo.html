@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Controllo degli aggiornamenti, qualità dell'acquisizione e registro delle variazioni di Albo Monitor.">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Centro di controllo | Albo Monitor</title>
+  <link rel="stylesheet" href="./assets/style.css?v=13">
+  <link rel="alternate" type="application/rss+xml" title="Albo Monitor · Nuove pubblicazioni" href="./feed.xml">
+  <script src="./assets/controllo.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="identity"><div class="brand-mark" aria-hidden="true">AM</div><div><strong>Albo Monitor</strong><span>Gualtieri Sicaminò</span></div></div>
+    <nav class="site-nav" aria-label="Navigazione principale">
+      <a href="./index.html" data-nav="pubblicazioni">Pubblicazioni</a>
+      <a href="./controllo.html" data-nav="controllo" aria-current="page">Controllo</a>
+      <a href="./osservatorio.html" data-nav="osservatorio">Osservatorio</a>
+    </nav>
+    <a class="topbar-link" href="https://comune.gualtieri.me.it/albo-pretorio" target="_blank" rel="noopener noreferrer">Albo ufficiale <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="shell" id="contenuto">
+  <section class="intro intro-subpage" aria-labelledby="titolo-pagina">
+    <p class="eyebrow">VERIFICA DEL SERVIZIO</p>
+    <h1 id="titolo-pagina">Centro di controllo</h1>
+    <p>Controlla l'affidabilità degli aggiornamenti, la qualità delle acquisizioni e le variazioni fra rilevamenti. Tutti i dati sono aggregati o minimizzati.</p>
+    <div class="page-toolbar"><span id="control-updated" class="page-updated">Ultimo aggiornamento: —</span><button id="control-refresh" class="page-refresh" type="button">Ricarica dati</button></div>
+    <p class="alert" id="control-alert" role="status" hidden></p>
+  </section>
+  <section class="monitor-panel" aria-labelledby="monitor-heading">
+    <div class="monitor-heading"><div><p class="eyebrow">AFFIDABILITÀ DEL SERVIZIO</p><h2 id="monitor-heading">Centro di monitoraggio</h2></div>
+      <span class="monitor-badge" id="monitor-status" role="status">Verifica in corso</span></div>
+    <div class="monitor-metrics">
+      <div><span>Ultimo controllo riuscito</span><strong id="last-success">—</strong></div>
+      <div><span>Prossima fascia programmata</span><strong id="next-window">—</strong></div>
+      <div><span>Nuovi atti nell'ultimo controllo</span><strong id="last-added">—</strong></div>
+    </div>
+    <details class="monitor-history"><summary>Consulta la cronologia degli ultimi controlli</summary><div class="check-items" id="check-items"></div></details>
+    <p class="monitor-footnote">Gli orari sono indicativi: GitHub Actions può ritardare o saltare un'esecuzione. Il controllo di riserva tenta un recupero quando necessario.</p>
+    <a class="small-link" href="https://github.com/sasciotto/albo-monitor-gualtieri-sicamino/actions/workflows/publish-pages.yml" target="_blank" rel="noopener noreferrer">Verifica le esecuzioni su GitHub ↗</a>
+  </section>
+  <section class="quality-panel" aria-labelledby="quality-heading">
+    <div class="diagnostics-head">
+      <div><p class="eyebrow">AFFIDABILITÀ DEI DATI</p><h2 id="quality-heading">Qualità dell'acquisizione</h2></div>
+      <span class="monitor-badge" id="quality-status" role="status">Verifica in corso</span>
+    </div>
+    <div class="diagnostics-grid">
+      <div><span>Pagine esaminate</span><strong id="quality-pages">—</strong></div>
+      <div><span>Righe lette</span><strong id="quality-rows">—</strong></div>
+      <div><span>Date non leggibili</span><strong id="quality-dates">—</strong></div>
+      <div><span>Voci escluse dal filtro</span><strong id="quality-exclusions">—</strong></div>
+      <div><span>Classificazioni generiche</span><strong id="quality-generic">—</strong></div>
+    </div>
+    <p id="quality-note" class="quality-note">La diagnostica sarà visualizzata dopo il caricamento dei dati.</p>
+  </section>
+  <section class="changes-panel" aria-labelledby="changes-heading">
+    <div class="diagnostics-head">
+      <div><p class="eyebrow">TRASPARENZA DEL MONITORAGGIO</p><h2 id="changes-heading">Registro delle variazioni</h2></div>
+      <span class="changes-count" id="changes-total">—</span>
+    </div>
+    <p class="quality-note">Confronto fra controlli completi: nuovi riferimenti, cambi di scadenza, riclassificazioni e atti non più rilevati prima della scadenza prevista. Non indica automaticamente la revoca di un atto.</p>
+    <div id="changes-list" class="changes-list" aria-live="polite"></div>
+  </section>
+  <p class="privacy-note">L'esito tecnico del controllo non garantisce l'assenza di dati personali né certifica il contenuto dell'Albo ufficiale. Le variazioni non dimostrano, da sole, la revoca di un provvedimento.</p>
+</main>
+<footer><div class="shell footer-inner"><span>© Albo Monitor · Progetto indipendente</span><a href="https://github.com/sasciotto/albo-monitor-gualtieri-sicamino">Codice sorgente e documentazione</a></div></footer>
+</body>
+</html>

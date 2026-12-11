@@ -6,87 +6,33 @@
   <meta name="description" content="Albo Monitor: pubblicazioni correnti e indice storico dell'attività amministrativa di Gualtieri Sicaminò.">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>Albo Monitor | Gualtieri Sicaminò</title>
-  <link rel="stylesheet" href="./assets/style.css?v=12">
+  <link rel="stylesheet" href="./assets/style.css?v=13">
   <link rel="alternate" type="application/rss+xml" title="Albo Monitor · Nuove pubblicazioni" href="./feed.xml">
-  <script src="./assets/osservatorio.js?v=3" defer></script>
-  <script src="./assets/app.js?v=12" defer></script>
+  <script src="./assets/osservatorio.js?v=4" defer></script>
+  <script src="./assets/app.js?v=13" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Vai al contenuto</a>
 <header class="topbar">
   <div class="shell topbar-inner">
     <div class="identity"><div class="brand-mark" aria-hidden="true">AM</div><div><strong>Albo Monitor</strong><span>Gualtieri Sicaminò</span></div></div>
+    <nav class="site-nav" aria-label="Navigazione principale">
+      <a href="./index.html" data-nav="pubblicazioni" aria-current="page">Pubblicazioni</a>
+      <a href="./controllo.html" data-nav="controllo">Controllo</a>
+      <a href="./osservatorio.html" data-nav="osservatorio">Osservatorio</a>
+    </nav>
     <a class="topbar-link" href="https://comune.gualtieri.me.it/albo-pretorio" target="_blank" rel="noopener noreferrer">Albo ufficiale <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 <main class="shell" id="contenuto">
   <section class="intro" aria-labelledby="titolo-pagina">
     <div class="eyebrow">PROGETTO CIVICO INDIPENDENTE</div>
-    <h1 id="titolo-pagina">Le attività amministrative, in modo più chiaro.</h1>
-    <p>Consulta le pubblicazioni correnti e un indice storico dei rilevamenti, con la data dell'atto quando disponibile e la scadenza della pubblicazione. Ogni riferimento rimanda alla fonte ufficiale del Comune.</p>
-  </section>
-  <section class="overview" aria-label="Riepilogo monitoraggio">
-    <div class="metric"><span>Atti correnti</span><strong id="current-total">—</strong></div>
-    <div class="metric"><span>Voci nell'archivio</span><strong id="history-total">—</strong></div>
-    <div class="metric metric-update"><span>Ultimo controllo effettuato</span><strong id="last-update">—</strong></div>
-  </section>
-  <section class="observatory" id="osservatorio" aria-labelledby="observatory-heading">
-    <div class="observatory-heading">
-      <div>
-        <p class="eyebrow">LE ATTIVITÀ DEL COMUNE, SPIEGATE</p>
-        <h2 id="observatory-heading">Osservatorio amministrativo</h2>
-      </div>
-      <span class="source-pill">Riepiloghi basati su fonti ufficiali</span>
-    </div>
-    <p class="observatory-intro">Riepiloghi delle pubblicazioni, spiegazioni dei titoli, calendario delle date documentate e riferimenti al Consiglio comunale. Non è un resoconto ufficiale delle sedute.</p>
-    <div class="observatory-tabs" role="tablist" aria-label="Sezioni dell'Osservatorio">
-      <button type="button" class="observatory-tab is-active" id="ob-tab-digest" data-ob-tab="digest" role="tab" aria-selected="true" aria-controls="ob-panel">Riepiloghi</button>
-      <button type="button" class="observatory-tab" id="ob-tab-calendar" data-ob-tab="calendar" role="tab" aria-selected="false" aria-controls="ob-panel">Calendario</button>
-      <button type="button" class="observatory-tab" id="ob-tab-council" data-ob-tab="council" role="tab" aria-selected="false" aria-controls="ob-panel">Consiglio comunale</button>
-      <button type="button" class="observatory-tab" id="ob-tab-procedures" data-ob-tab="procedures" role="tab" aria-selected="false" aria-controls="ob-panel">Procedure e lavori</button>
-    </div>
-    <div id="ob-panel" role="tabpanel" aria-labelledby="ob-tab-digest">
-      <p class="observatory-loading" id="ob-placeholder">Caricamento dei dati dell'Osservatorio…</p>
-    </div>
-    <p class="observatory-disclaimer">Le spiegazioni sono orientative e derivano dai titoli o dalla tipologia degli atti. Per decisioni, importi, scadenze procedurali e stato dei lavori fa fede esclusivamente il documento istituzionale.</p>
-  </section>
-  <section class="monitor-panel" aria-labelledby="monitor-heading">
-    <div class="monitor-heading"><div><p class="eyebrow">AFFIDABILITÀ DEL SERVIZIO</p><h2 id="monitor-heading">Centro di monitoraggio</h2></div>
-      <span class="monitor-badge" id="monitor-status" role="status">Verifica in corso</span></div>
-    <div class="monitor-metrics">
-      <div><span>Ultimo controllo riuscito</span><strong id="last-success">—</strong></div>
-      <div><span>Prossima fascia programmata</span><strong id="next-window">—</strong></div>
-      <div><span>Nuovi atti nell'ultimo controllo</span><strong id="last-added">—</strong></div>
-    </div>
-    <details class="monitor-history"><summary>Consulta la cronologia degli ultimi controlli</summary><div class="check-items" id="check-items"></div></details>
-    <p class="monitor-footnote">Gli orari sono indicativi: GitHub Actions può ritardare o saltare un'esecuzione. Il controllo di riserva tenta un recupero quando necessario.</p>
-    <a class="small-link" href="https://github.com/sasciotto/albo-monitor-gualtieri-sicamino/actions/workflows/publish-pages.yml" target="_blank" rel="noopener noreferrer">Verifica le esecuzioni su GitHub ↗</a>
-  </section>
-  <section class="quality-panel" aria-labelledby="quality-heading">
-    <div class="diagnostics-head">
-      <div><p class="eyebrow">AFFIDABILITÀ DEI DATI</p><h2 id="quality-heading">Qualità dell'acquisizione</h2></div>
-      <span class="monitor-badge" id="quality-status" role="status">Verifica in corso</span>
-    </div>
-    <div class="diagnostics-grid">
-      <div><span>Pagine esaminate</span><strong id="quality-pages">—</strong></div>
-      <div><span>Righe lette</span><strong id="quality-rows">—</strong></div>
-      <div><span>Date non leggibili</span><strong id="quality-dates">—</strong></div>
-      <div><span>Voci escluse dal filtro</span><strong id="quality-exclusions">—</strong></div>
-      <div><span>Classificazioni generiche</span><strong id="quality-generic">—</strong></div>
-    </div>
-    <p id="quality-note" class="quality-note">La diagnostica sarà visualizzata dopo il caricamento dei dati.</p>
-  </section>
-  <section class="changes-panel" aria-labelledby="changes-heading">
-    <div class="diagnostics-head">
-      <div><p class="eyebrow">TRASPARENZA DEL MONITORAGGIO</p><h2 id="changes-heading">Registro delle variazioni</h2></div>
-      <span class="changes-count" id="changes-total">—</span>
-    </div>
-    <p class="quality-note">Confronto fra controlli completi: nuovi riferimenti, cambi di scadenza, riclassificazioni e atti non più rilevati prima della scadenza prevista. Non indica automaticamente la revoca di un atto.</p>
-    <div id="changes-list" class="changes-list" aria-live="polite"></div>
+    <h1 id="titolo-pagina">Esplora le pubblicazioni</h1>
+    <p>Consulta subito gli atti correnti, le novità e l'archivio storico. Cerca per codice, titolo, argomento o data; per i documenti fa fede la fonte ufficiale.</p>
   </section>
   <section class="workspace" aria-labelledby="section-heading">
     <div class="workspace-head">
-      <div><p class="eyebrow">CONSULTAZIONE PUBBLICA</p><h2 id="section-heading">Esplora le pubblicazioni</h2></div>
+      <div><p class="eyebrow">CONSULTAZIONE PUBBLICA</p><h2 id="section-heading">Consulta gli atti</h2></div>
       <span class="source-pill">Fonte: Albo Pretorio comunale</span>
     </div>
     <div class="tabs" role="tablist" aria-label="Tipo di consultazione">
@@ -119,6 +65,15 @@
       <div class="more-row"><button type="button" id="show-more" class="more-button" hidden>Mostra altri risultati</button></div>
     </div>
   </section>
+  <section class="overview" aria-label="Riepilogo monitoraggio">
+    <div class="metric"><span>Atti correnti</span><strong id="current-total">—</strong></div>
+    <div class="metric"><span>Voci nell'archivio</span><strong id="history-total">—</strong></div>
+    <div class="metric metric-update"><span>Ultimo controllo effettuato</span><strong id="last-update">—</strong></div>
+  </section>
+  <nav class="section-shortcuts" aria-label="Altre sezioni del progetto">
+    <a class="shortcut" href="./osservatorio.html"><span class="shortcut-title">Osservatorio amministrativo</span><span>Riepiloghi, spiegazioni, calendario, Consiglio e procedure</span><strong>Apri l'Osservatorio ↗</strong></a>
+    <a class="shortcut" href="./controllo.html"><span class="shortcut-title">Centro di controllo</span><span>Aggiornamenti, qualità dell'acquisizione e registro delle variazioni</span><strong>Verifica il servizio ↗</strong></a>
+  </nav>
   <section class="updates-panel" aria-labelledby="updates-title">
     <div><p class="eyebrow">AGGIORNAMENTI E NOTIFICHE</p><h2 id="updates-title">Segui le nuove pubblicazioni</h2>
       <p>La sezione <strong>Novità</strong> evidenzia gli atti correnti rilevati negli ultimi sette giorni. Il feed RSS riporta solo codici, categorie e argomenti generali, senza i titoli integrali.</p></div>

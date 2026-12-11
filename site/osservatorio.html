@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Riepiloghi, calendario delle pubblicazioni, Consiglio comunale e procedure amministrative.">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Osservatorio amministrativo | Albo Monitor</title>
+  <link rel="stylesheet" href="./assets/style.css?v=13">
+  <link rel="alternate" type="application/rss+xml" title="Albo Monitor · Nuove pubblicazioni" href="./feed.xml">
+  <script src="./assets/osservatorio.js?v=4" defer></script>
+  <script src="./assets/osservatorio-page.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="identity"><div class="brand-mark" aria-hidden="true">AM</div><div><strong>Albo Monitor</strong><span>Gualtieri Sicaminò</span></div></div>
+    <nav class="site-nav" aria-label="Navigazione principale">
+      <a href="./index.html" data-nav="pubblicazioni">Pubblicazioni</a>
+      <a href="./controllo.html" data-nav="controllo">Controllo</a>
+      <a href="./osservatorio.html" data-nav="osservatorio" aria-current="page">Osservatorio</a>
+    </nav>
+    <a class="topbar-link" href="https://comune.gualtieri.me.it/albo-pretorio" target="_blank" rel="noopener noreferrer">Albo ufficiale <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="shell" id="contenuto">
+  <section class="intro intro-subpage" aria-labelledby="titolo-pagina">
+    <p class="eyebrow">ATTIVITÀ AMMINISTRATIVA SPIEGATA</p>
+    <h1 id="titolo-pagina">Osservatorio amministrativo</h1>
+    <p>Esplora gli aggiornamenti, consulta il calendario e segui le procedure e l'attività del Consiglio comunale attraverso le fonti pubbliche verificate.</p>
+    <div class="page-toolbar"><span id="observatory-updated" class="page-updated">Ultimo aggiornamento: —</span><button id="observatory-refresh" class="page-refresh" type="button">Ricarica dati</button></div>
+    <p class="alert" id="observatory-alert" role="status" hidden></p>
+  </section>
+  <section class="observatory" id="osservatorio" aria-labelledby="observatory-heading">
+    <div class="observatory-heading">
+      <div>
+        <p class="eyebrow">LE ATTIVITÀ DEL COMUNE, SPIEGATE</p>
+        <h2 id="observatory-heading">Osservatorio amministrativo</h2>
+      </div>
+      <span class="source-pill">Riepiloghi basati su fonti ufficiali</span>
+    </div>
+    <p class="observatory-intro">Riepiloghi, calendario documentale e riferimenti alle attività amministrative. Le informazioni non sostituiscono gli atti ufficiali né i verbali consiliari.</p>
+    <div class="observatory-tabs" role="tablist" aria-label="Sezioni dell'Osservatorio">
+      <button type="button" class="observatory-tab is-active" id="ob-tab-digest" data-ob-tab="digest" role="tab" aria-selected="true" aria-controls="ob-panel">Riepiloghi</button>
+      <button type="button" class="observatory-tab" id="ob-tab-calendar" data-ob-tab="calendar" role="tab" aria-selected="false" aria-controls="ob-panel">Calendario</button>
+      <button type="button" class="observatory-tab" id="ob-tab-council" data-ob-tab="council" role="tab" aria-selected="false" aria-controls="ob-panel">Consiglio comunale</button>
+      <button type="button" class="observatory-tab" id="ob-tab-procedures" data-ob-tab="procedures" role="tab" aria-selected="false" aria-controls="ob-panel">Procedure e lavori</button>
+    </div>
+    <div id="ob-panel" role="tabpanel" aria-labelledby="ob-tab-digest">
+      <p class="observatory-loading" id="ob-placeholder">Caricamento dei dati dell'Osservatorio…</p>
+    </div>
+    <p class="observatory-disclaimer">Le spiegazioni sono orientative e derivano dai titoli o dalla tipologia degli atti. Per decisioni, importi, scadenze procedurali e stato dei lavori fa fede esclusivamente il documento istituzionale.</p>
+  </section>
+  <p class="privacy-note">Le spiegazioni basate sui titoli sono orientative. Le fasi dei lavori e le decisioni consiliari vengono riportate soltanto se risultano documentate dalle fonti disponibili.</p>
+</main>
+<footer><div class="shell footer-inner"><span>© Albo Monitor · Progetto indipendente</span><a href="https://github.com/sasciotto/albo-monitor-gualtieri-sicamino">Codice sorgente e documentazione</a></div></footer>
+</body>
+</html>
