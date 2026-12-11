@@ -181,3 +181,43 @@ verifica periodica della legittimità della conservazione e della diffusione.
 I test verificano anche la conservazione delle celle vuote, il rilevamento
 delle colonne riordinate, il limite della paginazione, la classificazione
 dei titoli e l'assenza di titoli integrali nel registro delle variazioni.
+
+
+## Prima integrazione dell'Osservatorio amministrativo (dicembre 2026)
+
+La nuova area **Osservatorio amministrativo** presenta tre viste.
+
+**Riepiloghi:** conteggi e argomenti delle pubblicazioni correnti, con una
+selezione di atti pubblicati negli ultimi sette giorni. I criteri sono data,
+categoria e argomento: non si tratta di una graduatoria di importanza politica.
+La voce **Comprendi il titolo** mostra definizioni generali di espressioni
+amministrative ricorrenti. Non pretende di riassumere l'intero provvedimento
+o di conoscere importi e decisioni assenti dal titolo.
+
+**Calendario:** navigazione per mese e giorno, con filtri Tutte le date,
+Lavori e procedure, Consiglio comunale. Vengono mostrate solamente le date
+di emissione reperite, quelle di inizio/fine pubblicazione e le convocazioni
+consiliari esplicitamente registrate. La scadenza della pubblicazione
+**non** corrisponde necessariamente alla scadenza di una gara o alla fine
+effettiva dei lavori. Gli eventi di archivio scaduti mostrano solo
+etichette sintetiche, mai il titolo originale.
+
+**Consiglio comunale:** inizialmente vengono mostrate le convocazioni
+verificate del 16 e 30 novembre 2026, con collegamento alla fonte.
+Il file di curatela controllata è \`site/data/sedute.json\`: contiene
+data, ora, tipo di seduta e collegamento istituzionale, senza trascrizioni
+o allegati. I documenti riconducibili al Consiglio sono individuati
+dalla tipologia ufficiale e, per atti correnti, da riferimenti espliciti
+nel titolo. Se una deliberazione è datata nel giorno della seduta,
+la pagina la mostra come atto datato, non come prova di discussione.
+I singoli punti dell'ordine del giorno e gli interventi **non sono
+ancora ricostruiti automaticamente**: occorre accedere agli allegati,
+leggere i verbali e verificarli singolarmente.
+
+La nuova interfaccia è realizzata con \`site/assets/osservatorio.js\`
+e resta separata dal portale preesistente. Il codice non utilizza
+servizi esterni, chiavi o sistemi di profilazione. I test
+\`tests/test_osservatorio.js\` verificano glossario, calendario,
+filtri per lavori, consiglio e trattamento prudente dei titoli scaduti.
+La pubblicazione verifica anche il formato del registro sedute e
+l'appartenenza degli URL al sito ufficiale.

@@ -30,10 +30,13 @@ assert.equal(digest.recent,1);
 assert.equal(digest.selected[0].codice,"120/2026");
 const calendar=ob.calendarEvents(data,[],today);
 assert.equal(calendar.length,6);
+assert.equal(ob.filterCalendarEvents(calendar,"procedure").length,3);
+assert.equal(ob.filterCalendarEvents(calendar,"council").length,0);
 assert.ok(calendar.some(x=>x.data==="2026-12-25"&&x.tipo==="fine"));
 assert.ok(!calendar.some(x=>x.titolo.includes("Titolo nominativo")));
 const withMeeting=ob.calendarEvents(data,[{data:"2026-11-30",ora:"16:00",fonte:"https://comune.gualtieri.me.it/notizie/1"}],today);
 assert.ok(withMeeting.some(x=>x.tipo==="seduta"&&x.data==="2026-11-30"));
+assert.equal(ob.filterCalendarEvents(withMeeting,"council").length,1);
 const councilData={...data,archivio:[{...live,codice:"112/2026",link_istituzionale:
 "https://comune.gualtieri.me.it/albo-pretorio/tipologie/62758/pubblicazioni/1234"}]};
 assert.equal(ob.councilActs(councilData,today).length,1);

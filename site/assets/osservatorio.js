@@ -145,6 +145,20 @@
     return events.sort((a,b)=>a.data.localeCompare(b.data)||a.tipo.localeCompare(b.tipo));
   }
 
+  function filterCalendarEvents(events, filter) {
+    if (filter === "procedure") {
+      const topics = new Set(["Lavori pubblici", "Gare e affidamenti",
+        "Viabilità e trasporti", "Urbanistica", "Servizi pubblici"]);
+      return events.filter(x => x.tipo !== "seduta" &&
+        (topics.has(x.argomento) || (typeof x.titolo === "string" &&
+         /\b(?:lavori|manutenzione|affidamento|appalto|cantiere)\b/i.test(x.titolo))));
+    }
+    if (filter === "council") return events.filter(x => x.tipo === "seduta" ||
+      String(x.link || "").includes("/tipologie/62758/") ||
+      /consiglio comunale|seduta consiliare/i.test(String(x.titolo || "")));
+    return events;
+  }
+
   function councilActs(data, today) {
     const current=new Map(liveCurrent(data,today).map(x=>[key(x),x]));
     return (Array.isArray(data.archivio)?data.archivio:[]).filter(x=>x &&
@@ -215,6 +229,13 @@
     const next=node("button","","→");next.type="button";next.setAttribute("aria-label","Mese successivo");
     const label=node("span","ob-calendar-label");
     controls.append(prev,label,next);toolbar.appendChild(controls);root.appendChild(toolbar);
+    const filterLabel=node("label","ob-calendar-filter-label","Mostra:");
+    const filterSelect=node("select","ob-calendar-filter");
+    filterSelect.setAttribute("aria-label","Filtra le date del calendario");
+    for(const [value,text] of [["all","Tutte le date"],["procedure","Lavori e procedure"],["council","Consiglio comunale"]]) {
+      const option=node("option","",text);option.value=value;filterSelect.appendChild(option);
+    }
+    filterLabel.appendChild(filterSelect);root.appendChild(filterLabel);
     root.appendChild(node("p","quality-note","Sono riportate emissione, inizio e fine pubblicazione degli atti e le date di seduta confermate da una convocazione. La fine della pubblicazione NON è la fine dei lavori."));
     const weekdays=node("div","ob-weekdays");
     for(const day of ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"]) weekdays.appendChild(node("span","",day));
@@ -228,7 +249,7 @@
       label.textContent=new Intl.DateTimeFormat("it-IT",{month:"long",year:"numeric",timeZone:"UTC"}).format(first);
       const offset=(first.getUTCDay()+6)%7,days=new Date(Date.UTC(year,m+1,0)).getUTCDate();
       const counted={};
-      for(const e of events) counted[e.data]=(counted[e.data]||0)+1;
+      for(const e of filterCalendarEvents(events,filterSelect.value)) counted[e.data]=(counted[e.data]||0)+1;
       const frag=document.createDocumentFragment();
       for(let i=0;i<offset;i++){const blank=node("div","");blank.setAttribute("aria-hidden","true");frag.appendChild(blank);}
       for(let day=1;day<=days;day++) {
@@ -246,7 +267,7 @@
     function drawEvents() {
       list.replaceChildren();
       list.appendChild(node("h3","", "Eventi del "+italianDate(selectedDay)));
-      const dayEvents=events.filter(x=>x.data===selectedDay);
+      const dayEvents=filterCalendarEvents(events,filterSelect.value).filter(x=>x.data===selectedDay);
       if(!dayEvents.length){list.appendChild(node("p","ob-empty","Nessun evento registrato. L'assenza di voci non dimostra l'assenza di attività comunali."));return;}
       for(const e of dayEvents) {
         const box=node("article","ob-event"+(e.tipo==="fine"?" is-deadline":e.tipo==="seduta"?" is-council":""));
@@ -263,6 +284,7 @@
       selectedDay=month+"-01";drawDays();drawEvents();
     }
     prev.addEventListener("click",()=>shift(-1));next.addEventListener("click",()=>shift(1));
+    filterSelect.addEventListener("change",()=>{drawDays();drawEvents();});
     drawDays();drawEvents();
   }
   function renderCouncil(root,data,today) {
@@ -344,6 +366,6 @@
     }
   }
   global.AlboOsservatorio = {
-    render,explainTitle,digest,calendarEvents,councilActs,italianDate,officialLink
+    render,explainTitle,digest,calendarEvents,filterCalendarEvents,councilActs,italianDate,officialLink
   };
 })(globalThis);

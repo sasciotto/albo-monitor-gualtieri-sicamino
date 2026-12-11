@@ -29,6 +29,18 @@ class SiteContractTests(unittest.TestCase):
         self.assertIn("renderQuality()", js)
         self.assertIn("renderChanges()", js)
 
+    def test_observatory_integration(self):
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        js = (SITE / "assets/app.js").read_text(encoding="utf-8")
+        observatory = (SITE / "assets/osservatorio.js").read_text(encoding="utf-8")
+        for marker in ["observatory-heading", "ob-tab-digest", "ob-tab-calendar",
+                       "ob-tab-council", "ob-panel"]:
+            self.assertIn('id="' + marker + '"', html)
+        self.assertIn("AlboOsservatorio.render(data)", js)
+        self.assertIn("calendarEvents", observatory)
+        self.assertIn("filterCalendarEvents", observatory)
+        self.assertIn("explainTitle", observatory)
+
     def test_privacy_and_rss_navigation(self):
         html = (SITE / "index.html").read_text(encoding="utf-8")
         js = (SITE / "assets/app.js").read_text(encoding="utf-8")

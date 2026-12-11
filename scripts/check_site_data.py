@@ -2,6 +2,8 @@
 import argparse
 import json
 from pathlib import Path
+from datetime import date
+from urllib.parse import urlparse
 from xml.etree import ElementTree as ET
 
 
@@ -30,6 +32,19 @@ def verify(site: Path, archive: Path) -> dict:
     if any("titolo" in entry or "link_istituzionale" in entry
            for entry in data.get("variazioni", [])):
         raise ValueError("Il registro variazioni contiene dati non necessari")
+    meetings = json.loads((site / "data/sedute.json").read_text(encoding="utf-8"))
+    if meetings.get("schema") != 1 or not isinstance(meetings.get("sedute"), list):
+        raise ValueError("Registro convocazioni del Consiglio non valido")
+    for meeting in meetings["sedute"]:
+        try:
+            date.fromisoformat(meeting["data"])
+        except (ValueError, KeyError, TypeError) as exc:
+            raise ValueError("Data seduta non valida") from exc
+        url = urlparse(meeting.get("fonte", ""))
+        if url.scheme != "https" or url.hostname != "comune.gualtieri.me.it":
+            raise ValueError("Fonte della convocazione non istituzionale")
+        if meeting.get("punti_verificati") != []:
+            raise ValueError("Punti del Consiglio non supportati da contenuti verificati")
     rss = ET.parse(site / "feed.xml").getroot()
     if rss.tag != "rss":
         raise ValueError("Feed RSS non valido")
