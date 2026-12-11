@@ -69,6 +69,8 @@ jobs:
         run: |
           node --check site/assets/app.js
           node --check site/assets/osservatorio.js
+          node --check site/assets/controllo.js
+          node --check site/assets/osservatorio-page.js
           node tests/test_osservatorio.js
       - name: Acquisisci i dati e aggiorna archivio
         env:

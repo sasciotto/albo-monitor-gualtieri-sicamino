@@ -84,6 +84,16 @@ def verify(site: Path, archive: Path) -> dict:
                 raise ValueError("Collegamento su riferimento non corrente")
             if "titolo" in item or "richiedente" in item:
                 raise ValueError("Dati superflui in collegamenti procedurali")
+    # Il portale e' distribuito come tre pagine indipendenti.
+    for page in ("index.html", "controllo.html", "osservatorio.html"):
+        html = (site / page).read_text(encoding="utf-8")
+        for link in ("./index.html", "./controllo.html", "./osservatorio.html"):
+            if f'href="{link}"' not in html:
+                raise ValueError(f"Navigazione mancante in {page}: {link}")
+    for asset in ("assets/app.js", "assets/controllo.js",
+                  "assets/osservatorio.js", "assets/osservatorio-page.js"):
+        if not (site / asset).exists():
+            raise ValueError(f"Modulo web non presente: {asset}")
     rss = ET.parse(site / "feed.xml").getroot()
     for item in rss.findall("./channel/item"):
         if item.findtext("link") != source:

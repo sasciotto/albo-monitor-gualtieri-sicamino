@@ -357,3 +357,40 @@ di aggiornamento delle dipendenze tramite Dependabot.
 **Interventi operativi ancora da decidere:** base giuridica, periodo di
 conservazione dei metadati storici, eventuale bonifica Git e protezione
 del branch principale mediante revisioni indipendenti.
+
+
+## Organizzazione del sito in tre pagine
+
+Albo Monitor e' diviso in tre sezioni autonome ma collegate dalla
+navigazione principale.
+
+**Pubblicazioni** (`site/index.html`, pagina iniziale):
+la funzione principale **Esplora le pubblicazioni** appare in testa,
+prima dei contatori riassuntivi. Conserva schede per pubblicazioni
+correnti, archivio storico e novita'; ricerca semplice e avanzata,
+date, filtri, RSS e notifiche facoltative. Il comando
+**Comprendi il titolo** rimane disponibile per gli atti correnti.
+In fondo sono presenti accessi diretti alle altre due sezioni.
+
+**Controllo** (`site/controllo.html`): ospita il Centro di
+monitoraggio, la Qualita' dell'acquisizione e il Registro delle
+variazioni. Le informazioni provengono dal medesimo file pubblico
+`data/albo.json`; `site/assets/controllo.js` carica e aggiorna
+i tre pannelli e segnala eventuali ritardi oltre 14 ore.
+
+**Osservatorio** (`site/osservatorio.html`): comprende i riepiloghi
+dell'attivita' amministrativa, calendario navigabile, Consiglio
+comunale e Procedure e lavori. `site/assets/osservatorio-page.js`
+carica autonomamente `data/albo.json` e delega la visualizzazione
+al modulo esistente `site/assets/osservatorio.js`.
+Il registro delle sedute rimane in `site/data/sedute.json`.
+
+Le tre pagine condividono la stessa grafica e il menu adattabile
+a smartphone. I percorsi JSON, archivio e fonti istituzionali
+non vengono duplicati. Le schede dell'Osservatorio non vengono
+caricate nella home, per lasciare la ricerca prioritaria e veloce.
+
+Nel workflow GitHub Pages vengono controllate la sintassi dei
+quattro file JavaScript, l'esistenza degli elementi HTML utilizzati
+dagli script, la navigazione fra tutte le pagine e la completezza
+dei moduli nel pacchetto da pubblicare.
