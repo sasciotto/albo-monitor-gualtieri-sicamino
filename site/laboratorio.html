@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratorio PDF: confronto locale fra testo OCR e trascrizione revisionata, senza invio di documenti.">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src blob:; frame-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Laboratorio PDF | Albo Monitor</title>
+  <link rel="stylesheet" href="./assets/style.css?v=16">
+  <script src="./assets/laboratorio.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="identity"><div class="brand-mark" aria-hidden="true">AM</div><div><strong>Albo Monitor</strong><span>Gualtieri Sicaminò</span></div></div>
+    <nav class="site-nav" aria-label="Navigazione principale">
+      <a href="./index.html" data-nav="pubblicazioni">Pubblicazioni</a>
+      <a href="./controllo.html" data-nav="controllo">Controllo</a>
+      <a href="./osservatorio.html" data-nav="osservatorio">Osservatorio</a>
+      <a href="./laboratorio.html" data-nav="laboratorio" aria-current="page">Laboratorio PDF</a>
+    </nav>
+    <a class="topbar-link" href="https://comune.gualtieri.me.it/albo-pretorio" target="_blank" rel="noopener noreferrer">Albo ufficiale <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="shell" id="contenuto">
+  <section class="intro intro-subpage" aria-labelledby="titolo-pagina">
+    <p class="eyebrow">STRUMENTI DI REVISIONE DOCUMENTALE</p>
+    <h1 id="titolo-pagina">Laboratorio PDF</h1>
+    <p>Apri sul tuo dispositivo un PDF e confronta il testo OCR con una trascrizione corretta dopo aver consultato la pagina originale. I risultati restano una verifica tecnica, non un'approvazione dell'atto.</p>
+  </section>
+  <section class="lab-privacy" aria-label="Riservatezza del test">
+    <strong>Elaborazione locale, nessun invio</strong>
+    <p>Il PDF e i testi rimangono nel browser: questa pagina non li trasmette, non li salva su GitHub e non usa servizi OCR o AI esterni. Chiudendo o ricaricando la pagina si perdono i dati inseriti. Usa solo documenti che sei autorizzato a esaminare.</p>
+  </section>
+  <section class="lab-card" aria-labelledby="lab-upload-title">
+    <div class="lab-section-title">
+      <div><p class="eyebrow">FASE 1 · DOCUMENTO ORIGINALE</p><h2 id="lab-upload-title">Seleziona un PDF dal dispositivo</h2></div>
+      <span class="source-pill">Massimo 8 MB</span>
+    </div>
+    <label class="lab-label" for="lab-file">File PDF locale</label>
+    <input id="lab-file" type="file" accept=".pdf,application/pdf" aria-describedby="lab-file-help">
+    <p id="lab-file-help" class="lab-help">Non è un caricamento su un server. Il browser apre soltanto una copia temporanea per visualizzarla.</p>
+    <p id="lab-file-status" class="lab-status" role="status" aria-live="polite">Nessun PDF selezionato.</p>
+    <div id="lab-preview-wrap" class="lab-preview-wrap" hidden>
+      <div class="lab-preview-toolbar"><strong>Anteprima locale del documento</strong><a id="lab-open-pdf" href="#" target="_blank" rel="noopener noreferrer" hidden>Apri il PDF in un'altra scheda ↗</a></div>
+      <object id="lab-preview" type="application/pdf" aria-label="Anteprima del PDF selezionato"><p>Anteprima non supportata dal browser. Apri il PDF con il collegamento soprastante.</p></object>
+      <p class="lab-help">Seleziona visivamente la pagina da confrontare. Alcuni browser non mostrano l'anteprima integrata; in quel caso puoi aprire il file nella scheda dedicata.</p>
+    </div>
+  </section>
+  <section class="lab-card" aria-labelledby="lab-compare-title">
+    <div class="lab-section-title">
+      <div><p class="eyebrow">FASE 2 · CONFRONTO DEI TESTI</p><h2 id="lab-compare-title">OCR e trascrizione revisionata</h2></div>
+    </div>
+    <p class="lab-help">Il PDF non viene riconosciuto automaticamente in questa pagina. Incolla il testo OCR ottenuto con il lettore locale e, a fianco, il testo corretto dopo la lettura del PDF originale. Usa la stessa pagina in entrambi i campi.</p>
+    <div class="lab-two-col">
+      <div class="lab-text-field">
+        <label class="lab-label" for="lab-ocr">Testo OCR da controllare</label>
+        <textarea id="lab-ocr" rows="12" maxlength="3500" spellcheck="false" placeholder="Incolla qui il testo prodotto dall'OCR (massimo 3.500 caratteri)." aria-describedby="lab-ocr-help"></textarea>
+        <p id="lab-ocr-help" class="lab-help">Il testo non viene salvato automaticamente.</p>
+      </div>
+      <div class="lab-text-field">
+        <label class="lab-label" for="lab-reference">Trascrizione corretta dopo verifica visiva</label>
+        <textarea id="lab-reference" rows="12" maxlength="3500" spellcheck="false" placeholder="Trascrivi o correggi fedelmente il contenuto della stessa pagina (almeno 60 parole)." aria-describedby="lab-reference-help"></textarea>
+        <p id="lab-reference-help" class="lab-help">Almeno 60 parole per il confronto pilota; non aggiungere interpretazioni.</p>
+      </div>
+    </div>
+    <div class="lab-details-grid">
+      <div><label class="lab-label" for="lab-page">Numero pagina PDF</label><input id="lab-page" type="number" min="1" max="3" step="1" value="1"></div>
+      <div><label class="lab-label" for="lab-section">Sezione consultata</label><select id="lab-section"><option value="premesse">Premesse</option><option value="motivazioni">Motivazioni</option><option value="dispositivo">Dispositivo</option><option value="quadro economico">Quadro economico</option><option value="allegato">Allegato</option><option value="tabella">Tabella</option></select></div>
+    </div>
+    <div class="lab-actions">
+      <button id="lab-compare" class="lab-button lab-button-primary" type="button">Confronta i testi</button>
+      <button id="lab-reset" class="lab-button lab-button-secondary" type="button">Cancella il test</button>
+    </div>
+    <p id="lab-error" class="lab-error" role="alert" hidden></p>
+  </section>
+  <section id="lab-results" class="lab-card" aria-labelledby="lab-results-title" hidden>
+    <div class="lab-section-title"><div><p class="eyebrow">FASE 3 · RISCONTRO TECNICO</p><h2 id="lab-results-title">Esito del confronto</h2></div></div>
+    <div class="lab-metrics">
+      <div><span>Errore caratteri (CER)</span><strong id="lab-cer">—</strong></div>
+      <div><span>Errore parole (WER)</span><strong id="lab-wer">—</strong></div>
+      <div><span>Parole del riferimento</span><strong id="lab-words">—</strong></div>
+      <div><span>Prima differenza</span><strong id="lab-first-difference">—</strong></div>
+    </div>
+    <p class="lab-result-state" id="lab-state" role="status" aria-live="polite"></p>
+    <p id="lab-report" class="lab-help"></p>
+    <div class="lab-review">
+      <h3>Attestazioni per la copia locale dell'esito</h3>
+      <label class="lab-check"><input id="lab-visual-check" type="checkbox"> Ho controllato la pagina indicata nel PDF originale.</label>
+      <label class="lab-check"><input id="lab-privacy-check" type="checkbox"> Ho verificato che il trattamento locale del documento è appropriato.</label>
+      <p class="lab-help">Spuntare queste caselle non costituisce un'autorizzazione alla pubblicazione. Il file esportato conterrà soltanto misure, numero di pagina, sezione e impronta SHA-256 del PDF; mai il testo o il documento.</p>
+      <button id="lab-export" type="button" class="lab-button lab-button-secondary" disabled>Scarica esito tecnico (.json)</button>
+    </div>
+  </section>
+  <section class="lab-card lab-instructions" aria-labelledby="lab-next-title">
+    <h2 id="lab-next-title">Che cosa verifica questo laboratorio</h2>
+    <p>Le misure CER e WER confrontano due testi inseriti in questa sessione. Una soglia indicativa (CER non oltre 10% e WER non oltre 20%) segnala soltanto la somiglianza tra le trascrizioni: non garantisce l'esattezza del documento né verifica decisioni, importi o scadenze.</p>
+    <p>Per le verifiche con provenienza documentale controllata e approvazione editoriale resta necessario il percorso di revisione privata descritto nella <a href="https://github.com/sasciotto/albo-monitor-gualtieri-sicamino/blob/main/docs/PORTALE_WEB.md" target="_blank" rel="noopener noreferrer">documentazione del progetto ↗</a>.</p>
+  </section>
+  <p class="privacy-note">Laboratorio sperimentale indipendente e non ufficiale. Nessun risultato viene pubblicato nell'Osservatorio senza separata verifica della fonte, dei riferimenti di pagina e della privacy.</p>
+</main>
+<footer><div class="shell footer-inner"><span>© Albo Monitor · Progetto indipendente</span><a href="https://github.com/sasciotto/albo-monitor-gualtieri-sicamino">Codice sorgente e documentazione</a></div></footer>
+</body>
+</html>
