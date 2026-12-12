@@ -12,6 +12,7 @@ on:
       - 'tests/test_analisi_amministrativa.py'
       - 'scripts/bozze_assistite.py'
       - 'tests/test_bozze_assistite.py'
+      - 'tests/test_motori_analisi.py'
       - 'editorial/approvate.json'
       - 'src/**'
       - 'tests/test_export_web.py'
@@ -66,6 +67,7 @@ jobs:
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_quality_changes.py'
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_analisi_amministrativa.py'
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_bozze_assistite.py'
+          PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_motori_analisi.py'
           PYTHONPATH=src:scripts python -m unittest discover -s tests -p 'test_hardening.py'
       - name: Verifica il codice dell'interfaccia e dell'Osservatorio
         run: |
