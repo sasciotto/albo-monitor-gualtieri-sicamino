@@ -2,6 +2,24 @@
   "schema": 1,
   "eventi": [
     {
+      "evento": "non_rilevato_prima_scadenza",
+      "codice": "2026001256",
+      "inizio_pubblicazione": "2026-11-27",
+      "rilevato_utc": "2026-12-12T20:44:12+00:00"
+    },
+    {
+      "evento": "non_rilevato_prima_scadenza",
+      "codice": "2026001255",
+      "inizio_pubblicazione": "2026-11-27",
+      "rilevato_utc": "2026-12-12T20:44:12+00:00"
+    },
+    {
+      "evento": "non_rilevato_prima_scadenza",
+      "codice": "2026001254",
+      "inizio_pubblicazione": "2026-11-27",
+      "rilevato_utc": "2026-12-12T20:44:12+00:00"
+    },
+    {
       "evento": "categoria_modificata",
       "codice": "2026001320",
       "inizio_pubblicazione": "2026-12-11",
