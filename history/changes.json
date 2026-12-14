@@ -2,6 +2,12 @@
   "schema": 1,
   "eventi": [
     {
+      "evento": "nuovo",
+      "codice": "2026001321",
+      "inizio_pubblicazione": "2026-12-14",
+      "rilevato_utc": "2026-12-14T22:37:59+00:00"
+    },
+    {
       "evento": "non_rilevato_prima_scadenza",
       "codice": "2026001256",
       "inizio_pubblicazione": "2026-11-27",
