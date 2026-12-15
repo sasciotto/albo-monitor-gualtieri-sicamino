@@ -2,6 +2,15 @@
   "schema": 1,
   "items": [
     {
+      "codice": "2026001322",
+      "categoria": "Atto amministrativo",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-15",
+      "fine_pubblicazione": "2026-12-18",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "rilevato_il": "2026-12-15T08:43:01+00:00"
+    },
+    {
       "codice": "2026001321",
       "categoria": "Deliberazione",
       "argomento": "Viabilità e trasporti",

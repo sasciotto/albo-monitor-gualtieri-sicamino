@@ -3,6 +3,12 @@
   "inizializzato": true,
   "items": [
     {
+      "codice": "2026001322",
+      "categoria": "Atto amministrativo",
+      "inizio_pubblicazione": "2026-12-15",
+      "fine_pubblicazione": "2026-12-18"
+    },
+    {
       "codice": "2026001321",
       "categoria": "Deliberazione",
       "inizio_pubblicazione": "2026-12-14",
@@ -262,12 +268,6 @@
     },
     {
       "codice": "2026001273",
-      "categoria": "Determinazione",
-      "inizio_pubblicazione": "2026-12-02",
-      "fine_pubblicazione": "2026-12-17"
-    },
-    {
-      "codice": "2026001272",
       "categoria": "Determinazione",
       "inizio_pubblicazione": "2026-12-02",
       "fine_pubblicazione": "2026-12-17"
