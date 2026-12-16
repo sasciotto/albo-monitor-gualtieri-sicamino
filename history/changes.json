@@ -3,6 +3,12 @@
   "eventi": [
     {
       "evento": "nuovo",
+      "codice": "2026001333",
+      "inizio_pubblicazione": "2026-12-16",
+      "rilevato_utc": "2026-12-16T15:39:41+00:00"
+    },
+    {
+      "evento": "nuovo",
       "codice": "2026001332",
       "inizio_pubblicazione": "2026-12-15",
       "rilevato_utc": "2026-12-16T01:10:37+00:00"

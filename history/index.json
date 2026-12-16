@@ -2,6 +2,16 @@
   "schema": 1,
   "items": [
     {
+      "codice": "2026001333",
+      "categoria": "Ordinanza",
+      "argomento": "Viabilità e trasporti",
+      "inizio_pubblicazione": "2026-12-16",
+      "fine_pubblicazione": "2026-12-31",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-16",
+      "rilevato_il": "2026-12-16T15:39:41+00:00"
+    },
+    {
       "codice": "2026001332",
       "categoria": "Ordinanza",
       "argomento": "Attività amministrativa",
