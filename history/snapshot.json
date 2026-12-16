@@ -3,6 +3,12 @@
   "inizializzato": true,
   "items": [
     {
+      "codice": "2026001332",
+      "categoria": "Ordinanza",
+      "inizio_pubblicazione": "2026-12-15",
+      "fine_pubblicazione": "2026-12-30"
+    },
+    {
       "codice": "2026001331",
       "categoria": "Determinazione",
       "inizio_pubblicazione": "2026-12-15",
