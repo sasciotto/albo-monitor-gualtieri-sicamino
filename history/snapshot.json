@@ -3,6 +3,42 @@
   "inizializzato": true,
   "items": [
     {
+      "codice": "2026001340",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-12-17",
+      "fine_pubblicazione": "2027-01-01"
+    },
+    {
+      "codice": "2026001339",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-12-17",
+      "fine_pubblicazione": "2027-01-01"
+    },
+    {
+      "codice": "2026001338",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-12-17",
+      "fine_pubblicazione": "2027-01-01"
+    },
+    {
+      "codice": "2026001337",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-12-17",
+      "fine_pubblicazione": "2027-01-01"
+    },
+    {
+      "codice": "2026001336",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-12-17",
+      "fine_pubblicazione": "2027-01-01"
+    },
+    {
+      "codice": "2026001335",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-12-17",
+      "fine_pubblicazione": "2027-01-01"
+    },
+    {
       "codice": "2026001333",
       "categoria": "Ordinanza",
       "inizio_pubblicazione": "2026-12-16",
@@ -225,12 +261,6 @@
       "fine_pubblicazione": "2026-12-24"
     },
     {
-      "codice": "2026001292",
-      "categoria": "Avviso",
-      "inizio_pubblicazione": "2026-12-09",
-      "fine_pubblicazione": "2026-12-17"
-    },
-    {
       "codice": "2026001291",
       "categoria": "Deliberazione",
       "inizio_pubblicazione": "2026-12-09",
@@ -341,36 +371,6 @@
     {
       "codice": "2026001272",
       "categoria": "Determinazione",
-      "inizio_pubblicazione": "2026-12-02",
-      "fine_pubblicazione": "2026-12-17"
-    },
-    {
-      "codice": "2026001271",
-      "categoria": "Ordinanza",
-      "inizio_pubblicazione": "2026-12-02",
-      "fine_pubblicazione": "2026-12-17"
-    },
-    {
-      "codice": "2026001270",
-      "categoria": "Ordinanza",
-      "inizio_pubblicazione": "2026-12-02",
-      "fine_pubblicazione": "2026-12-17"
-    },
-    {
-      "codice": "2026001269",
-      "categoria": "Avviso",
-      "inizio_pubblicazione": "2026-12-02",
-      "fine_pubblicazione": "2026-12-17"
-    },
-    {
-      "codice": "2026001268",
-      "categoria": "Deliberazione",
-      "inizio_pubblicazione": "2026-12-02",
-      "fine_pubblicazione": "2026-12-17"
-    },
-    {
-      "codice": "2026001267",
-      "categoria": "Avviso",
       "inizio_pubblicazione": "2026-12-02",
       "fine_pubblicazione": "2026-12-17"
     }

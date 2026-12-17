@@ -2,6 +2,66 @@
   "schema": 1,
   "items": [
     {
+      "codice": "2026001340",
+      "categoria": "Determinazione",
+      "argomento": "Lavori pubblici",
+      "inizio_pubblicazione": "2026-12-17",
+      "fine_pubblicazione": "2027-01-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-17",
+      "rilevato_il": "2026-12-17T11:40:27+00:00"
+    },
+    {
+      "codice": "2026001339",
+      "categoria": "Determinazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-17",
+      "fine_pubblicazione": "2027-01-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-16",
+      "rilevato_il": "2026-12-17T11:40:27+00:00"
+    },
+    {
+      "codice": "2026001338",
+      "categoria": "Determinazione",
+      "argomento": "Lavori pubblici",
+      "inizio_pubblicazione": "2026-12-17",
+      "fine_pubblicazione": "2027-01-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-15",
+      "rilevato_il": "2026-12-17T11:40:27+00:00"
+    },
+    {
+      "codice": "2026001337",
+      "categoria": "Determinazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-17",
+      "fine_pubblicazione": "2027-01-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-17",
+      "rilevato_il": "2026-12-17T11:40:27+00:00"
+    },
+    {
+      "codice": "2026001336",
+      "categoria": "Determinazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-17",
+      "fine_pubblicazione": "2027-01-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-16",
+      "rilevato_il": "2026-12-17T11:40:27+00:00"
+    },
+    {
+      "codice": "2026001335",
+      "categoria": "Determinazione",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-12-17",
+      "fine_pubblicazione": "2027-01-01",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-16",
+      "rilevato_il": "2026-12-17T11:40:27+00:00"
+    },
+    {
       "codice": "2026001333",
       "categoria": "Ordinanza",
       "argomento": "Viabilità e trasporti",
