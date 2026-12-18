@@ -2,6 +2,16 @@
   "schema": 1,
   "items": [
     {
+      "codice": "2026001342",
+      "categoria": "Determinazione",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-12-18",
+      "fine_pubblicazione": "2027-01-02",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-17",
+      "rilevato_il": "2026-12-18T11:18:22+00:00"
+    },
+    {
       "codice": "2026001341",
       "categoria": "Determinazione",
       "argomento": "Viabilità e trasporti",

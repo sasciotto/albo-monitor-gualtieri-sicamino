@@ -3,6 +3,12 @@
   "inizializzato": true,
   "items": [
     {
+      "codice": "2026001342",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-12-18",
+      "fine_pubblicazione": "2027-01-02"
+    },
+    {
       "codice": "2026001341",
       "categoria": "Determinazione",
       "inizio_pubblicazione": "2026-12-17",
@@ -304,48 +310,6 @@
     },
     {
       "codice": "2026001285",
-      "categoria": "Deliberazione",
-      "inizio_pubblicazione": "2026-12-03",
-      "fine_pubblicazione": "2026-12-18"
-    },
-    {
-      "codice": "2026001283",
-      "categoria": "Deliberazione",
-      "inizio_pubblicazione": "2026-12-03",
-      "fine_pubblicazione": "2026-12-18"
-    },
-    {
-      "codice": "2026001282",
-      "categoria": "Deliberazione",
-      "inizio_pubblicazione": "2026-12-03",
-      "fine_pubblicazione": "2026-12-18"
-    },
-    {
-      "codice": "2026001281",
-      "categoria": "Determinazione",
-      "inizio_pubblicazione": "2026-12-03",
-      "fine_pubblicazione": "2026-12-18"
-    },
-    {
-      "codice": "2026001280",
-      "categoria": "Determinazione",
-      "inizio_pubblicazione": "2026-12-03",
-      "fine_pubblicazione": "2026-12-18"
-    },
-    {
-      "codice": "2026001279",
-      "categoria": "Determinazione",
-      "inizio_pubblicazione": "2026-12-03",
-      "fine_pubblicazione": "2026-12-18"
-    },
-    {
-      "codice": "2026001278",
-      "categoria": "Deliberazione",
-      "inizio_pubblicazione": "2026-12-03",
-      "fine_pubblicazione": "2026-12-18"
-    },
-    {
-      "codice": "2026001277",
       "categoria": "Deliberazione",
       "inizio_pubblicazione": "2026-12-03",
       "fine_pubblicazione": "2026-12-18"
