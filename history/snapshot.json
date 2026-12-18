@@ -3,6 +3,18 @@
   "inizializzato": true,
   "items": [
     {
+      "codice": "2026001345",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-12-18",
+      "fine_pubblicazione": "2027-01-02"
+    },
+    {
+      "codice": "2026001343",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-12-18",
+      "fine_pubblicazione": "2027-01-02"
+    },
+    {
       "codice": "2026001342",
       "categoria": "Determinazione",
       "inizio_pubblicazione": "2026-12-18",
@@ -283,36 +295,6 @@
       "categoria": "Avviso",
       "inizio_pubblicazione": "2026-12-03",
       "fine_pubblicazione": "2027-02-09"
-    },
-    {
-      "codice": "2026001289",
-      "categoria": "Deliberazione",
-      "inizio_pubblicazione": "2026-12-03",
-      "fine_pubblicazione": "2026-12-18"
-    },
-    {
-      "codice": "2026001288",
-      "categoria": "Determinazione",
-      "inizio_pubblicazione": "2026-12-03",
-      "fine_pubblicazione": "2026-12-18"
-    },
-    {
-      "codice": "2026001287",
-      "categoria": "Deliberazione",
-      "inizio_pubblicazione": "2026-12-03",
-      "fine_pubblicazione": "2026-12-18"
-    },
-    {
-      "codice": "2026001286",
-      "categoria": "Determinazione",
-      "inizio_pubblicazione": "2026-12-03",
-      "fine_pubblicazione": "2026-12-18"
-    },
-    {
-      "codice": "2026001285",
-      "categoria": "Deliberazione",
-      "inizio_pubblicazione": "2026-12-03",
-      "fine_pubblicazione": "2026-12-18"
     }
   ]
 }
