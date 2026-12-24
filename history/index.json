@@ -2,6 +2,46 @@
   "schema": 1,
   "items": [
     {
+      "codice": "2026001368",
+      "categoria": "Determinazione",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-12-24",
+      "fine_pubblicazione": "2027-01-08",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-21",
+      "rilevato_il": "2026-12-24T12:26:50+00:00"
+    },
+    {
+      "codice": "2026001367",
+      "categoria": "Determinazione",
+      "argomento": "Gare e affidamenti",
+      "inizio_pubblicazione": "2026-12-24",
+      "fine_pubblicazione": "2027-01-08",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-24",
+      "rilevato_il": "2026-12-24T12:26:50+00:00"
+    },
+    {
+      "codice": "2026001366",
+      "categoria": "Ordinanza",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-24",
+      "fine_pubblicazione": "2027-01-08",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-24",
+      "rilevato_il": "2026-12-24T12:26:50+00:00"
+    },
+    {
+      "codice": "2026001365",
+      "categoria": "Determinazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-24",
+      "fine_pubblicazione": "2027-01-08",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-23",
+      "rilevato_il": "2026-12-24T12:26:50+00:00"
+    },
+    {
       "codice": "2026001362",
       "categoria": "Determinazione",
       "argomento": "Gare e affidamenti",
