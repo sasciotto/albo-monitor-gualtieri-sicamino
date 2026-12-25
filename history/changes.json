@@ -2,6 +2,54 @@
   "schema": 1,
   "eventi": [
     {
+      "evento": "non_rilevato_prima_scadenza",
+      "codice": "2026001303",
+      "inizio_pubblicazione": "2026-12-10",
+      "rilevato_utc": "2026-12-25T12:12:42+00:00"
+    },
+    {
+      "evento": "non_rilevato_prima_scadenza",
+      "codice": "2026001302",
+      "inizio_pubblicazione": "2026-12-10",
+      "rilevato_utc": "2026-12-25T12:12:42+00:00"
+    },
+    {
+      "evento": "non_rilevato_prima_scadenza",
+      "codice": "2026001301",
+      "inizio_pubblicazione": "2026-12-10",
+      "rilevato_utc": "2026-12-25T12:12:42+00:00"
+    },
+    {
+      "evento": "non_rilevato_prima_scadenza",
+      "codice": "2026001300",
+      "inizio_pubblicazione": "2026-12-10",
+      "rilevato_utc": "2026-12-25T12:12:42+00:00"
+    },
+    {
+      "evento": "non_rilevato_prima_scadenza",
+      "codice": "2026001299",
+      "inizio_pubblicazione": "2026-12-10",
+      "rilevato_utc": "2026-12-25T12:12:42+00:00"
+    },
+    {
+      "evento": "non_rilevato_prima_scadenza",
+      "codice": "2026001298",
+      "inizio_pubblicazione": "2026-12-10",
+      "rilevato_utc": "2026-12-25T12:12:42+00:00"
+    },
+    {
+      "evento": "non_rilevato_prima_scadenza",
+      "codice": "2026001297",
+      "inizio_pubblicazione": "2026-12-10",
+      "rilevato_utc": "2026-12-25T12:12:42+00:00"
+    },
+    {
+      "evento": "non_rilevato_prima_scadenza",
+      "codice": "2026001296",
+      "inizio_pubblicazione": "2026-12-10",
+      "rilevato_utc": "2026-12-25T12:12:42+00:00"
+    },
+    {
       "evento": "nuovo",
       "codice": "2026001368",
       "inizio_pubblicazione": "2026-12-24",
