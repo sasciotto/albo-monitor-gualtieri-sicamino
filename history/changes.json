@@ -3,6 +3,12 @@
   "eventi": [
     {
       "evento": "non_rilevato_prima_scadenza",
+      "codice": "2026001304",
+      "inizio_pubblicazione": "2026-12-10",
+      "rilevato_utc": "2026-12-25T17:48:37+00:00"
+    },
+    {
+      "evento": "non_rilevato_prima_scadenza",
       "codice": "2026001303",
       "inizio_pubblicazione": "2026-12-10",
       "rilevato_utc": "2026-12-25T12:12:42+00:00"
