@@ -3,6 +3,30 @@
   "inizializzato": true,
   "items": [
     {
+      "codice": "2026001379",
+      "categoria": "Deliberazione",
+      "inizio_pubblicazione": "2026-12-30",
+      "fine_pubblicazione": "2027-01-14"
+    },
+    {
+      "codice": "2026001378",
+      "categoria": "Deliberazione",
+      "inizio_pubblicazione": "2026-12-30",
+      "fine_pubblicazione": "2027-01-14"
+    },
+    {
+      "codice": "2026001377",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-12-30",
+      "fine_pubblicazione": "2027-01-14"
+    },
+    {
+      "codice": "2026001376",
+      "categoria": "Determinazione",
+      "inizio_pubblicazione": "2026-12-30",
+      "fine_pubblicazione": "2027-01-14"
+    },
+    {
       "codice": "2026001375",
       "categoria": "Determinazione",
       "inizio_pubblicazione": "2026-12-29",
@@ -239,60 +263,6 @@
     {
       "codice": "2026001332",
       "categoria": "Ordinanza",
-      "inizio_pubblicazione": "2026-12-15",
-      "fine_pubblicazione": "2026-12-30"
-    },
-    {
-      "codice": "2026001331",
-      "categoria": "Determinazione",
-      "inizio_pubblicazione": "2026-12-15",
-      "fine_pubblicazione": "2026-12-30"
-    },
-    {
-      "codice": "2026001330",
-      "categoria": "Determinazione",
-      "inizio_pubblicazione": "2026-12-15",
-      "fine_pubblicazione": "2026-12-30"
-    },
-    {
-      "codice": "2026001329",
-      "categoria": "Determinazione",
-      "inizio_pubblicazione": "2026-12-15",
-      "fine_pubblicazione": "2026-12-30"
-    },
-    {
-      "codice": "2026001328",
-      "categoria": "Determinazione",
-      "inizio_pubblicazione": "2026-12-15",
-      "fine_pubblicazione": "2026-12-30"
-    },
-    {
-      "codice": "2026001327",
-      "categoria": "Determinazione",
-      "inizio_pubblicazione": "2026-12-15",
-      "fine_pubblicazione": "2026-12-30"
-    },
-    {
-      "codice": "2026001326",
-      "categoria": "Determinazione",
-      "inizio_pubblicazione": "2026-12-15",
-      "fine_pubblicazione": "2026-12-30"
-    },
-    {
-      "codice": "2026001325",
-      "categoria": "Determinazione",
-      "inizio_pubblicazione": "2026-12-15",
-      "fine_pubblicazione": "2026-12-30"
-    },
-    {
-      "codice": "2026001324",
-      "categoria": "Determinazione",
-      "inizio_pubblicazione": "2026-12-15",
-      "fine_pubblicazione": "2026-12-30"
-    },
-    {
-      "codice": "2026001323",
-      "categoria": "Determinazione",
       "inizio_pubblicazione": "2026-12-15",
       "fine_pubblicazione": "2026-12-30"
     },

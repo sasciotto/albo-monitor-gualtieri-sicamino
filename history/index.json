@@ -2,6 +2,46 @@
   "schema": 1,
   "items": [
     {
+      "codice": "2026001379",
+      "categoria": "Deliberazione",
+      "argomento": "Bilancio e tributi",
+      "inizio_pubblicazione": "2026-12-30",
+      "fine_pubblicazione": "2027-01-14",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-30",
+      "rilevato_il": "2026-12-30T12:49:43+00:00"
+    },
+    {
+      "codice": "2026001378",
+      "categoria": "Deliberazione",
+      "argomento": "Viabilità e trasporti",
+      "inizio_pubblicazione": "2026-12-30",
+      "fine_pubblicazione": "2027-01-14",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-30",
+      "rilevato_il": "2026-12-30T12:49:43+00:00"
+    },
+    {
+      "codice": "2026001377",
+      "categoria": "Determinazione",
+      "argomento": "Attività amministrativa",
+      "inizio_pubblicazione": "2026-12-30",
+      "fine_pubblicazione": "2027-01-14",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-28",
+      "rilevato_il": "2026-12-30T12:49:43+00:00"
+    },
+    {
+      "codice": "2026001376",
+      "categoria": "Determinazione",
+      "argomento": "Viabilità e trasporti",
+      "inizio_pubblicazione": "2026-12-30",
+      "fine_pubblicazione": "2027-01-14",
+      "link_istituzionale": "https://comune.gualtieri.me.it/albo-pretorio",
+      "data_emissione": "2026-12-28",
+      "rilevato_il": "2026-12-30T12:49:43+00:00"
+    },
+    {
       "codice": "2026001375",
       "categoria": "Determinazione",
       "argomento": "Attività amministrativa",
